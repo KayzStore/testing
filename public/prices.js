@@ -1,0 +1,51 @@
+const KAYZ_PRICES = {
+
+  // ---------------- INSTAGRAM (IG) ----------------
+  ig_like_rate: 32,          // harga per 1 like (Rp)
+  ig_like_min: 10,           // minimal beli like
+  ig_like_permanent: false,  // true = permanen, false = tidak permanen
+
+  ig_views_rate: 1,          // harga per 1 views (Rp)
+  ig_views_min: 500,         // minimal beli views
+  ig_views_permanent: true,
+
+  ig_followers_rate: 70,     // harga per 1 followers (Rp)
+  ig_followers_min: 100,     // minimal beli followers
+  ig_followers_permanent: false,
+
+  // ---------------- TIKTOK (TT) ----------------
+  tt_like_rate: 56,
+  tt_like_min: 50,
+  tt_like_permanent: false,
+
+  tt_views_rate: 1,
+  tt_views_min: 500,
+  tt_views_permanent: true,
+
+  tt_followers_rate: 65,
+  tt_followers_min: 100,
+  tt_followers_permanent: false,
+
+  // ---------------- WHATSAPP (WA) ----------------
+  wa_pengikut_rate: 30,
+  wa_pengikut_min: 10,
+  wa_pengikut_permanent: true,
+
+  wa_reaction_rate: 38,
+  wa_reaction_min: 10,
+  wa_reaction_permanent: true,
+
+  wa_vote_rate: 25,
+  wa_vote_min: 10,
+  wa_vote_permanent: true,
+
+  // ---------------- NOTE PERMANEN / TIDAK ----------------
+  note_permanent: 'Permanen (jarang sekali turun)',
+  note_nonpermanent: 'Tidak permanen (bisa turun sewaktu-waktu)',
+
+  // ---------------- KONTAK & KOMUNITAS ----------------
+  wa_number: '6285142017734',
+  wa_channel: 'https://whatsapp.com/channel/0029Vb7Em7NJf05UUeH4sx1y',
+  wa_group: 'https://chat.whatsapp.com/E4ZwQkIDpAACDnKzx8pDdA'
+
+};

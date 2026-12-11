@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>KAYZ TOP UP — Verifikasi Pesanan Suntik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@600;700;800&family=Orbitron:wght@700;800;900&family=Outfit:wght@400;500;600;700&family=Oxanium:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-logo: 'Orbitron', sans-serif;
+      --font-heading: 'Oxanium', sans-serif;
+      --font-card: 'Chakra Petch', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-body: 'Outfit', sans-serif;
+      --bg: #141418;
+      --card: #1f1f26;
+      --input: #2b2b35;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --gold: #eab308;
+      --gold-light: #facc15;
+      --gold-gradient: linear-gradient(135deg, #facc15 0%, #eab308 55%, #ca8a04 100%);
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --ok: #22c55e;
+      --bad: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background:
+        radial-gradient(ellipse 70% 50% at 85% 10%, rgba(234, 179, 8, 0.14), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      padding: 28px 16px 64px;
+    }
+    .wrap { max-width: 560px; margin: 0 auto; }
+    .top-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 26px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: var(--gold-gradient); color: #141418;
+      font-family: var(--font-logo); font-weight: 900; font-size: 19px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .brand-name { font-family: var(--font-logo); font-size: 16px; font-weight: 900; letter-spacing: 1px; }
+    .brand-name span { color: var(--gold-light); }
+    .back-link {
+      font-family: var(--font-card); font-size: 12.5px; font-weight: 700;
+      color: var(--gold-light); text-decoration: none;
+      padding: 6px 12px; border-radius: 99px;
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      background: rgba(234, 179, 8, 0.1);
+    }
+    h1 {
+      font-family: var(--font-logo); font-size: 24px; font-weight: 800;
+      line-height: 1.25; margin-bottom: 8px;
+    }
+    h1 span { color: var(--gold-light); }
+    .sub { font-size: 13px; color: var(--muted); margin-bottom: 22px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
+    }
+    label {
+      display: block; font-family: var(--font-card); font-size: 12.5px;
+      font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px;
+      color: var(--muted); margin-bottom: 8px;
+    }
+    textarea {
+      width: 100%; min-height: 210px; background: var(--input);
+      color: var(--text); border: 1px solid var(--border-strong);
+      border-radius: 12px; padding: 14px;
+      font-family: var(--font-mono); font-size: 12.5px; line-height: 1.6;
+      resize: vertical; outline: none;
+    }
+    textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.14); }
+    .btn {
+      width: 100%; border: none; border-radius: 12px; padding: 13px 18px;
+      font-family: var(--font-heading); font-size: 14px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer;
+    }
+    .btn-gold { background: var(--gold-gradient); color: #141418; margin-top: 14px; }
+    .btn-ghost {
+      background: var(--input); color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+    #res { display: none; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border); }
+    #res.show { display: block; }
+    .res-box { border-radius: 12px; padding: 16px; }
+    .ok .res-box { background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.4); }
+    .bad .res-box { background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.4); }
+    .head {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--font-heading); font-size: 18px; font-weight: 800;
+    }
+    .badge {
+      width: 30px; height: 30px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; color: #141418; flex-shrink: 0;
+    }
+    .ok .badge { background: var(--ok); }
+    .bad .badge { background: var(--bad); color: #fff; }
+    .info { margin-top: 12px; font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+    .info b { color: #fff; font-family: var(--font-mono); }
+    .target {
+      margin-top: 10px; padding: 10px 12px; border-radius: 8px;
+      background: #141418; border: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 12px; color: var(--gold-light);
+      word-break: break-all;
+    }
+    .problems { margin: 12px 0 0 18px; color: #fecaca; font-size: 13px; line-height: 1.65; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <a href="/" class="brand">
+        <div class="brand-icon">K</div>
+        <div class="brand-name">KAYZ<span>PEDIA</span></div>
+      </a>
+      <a href="/#suntik" class="back-link">← Kembali ke Store</a>
+    </div>
+
+    <h1>Verifikasi Pesanan <span>Suntik</span></h1>
+    <p class="sub">Tempel pesan WhatsApp pembeli untuk memastikan harga dan kode KZ tidak diubah manual.</p>
+
+    <div class="card">
+      <label for="raw">Pesan Pembeli</label>
+      <textarea id="raw" placeholder="Tempel seluruh isi pesan order Suntik Sosial Media di sini..."></textarea>
+      <button class="btn btn-gold" id="checkBtn">Cek Keaslian Pesanan</button>
+      <div id="res"></div>
+    </div>
+  </div>
+
+  <script src="prices.js"></script>
+  <script src="core.js"></script>
+  <script>
+    function line(text, label) {
+      const re = new RegExp('^[^\\w\\n]*' + label + '\\s*:\\s*(.+?)\\s*$', 'mi');
+      const m = text.match(re);
+      return m ? m[1] : null;
+    }
+    function digits(s) { return Number(String(s).replace(/[^\d]/g, '')); }
+    function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+    const raw = document.getElementById('raw');
+    const res = document.getElementById('res');
+
+    function check() {
+      const text = raw.value;
+      const platform = line(text, 'platform\\/aplikasi');
+      const layanan = line(text, 'layanan suntik');
+      const jumlahS = line(text, 'jumlah');
+      const targetV = line(text, 'target');
+      const totalS = line(text, 'total harga');
+      const kode = line(text, 'kode');
+      const problems = [];
+
+      if (!platform || !layanan || !jumlahS || !targetV || !totalS) {
+        problems.push('Format pesan tidak lengkap / tidak dikenali (kemungkinan diedit manual).');
+      }
+      let expected = null, claimed = null, qty = null;
+      if (platform && layanan && jumlahS && totalS) {
+        qty = digits(jumlahS);
+        claimed = digits(totalS);
+        const label = layanan.replace(/\s*\(.*\)\s*$/, '');
+        const svc = findService(platform, label);
+        if (!svc) {
+          problems.push('Platform/layanan tidak ada di daftar harga.');
+        } else {
+          expected = calcTotal(svc, qty);
+          if (qty < svc.min) problems.push(`Jumlah di bawah minimal (${svc.min}).`);
+          if (qty > MAX_QTY) problems.push('Jumlah melebihi batas per pesanan.');
+          if (claimed !== expected) problems.push(`Total harga TIDAK cocok. Di pesan: ${fmtRp(claimed)}, seharusnya: ${fmtRp(expected)}.`);
+        }
+        if (!isHttpsUrl(targetV)) problems.push('Target bukan link https:// yang valid.');
+        if (!kode) {
+          problems.push('Kode verifikasi tidak ada.');
+        } else {
+          const want = orderCode({ platform, layanan, qty, total: claimed, target: targetV });
+          if (want !== kode) problems.push('Kode verifikasi tidak valid (isi pesan diubah setelah dibuat).');
+        }
+      }
+
+      const ok = problems.length === 0;
+      res.className = 'show ' + (ok ? 'ok' : 'bad');
+      if (ok) {
+        res.innerHTML =
+          `<div class="res-box">` +
+          `<div class="head"><span class="badge">✓</span>Pesanan Asli &amp; Valid</div>` +
+          `<p class="info">Total <b>${fmtRp(expected)}</b> sesuai daftar harga.<br>Jumlah <b>${esc(jumlahS)}</b> • Kode <b>${esc(kode)}</b></p>` +
+          `<div class="target">${esc(targetV)}</div>` +
+          `<div class="row"><button class="btn btn-gold" style="margin:0" id="copyBtn">Salin Target</button><button class="btn btn-ghost" id="againBtn">Cek Lagi</button></div>` +
+          `</div>`;
+        document.getElementById('copyBtn').addEventListener('click', async e => {
+          const btn = e.currentTarget;
+          try { await navigator.clipboard.writeText(targetV); }
+          catch (err) {
+            const ta = document.createElement('textarea');
+            ta.value = targetV; document.body.appendChild(ta); ta.select();
+            document.execCommand('copy'); ta.remove();
+          }
+          btn.textContent = '✓ Tersalin';
+          setTimeout(() => btn.textContent = 'Salin Target', 1500);
+        });
+      } else {
+        res.innerHTML =
+          `<div class="res-box">` +
+          `<div class="head"><span class="badge">!</span>Pesanan Mencurigakan</div>` +
+          `<ul class="problems">${problems.map(p => '<li>' + esc(p) + '</li>').join('')}</ul>` +
+          (expected !== null ? `<p class="info">Harga seharusnya: <b>${fmtRp(expected)}</b></p>` : '') +
+          `<div class="row" style="grid-template-columns:1fr;"><button class="btn btn-ghost" id="againBtn">Cek Lagi</button></div>` +
+          `</div>`;
+      }
+      document.getElementById('againBtn').addEventListener('click', () => {
+        raw.value = ''; res.className = ''; res.innerHTML = ''; raw.focus();
+      });
+    }
+    document.getElementById('checkBtn').addEventListener('click', check);
+  </script>
+</body>
+</html>

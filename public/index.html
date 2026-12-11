@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Top Up Mobile Legends Termurah, Proses Cepat &amp; Instan - KAYZ TOP UP</title>
-  <meta name="description" content="Top Up Diamond Mobile Legends: Bang Bang murah, aman, cepat, dan terpercaya hanya di KAYZ TOP UP.">
+  <title>KAYZ TOP UP — Dashboard Top Up MLBB, Panel Bot WA &amp; Suntik Sosmed</title>
+  <meta name="description" content="KAYZ TOP UP Official: Top Up Diamond Mobile Legends instan, Panel Bot WA Pterodactyl Node.js, dan Suntik All Sosial Media dalam satu dashboard.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@600;700;800&family=Orbitron:wght@700;800;900&family=Outfit:wght@400;500;600;700&family=Oxanium:wght@600;700;800&display=swap" rel="stylesheet">
@@ -19,7 +19,7 @@
 
       /* Palette: Dark Obsidian + Royal Gold */
       --bg-body: #141418;
-      --bg-nav: rgba(20, 20, 24, 0.92);
+      --bg-nav: rgba(20, 20, 24, 0.94);
       --bg-card: #1f1f26;
       --bg-card-2: #25252e;
       --bg-card-hover: #2d2d38;
@@ -37,6 +37,7 @@
       --text-muted: #71717a;
       --success: #22c55e;
       --success-bg: rgba(34, 197, 94, 0.12);
+      --warn: #f59e0b;
       --danger: #ef4444;
       --danger-bg: rgba(239, 68, 68, 0.12);
       --radius-sm: 8px;
@@ -72,6 +73,13 @@
     button { font-family: var(--font-heading); cursor: pointer; }
     input { font-family: var(--font-body); }
 
+    .view-section[hidden] { display: none !important; }
+    .view-section { animation: viewFade 0.25s ease-out; }
+    @keyframes viewFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     /* ================= NAVBAR ================= */
     .navbar {
       position: sticky;
@@ -98,6 +106,9 @@
       align-items: center;
       gap: 10px;
       flex-shrink: 0;
+      background: none;
+      border: none;
+      text-align: left;
     }
 
     .brand-icon {
@@ -142,7 +153,7 @@
 
     .nav-search {
       flex: 1;
-      max-width: 460px;
+      max-width: 440px;
       position: relative;
       display: none;
     }
@@ -199,6 +210,10 @@
       color: var(--text-primary);
     }
 
+    @media (max-width: 420px) {
+      .region-pill { display: none; }
+    }
+
     .btn-cs {
       display: inline-flex;
       align-items: center;
@@ -222,7 +237,7 @@
 
     .nav-menu-wrap {
       border-top: 1px solid var(--border);
-      background: rgba(24, 24, 30, 0.7);
+      background: rgba(24, 24, 30, 0.72);
     }
 
     .nav-menu {
@@ -231,7 +246,7 @@
       padding: 0 16px;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       overflow-x: auto;
       scrollbar-width: none;
     }
@@ -242,9 +257,9 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 11px 14px;
+      padding: 11px 13px;
       font-family: var(--font-heading);
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.3px;
       color: var(--text-secondary);
@@ -260,20 +275,20 @@
     .nav-link.active::after {
       content: "";
       position: absolute;
-      left: 12px;
-      right: 12px;
+      left: 10px;
+      right: 10px;
       bottom: 0;
       height: 2.5px;
       border-radius: 99px 99px 0 0;
       background: var(--gold);
     }
 
-    /* ================= HERO BANNER ================= */
+    /* ================= HERO BANNER (SHARED) ================= */
     .hero-banner {
       position: relative;
       background:
         radial-gradient(ellipse 65% 90% at 80% 20%, rgba(234, 179, 8, 0.22), transparent 65%),
-        radial-gradient(ellipse 55% 80% at 15% 80%, rgba(56, 189, 248, 0.18), transparent 65%),
+        radial-gradient(ellipse 55% 80% at 15% 80%, rgba(56, 189, 248, 0.16), transparent 65%),
         linear-gradient(135deg, #16161d 0%, #1c1926 48%, #141418 100%);
       border-bottom: 1px solid var(--border);
       overflow: hidden;
@@ -294,10 +309,10 @@
       position: relative;
       max-width: 1220px;
       margin: 0 auto;
-      padding: 28px 16px 26px;
+      padding: 26px 16px 26px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
 
     .breadcrumb {
@@ -308,6 +323,19 @@
       font-size: 12px;
       color: var(--text-muted);
     }
+
+    .breadcrumb button {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 0;
+      transition: color 0.2s;
+    }
+
+    .breadcrumb button:hover { color: var(--gold-light); }
 
     .breadcrumb span.current {
       color: var(--gold-light);
@@ -322,16 +350,16 @@
     }
 
     .game-thumb {
-      width: 96px;
-      height: 96px;
+      width: 94px;
+      height: 94px;
       border-radius: 22px;
       background:
-        radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.28), transparent 65%),
+        radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.26), transparent 65%),
         linear-gradient(145deg, #1a2444 0%, #0d1324 58%, #2a200d 100%);
       border: 2px solid rgba(250, 204, 21, 0.65);
       box-shadow:
         0 14px 36px rgba(0, 0, 0, 0.55),
-        0 0 28px rgba(56, 189, 248, 0.22),
+        0 0 28px rgba(234, 179, 8, 0.18),
         inset 0 1px 0 rgba(255, 255, 255, 0.18);
       display: flex;
       align-items: center;
@@ -344,13 +372,23 @@
 
     .game-thumb:hover {
       transform: rotate(0deg) scale(1.04);
-      box-shadow:
-        0 16px 40px rgba(0, 0, 0, 0.6),
-        0 0 34px rgba(250, 204, 21, 0.32);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 34px rgba(250, 204, 21, 0.32);
+    }
+
+    .game-thumb.gold-theme {
+      background:
+        radial-gradient(circle at 50% 35%, rgba(250, 204, 21, 0.28), transparent 65%),
+        linear-gradient(145deg, #2b210e 0%, #15141b 58%, #291c09 100%);
+    }
+
+    .game-thumb.emerald-theme {
+      background:
+        radial-gradient(circle at 50% 35%, rgba(34, 197, 94, 0.24), transparent 65%),
+        linear-gradient(145deg, #142a22 0%, #13151e 58%, #2a200d 100%);
     }
 
     @media (max-width: 640px) {
-      .game-thumb { width: 78px; height: 78px; border-radius: 18px; }
+      .game-thumb { width: 76px; height: 76px; border-radius: 18px; }
     }
 
     .game-meta { flex: 1; min-width: 220px; }
@@ -402,7 +440,7 @@
     .trust-badges {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 9px;
       margin-top: 12px;
     }
 
@@ -423,7 +461,371 @@
 
     .trust-pill svg { color: var(--gold-light); flex-shrink: 0; }
 
-    /* ================= MAIN LAYOUT ================= */
+    /* ================= DASHBOARD HOME ================= */
+    .dash-hero {
+      position: relative;
+      background:
+        radial-gradient(ellipse 65% 95% at 85% 15%, rgba(234, 179, 8, 0.25), transparent 62%),
+        radial-gradient(ellipse 55% 80% at 10% 85%, rgba(56, 189, 248, 0.15), transparent 65%),
+        linear-gradient(135deg, #16161d 0%, #1c1926 50%, #141418 100%);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .dash-hero-inner {
+      position: relative;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 36px 16px 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .dash-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold-light);
+      background: var(--gold-soft);
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      padding: 5px 12px;
+      border-radius: 99px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .dash-eyebrow i {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #4ade80; box-shadow: 0 0 8px #4ade80;
+    }
+
+    .dash-title {
+      font-family: var(--font-logo);
+      font-size: clamp(23px, 4.2vw, 34px);
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: 0.4px;
+      color: #fff;
+      max-width: 660px;
+    }
+
+    .dash-title span { color: var(--gold-light); }
+
+    .dash-subtitle {
+      margin-top: 10px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--text-secondary);
+      max-width: 580px;
+    }
+
+    .dash-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(92px, 1fr));
+      gap: 10px;
+    }
+
+    .dash-stat-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      text-align: center;
+    }
+
+    .dash-stat-num {
+      font-family: var(--font-logo);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--gold-light);
+      line-height: 1.15;
+    }
+
+    .dash-stat-lbl {
+      font-family: var(--font-card);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .dash-container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px 16px 46px;
+    }
+
+    .dash-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .dash-section-title {
+      font-family: var(--font-heading);
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .dash-section-title::before {
+      content: "";
+      width: 4px;
+      height: 20px;
+      border-radius: 99px;
+      background: var(--gold-gradient);
+    }
+
+    .dash-section-sub {
+      font-family: var(--font-card);
+      font-size: 12px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-bottom: 34px;
+    }
+
+    @media (min-width: 820px) {
+      .services-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .service-card {
+      position: relative;
+      background: linear-gradient(180deg, #23232c 0%, #1b1b22 100%);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+      box-shadow: var(--shadow-card);
+    }
+
+    .service-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--gold-gradient);
+      opacity: 0.45;
+      transition: opacity 0.25s;
+    }
+
+    .service-card:hover {
+      border-color: rgba(250, 204, 21, 0.65);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45), 0 0 24px rgba(234, 179, 8, 0.14);
+    }
+
+    .service-card:hover::before { opacity: 1; }
+
+    .svc-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .svc-icon-box {
+      width: 62px;
+      height: 62px;
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(250, 204, 21, 0.2), rgba(15, 23, 42, 0.72));
+      border: 1.5px solid rgba(250, 204, 21, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .svc-icon-box.blue {
+      background: radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.25), rgba(15, 23, 42, 0.75));
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    .svc-icon-box.green {
+      background: radial-gradient(circle at 50% 35%, rgba(34, 197, 94, 0.22), rgba(15, 23, 42, 0.75));
+      border-color: rgba(34, 197, 94, 0.38);
+    }
+
+    .svc-badge {
+      font-family: var(--font-card);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      color: var(--gold-light);
+    }
+
+    .svc-title {
+      font-family: var(--font-logo);
+      font-size: 17px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 6px;
+      letter-spacing: 0.3px;
+    }
+
+    .svc-desc {
+      font-family: var(--font-body);
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .svc-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.08);
+      font-family: var(--font-card);
+      font-size: 12.5px;
+      color: #d4d4d8;
+    }
+
+    .svc-features li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .svc-features li::before {
+      content: "✦";
+      color: var(--gold-light);
+      font-size: 10px;
+    }
+
+    .svc-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .svc-price-lbl {
+      font-family: var(--font-body);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .svc-price-val {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    .svc-go-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      background: var(--gold-gradient);
+      color: #141418;
+      border: none;
+      font-family: var(--font-heading);
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      box-shadow: 0 4px 14px var(--gold-glow);
+    }
+
+    /* Tools & Community Grid on Dashboard */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .tools-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .tool-tile {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      color: var(--text-primary);
+      transition: all 0.2s;
+    }
+
+    .tool-tile:hover {
+      border-color: rgba(234, 179, 8, 0.5);
+      background: var(--bg-card-2);
+      transform: translateY(-2px);
+    }
+
+    .tool-ico {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(234, 179, 8, 0.3);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tool-name {
+      font-family: var(--font-card);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.25;
+    }
+
+    .tool-sub {
+      font-family: var(--font-body);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* ================= MAIN 2-COLUMN LAYOUT (SERVICES) ================= */
     .main-container {
       max-width: 1220px;
       margin: 0 auto;
@@ -507,6 +909,22 @@
       margin-top: 1px;
     }
 
+    .check-pill {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #4ade80;
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
     /* Desktop Order Summary */
     .summary-card {
       display: none;
@@ -537,6 +955,7 @@
     }
 
     .summary-details.show { display: flex; }
+    .summary-details.always-show { display: flex; }
 
     .summary-item-preview {
       display: flex;
@@ -733,7 +1152,7 @@
 
     .step-body { padding: 18px; }
 
-    /* ================= STEP 1: AUTO DETECT ID (INSTANT, NO SPINNER) ================= */
+    /* ================= INPUTS & AUTO STATUS (MLBB) ================= */
     .account-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -787,13 +1206,17 @@
       background: #30303b;
     }
 
+    .field-input.invalid-input {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 3px var(--danger-bg);
+    }
+
     input[type=number]::-webkit-inner-spin-button,
     input[type=number]::-webkit-outer-spin-button {
       -webkit-appearance: none;
       margin: 0;
     }
 
-    /* Hidden by default; pops in instantly with valid OR error result (no spinner!) */
     .auto-status {
       display: none;
       margin-top: 12px;
@@ -894,7 +1317,18 @@
       color: #d4d4d8;
     }
 
-    /* ================= STEP 2: DIAMOND CATALOG ONLY ================= */
+    .field-err {
+      display: none;
+      margin-top: 6px;
+      font-family: var(--font-card);
+      font-size: 12px;
+      font-weight: 600;
+      color: #f87171;
+    }
+
+    .field-err.show { display: block; }
+
+    /* ================= MLBB DIAMOND CATALOG ================= */
     .catalog-toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -1024,8 +1458,7 @@
       width: 40px;
       height: 40px;
       border-radius: 11px;
-      background:
-        radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.22) 0%, rgba(15, 23, 42, 0.65) 100%);
+      background: radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.22) 0%, rgba(15, 23, 42, 0.65) 100%);
       border: 1px solid rgba(56, 189, 248, 0.22);
       display: flex;
       align-items: center;
@@ -1088,14 +1521,447 @@
       color: #7dd3fc;
     }
 
-    /* ================= STEP 3: VIA ADMIN ONLY ================= */
+    /* ================= PANEL BOT WA (PTERODACTYL) ================= */
+    .ptero-rig-box {
+      background:
+        radial-gradient(ellipse 65% 80% at 50% 45%, rgba(234, 179, 8, 0.18), transparent 70%),
+        #16161d;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 16px 14px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .ptero-rig {
+      height: 126px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ptero-rig svg {
+      transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.4s ease;
+    }
+
+    .power-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .power-bar {
+      width: 150px;
+      height: 6px;
+      background: #2b2b36;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .power-bar i {
+      display: block;
+      height: 100%;
+      width: 12%;
+      background: linear-gradient(90deg, #ca8a04, #facc15, #fef08a);
+      transition: width 0.35s ease;
+    }
+
+    .runtime-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 99px;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      background: rgba(34, 197, 94, 0.1);
+      font-family: var(--font-card);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #86efac;
+      margin-bottom: 18px;
+    }
+
+    .runtime-pill .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #4ade80; box-shadow: 0 0 8px #4ade80;
+    }
+
+    .slider-block { margin-bottom: 22px; }
+    .slider-block:last-of-type { margin-bottom: 0; }
+
+    .slider-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .slider-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-card);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .slider-badge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--gold-soft);
+      color: var(--gold-light);
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      padding: 4px 11px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .fill-track {
+      position: relative;
+      height: 22px;
+      display: flex;
+      align-items: center;
+    }
+
+    .fill-track .fill {
+      position: absolute;
+      left: 0;
+      height: 7px;
+      border-radius: 99px;
+      background: var(--gold-gradient);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    input[type=range].kayz-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 7px;
+      border-radius: 99px;
+      background: #30303c;
+      outline: none;
+      cursor: pointer;
+      position: relative;
+    }
+
+    input[type=range].kayz-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fef9c3, #eab308);
+      border: 2px solid #141418;
+      box-shadow: 0 0 0 4px rgba(234, 179, 8, 0.22), 0 4px 10px rgba(0, 0, 0, 0.5);
+      position: relative;
+      z-index: 2;
+      cursor: pointer;
+    }
+
+    input[type=range].kayz-range::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fef9c3, #eab308);
+      border: 2px solid #141418;
+      box-shadow: 0 0 0 4px rgba(234, 179, 8, 0.22);
+      cursor: pointer;
+    }
+
+    .panel-breakdown {
+      margin-top: 20px;
+      padding: 15px 16px;
+      border-radius: var(--radius-md);
+      background: #16161d;
+      border: 1px dashed var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+    }
+
+    .pbd-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      color: var(--text-secondary);
+      gap: 10px;
+    }
+
+    .pbd-row span:last-child { color: #fff; font-weight: 700; }
+
+    .pbd-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .pbd-total .lbl {
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .pbd-total .val {
+      font-family: var(--font-mono);
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    /* ================= SUNTIK ALL SOSMED ================= */
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .platform-grid { grid-template-columns: 1fr; }
+    }
+
+    .plat-card {
+      position: relative;
+      background: var(--bg-card-2);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      font-family: var(--font-card);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: all 0.2s;
+    }
+
+    .plat-card:hover {
+      border-color: rgba(234, 179, 8, 0.45);
+      color: #fff;
+      background: var(--bg-card-hover);
+    }
+
+    .plat-card.active {
+      background: linear-gradient(145deg, rgba(234, 179, 8, 0.16), #25252e);
+      border-color: var(--gold);
+      color: var(--gold-light);
+      box-shadow: 0 0 0 1px var(--gold), 0 8px 20px rgba(234, 179, 8, 0.15);
+    }
+
+    .layanan-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .layanan-grid { grid-template-columns: 1fr; }
+    }
+
+    .layanan-card {
+      position: relative;
+      background: var(--bg-card-2);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      text-align: left;
+      transition: all 0.2s;
+    }
+
+    .layanan-card:hover {
+      border-color: rgba(234, 179, 8, 0.45);
+      background: var(--bg-card-hover);
+      transform: translateY(-1px);
+    }
+
+    .layanan-card.active {
+      background: linear-gradient(145deg, rgba(234, 179, 8, 0.16), #25252e);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px var(--gold);
+    }
+
+    .layanan-name {
+      font-family: var(--font-card);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .layanan-rate {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-top: 4px;
+    }
+
+    .layanan-meta {
+      font-family: var(--font-body);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .reaction-box {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-strong);
+    }
+
+    .reaction-box.open { display: block; animation: fadeSlideIn 0.2s ease-out; }
+
+    .emoji-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .emoji-chip {
+      padding: 8px 14px;
+      border-radius: 99px;
+      background: var(--bg-input);
+      border: 1.5px solid var(--border-strong);
+      color: var(--text-primary);
+      font-family: var(--font-card);
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.18s;
+    }
+
+    .emoji-chip:hover { border-color: var(--gold); }
+    .emoji-chip.active {
+      background: var(--gold-gradient);
+      border-color: transparent;
+      color: #141418;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 9px;
+    }
+
+    .preset-btn {
+      padding: 5px 12px;
+      border-radius: 99px;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      transition: all 0.18s;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+      background: var(--gold-soft);
+    }
+
+    .perm-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-card);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .perm-dot {
+      width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+    }
+
+    .perm-dot.ok { background: #4ade80; box-shadow: 0 0 8px #4ade80; }
+    .perm-dot.warn { background: #fbbf24; box-shadow: 0 0 8px #fbbf24; }
+
+    /* Price List Accordion in Suntik */
+    .pricelist-details {
+      margin-top: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .pricelist-details summary {
+      cursor: pointer;
+      font-family: var(--font-heading);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold-light);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pricelist-details summary::-webkit-details-marker { display: none; }
+
+    .pl-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (min-width: 640px) {
+      .pl-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .pl-cat {
+      font-family: var(--font-card);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      margin-bottom: 6px;
+    }
+
+    .pl-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      padding: 5px 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.07);
+      color: var(--text-secondary);
+      gap: 8px;
+    }
+
+    .pl-item span:last-child {
+      font-family: var(--font-mono);
+      color: #fff;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* ================= VIA ADMIN PAYMENT CARD ================= */
     .admin-pay-card {
       position: relative;
       background: linear-gradient(145deg, rgba(234, 179, 8, 0.12) 0%, #1c1c24 100%);
       border: 1.5px solid var(--gold);
       border-radius: var(--radius-md);
       padding: 16px;
-      cursor: pointer;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -1340,6 +2206,8 @@
       box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.45);
     }
 
+    .mobile-sticky.hide-bar { display: none !important; }
+
     @media (min-width: 1024px) {
       .mobile-sticky { display: none; }
     }
@@ -1363,7 +2231,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 190px;
+      max-width: 195px;
     }
 
     .mobile-total-price {
@@ -1604,7 +2472,7 @@
 </head>
 <body>
 
-  <!-- SHARED PREMIUM CRYSTAL DIAMOND SVG GRADIENTS -->
+  <!-- SHARED PREMIUM SVG GRADIENTS -->
   <svg width="0" height="0" style="position:absolute; width:0; height:0; overflow:hidden;" aria-hidden="true">
     <defs>
       <linearGradient id="dmTop" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -1638,6 +2506,11 @@
         <stop offset="50%" stop-color="#eab308"/>
         <stop offset="100%" stop-color="#a16207"/>
       </linearGradient>
+      <linearGradient id="pteroGoldWing" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fef08a"/>
+        <stop offset="55%" stop-color="#eab308"/>
+        <stop offset="100%" stop-color="#a16207"/>
+      </linearGradient>
     </defs>
   </svg>
 
@@ -1650,19 +2523,19 @@
   <!-- NAVBAR -->
   <header class="navbar">
     <div class="nav-top">
-      <a href="#" class="brand">
+      <button type="button" class="brand" onclick="switchView('dashboard')">
         <div class="brand-icon">K</div>
         <div class="brand-text">
           <div class="brand-name">KAYZ<span>PEDIA</span></div>
           <div class="brand-sub">KAYZ TOP UP OFFICIAL</div>
         </div>
-      </a>
+      </button>
 
       <div class="nav-search">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
         </svg>
-        <input type="text" id="global-search" placeholder="Cari nominal diamond (cth: 85, 172, 257)...">
+        <input type="text" id="global-search" placeholder="Cari layanan atau nominal diamond (cth: ML, Panel, Suntik, 85)...">
       </div>
 
       <div class="nav-actions">
@@ -1677,10 +2550,22 @@
     </div>
 
     <div class="nav-menu-wrap">
-      <nav class="nav-menu">
-        <button class="nav-link active" onclick="scrollToTop()">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4m-2-2v4m7-3h.01M18 13h.01"/></svg>
-          Topup
+      <nav class="nav-menu" id="main-nav">
+        <button class="nav-link active" data-view="dashboard" onclick="switchView('dashboard')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          Dashboard
+        </button>
+        <button class="nav-link" data-view="mlbb" onclick="switchView('mlbb')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 22 9 12 22 2 9 12 2"/></svg>
+          Top Up ML
+        </button>
+        <button class="nav-link" data-view="panel" onclick="switchView('panel')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg>
+          Panel Bot WA
+        </button>
+        <button class="nav-link" data-view="suntik" onclick="switchView('suntik')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          Suntik Sosmed
         </button>
         <button class="nav-link" onclick="openModal('modal-region')">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
@@ -1690,305 +2575,925 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10.01"/><line x1="12" y1="10" x2="12" y2="10.01"/><line x1="16" y1="10" x2="16" y2="10.01"/><line x1="8" y1="14" x2="8" y2="14.01"/><line x1="12" y1="14" x2="12" y2="14.01"/><line x1="16" y1="14" x2="16" y2="14.01"/></svg>
           Kalkulator WR
         </button>
-        <button class="nav-link" onclick="document.getElementById('faq-section').scrollIntoView({behavior:'smooth'})">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          Panduan &amp; FAQ
-        </button>
       </nav>
     </div>
   </header>
 
-  <!-- HERO BANNER -->
-  <section class="hero-banner">
-    <div class="hero-pattern"></div>
-    <div class="hero-inner">
-      <div class="breadcrumb">
-        <span>Beranda</span>
-        <span>›</span>
-        <span>Top Up Game</span>
-        <span>›</span>
-        <span class="current">Mobile Legends</span>
-      </div>
-
-      <div class="game-header">
-        <div class="game-thumb" aria-hidden="true">
-          <!-- Premium Multi-Faceted MLBB Crystal Diamond Emblem -->
-          <svg width="68" height="68" viewBox="0 0 64 64" fill="none">
-            <!-- Golden Shield Crest -->
-            <path d="M32 3L56 14V32C56 46.5 45.5 56 32 61C18.5 56 8 46.5 8 32V14L32 3Z" fill="url(#heroShieldGold)" fill-opacity="0.14" stroke="url(#heroShieldGold)" stroke-width="2.2"/>
-            <!-- Faceted Radiant Diamond -->
-            <polygon points="22,17 42,17 50,27 32,50 14,27" fill="url(#dmDeep)" stroke="#bae6fd" stroke-width="1.3" stroke-linejoin="round"/>
-            <polygon points="22,17 42,17 38,27 26,27" fill="url(#dmTop)"/>
-            <polygon points="22,17 26,27 14,27" fill="url(#dmLeft)"/>
-            <polygon points="42,17 50,27 38,27" fill="url(#dmRight)"/>
-            <polygon points="26,27 38,27 32,50" fill="url(#dmCore)"/>
-            <polygon points="14,27 26,27 32,50" fill="#0284c7" fill-opacity="0.88"/>
-            <polygon points="38,27 50,27 32,50" fill="#1d4ed8" fill-opacity="0.92"/>
-            <!-- Crisp Inner Specular Highlights -->
-            <polygon points="25,18.5 39,18.5 36.5,24.5 27.5,24.5" fill="#ffffff" fill-opacity="0.55"/>
-            <line x1="14" y1="27" x2="50" y2="27" stroke="#e0f2fe" stroke-opacity="0.65" stroke-width="0.9"/>
-            <!-- Golden Sparkles -->
-            <path d="M51 11L52.2 14.2L55.4 15.4L52.2 16.6L51 19.8L49.8 16.6L46.6 15.4L49.8 14.2Z" fill="url(#dmGoldSpark)"/>
-            <path d="M13 38L13.8 40.2L16 41L13.8 41.8L13 44L12.2 41.8L10 41L12.2 40.2Z" fill="#f0f9ff"/>
-          </svg>
-        </div>
-
-        <div class="game-meta">
-          <div class="game-title-row">
-            <h1 class="game-title">Mobile Legends</h1>
-            <span class="official-tag">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-              Official Store
-            </span>
-          </div>
-          <div class="game-publisher">Moonton • Top Up Diamond MLBB Instant &amp; Terpercaya</div>
-
-          <div class="trust-badges">
-            <div class="trust-pill">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-              Proses Cepat
-            </div>
-            <div class="trust-pill">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-              Order Via Admin WA
-            </div>
-            <div class="trust-pill">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              Pembayaran Aman
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- MAIN CONTENT -->
-  <main class="main-container">
-    <!-- LEFT SIDEBAR -->
-    <aside class="sidebar">
-      <!-- Desktop Sticky Order Summary -->
-      <div class="side-card summary-card" id="desktop-summary">
-        <div class="side-card-title">
-          <span>Ringkasan Pesanan</span>
-          <span style="font-family:var(--font-logo); font-size:10.5px; color:var(--gold-light); letter-spacing:0.8px;">KAYZ TOP UP</span>
-        </div>
-
-        <div class="summary-empty" id="summary-empty">
-          Belum ada diamond yang dipilih.<br>Masukkan ID &amp; pilih nominal diamond dulu ya!
-        </div>
-
-        <div class="summary-details" id="summary-details">
-          <div class="summary-item-preview">
-            <div class="item-svg-wrap" id="summary-icon"></div>
-            <div style="min-width:0; flex:1;">
-              <div style="font-family:var(--font-card); font-size:14px; font-weight:700; color:#fff;" id="summary-item-name">-</div>
-              <div style="font-size:11.5px; color:var(--text-secondary);">Mobile Legends: Bang Bang</div>
-            </div>
-          </div>
-
-          <div class="summary-row">
-            <span>Nickname</span>
-            <strong id="summary-nick" style="color:var(--text-muted);">Belum terdeteksi</strong>
-          </div>
-          <div class="summary-row">
-            <span>ID (Server)</span>
-            <strong class="mono-val" id="summary-id">-</strong>
-          </div>
-          <div class="summary-row">
-            <span>Region</span>
-            <strong id="summary-region">-</strong>
-          </div>
-          <div class="summary-row">
-            <span>Pembayaran</span>
-            <strong id="summary-pay" style="color:#4ade80;">Via Admin</strong>
-          </div>
-
-          <div class="summary-divider"></div>
-
-          <div class="summary-total-row">
-            <span>Total Pembayaran</span>
-            <strong id="summary-total">Rp 0</strong>
-          </div>
-        </div>
-
-        <button class="btn-primary-gold" id="btn-order-desktop" onclick="handleOrderClick()">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
-          </svg>
-          Pesan Sekarang!
-        </button>
-      </div>
-
-      <!-- Cara Top Up Singkat -->
-      <div class="side-card">
-        <div class="side-card-title">
-          <span>Cara Top Up</span>
-          <span style="font-family:var(--font-card); font-size:11px; color:var(--gold-light); text-transform:uppercase;">3 Langkah</span>
-        </div>
-        <ul class="guide-list">
-          <li><span class="guide-num">1</span><span>Ketik User ID &amp; Server — nickname &amp; region langsung muncul otomatis.</span></li>
-          <li><span class="guide-num">2</span><span>Pilih nominal Diamond Mobile Legends yang diinginkan.</span></li>
-          <li><span class="guide-num">3</span><span>Klik <b>Pesan Sekarang!</b> untuk menyelesaikan order Via Admin WhatsApp.</span></li>
-        </ul>
-        <button type="button" class="btn-region-quick" onclick="openModal('modal-region')">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-          Buka Tool Cek Region ML
-        </button>
-      </div>
-    </aside>
-
-    <!-- RIGHT STEPS COLUMN (3 CLEAN STEPS) -->
-    <div class="steps-column">
-
-      <!-- STEP 1: MASUKKAN DATA AKUN (INSTANT AUTO DETECT, NO SPINNER) -->
-      <section class="step-card" id="step-account">
-        <div class="step-header">
-          <div class="step-badge">1</div>
-          <h2 class="step-title">Masukkan Data Akun</h2>
-          <button type="button" class="step-help-btn" onclick="openModal('modal-guide')">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            Cara Cek ID
-          </button>
-        </div>
-        <div class="step-body">
-          <div class="account-grid">
-            <div class="field-group">
-              <label class="field-label" for="idgame">User ID</label>
-              <input
-                type="text"
-                inputmode="numeric"
-                id="idgame"
-                class="field-input"
-                placeholder="Ketikan ID"
-                autocomplete="off"
-              >
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="server">Server / Zone</label>
-              <input
-                type="text"
-                inputmode="numeric"
-                id="server"
-                class="field-input"
-                placeholder="Ketikan Server"
-                autocomplete="off"
-              >
-            </div>
-          </div>
-
-          <!-- Instant Result Box: Only appears with Valid (Berhasil) or Error (Salah) — ZERO spinner -->
-          <div class="auto-status" id="auto-status"></div>
-
-          <p class="field-note">
-            Ketik ID dan Server akun MLBB kamu — data nickname &amp; region langsung muncul otomatis. Bisa juga langsung paste format <b>536326644 (1234)</b> ke kolom User ID.
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: DASHBOARD HUB (CEK SEMUA OPSI LAYANAN)                        -->
+  <!-- ===================================================================== -->
+  <div id="view-dashboard" class="view-section">
+    <section class="dash-hero">
+      <div class="hero-pattern"></div>
+      <div class="dash-hero-inner">
+        <div>
+          <div class="dash-eyebrow"><i></i> KAYZ TOP UP • ALL-IN-ONE DASHBOARD</div>
+          <h1 class="dash-title">Pilih Layanan Digital <span>KAYZPEDIA</span> Dalam Satu Tempat</h1>
+          <p class="dash-subtitle">
+            Top Up Diamond Mobile Legends otomatis cek ID, sewa Panel Bot WA Pterodactyl Node.js anti-delay, dan Suntik All Sosial Media langsung via Admin WhatsApp.
           </p>
         </div>
-      </section>
 
-      <!-- STEP 2: PILIH NOMINAL DIAMOND -->
-      <section class="step-card" id="step-nominal">
-        <div class="step-header">
-          <div class="step-badge">2</div>
-          <h2 class="step-title">Pilih Nominal Diamond</h2>
-        </div>
-        <div class="step-body">
-          <div class="catalog-toolbar">
-            <div class="sub-section-title">
-              <span style="display:inline-flex; align-items:center;" id="header-diamond-icon"></span>
-              <span>Top Up Instant</span>
-              <span class="sub-section-pill">Masuk 1-3 Menit</span>
-            </div>
-            <div class="mini-filter">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-              </svg>
-              <input type="text" id="catalog-search" placeholder="Cari nominal (cth: 85, 172, 257)">
-            </div>
+        <div class="dash-stats">
+          <div class="dash-stat-box">
+            <div class="dash-stat-num">3</div>
+            <div class="dash-stat-lbl">Layanan Utama</div>
           </div>
-
-          <div class="items-grid" id="grid-diamond"></div>
-
-          <div id="empty-search" style="display:none; text-align:center; padding:28px 12px; color:var(--text-muted); font-size:13px;">
-            Nominal diamond yang kamu cari tidak ditemukan. Coba angka lain ya!
+          <div class="dash-stat-box">
+            <div class="dash-stat-num">64+</div>
+            <div class="dash-stat-lbl">Paket Diamond</div>
+          </div>
+          <div class="dash-stat-box">
+            <div class="dash-stat-num">24/7</div>
+            <div class="dash-stat-lbl">Admin WA</div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- STEP 3: PEMBAYARAN VIA ADMIN ONLY -->
-      <section class="step-card" id="step-payment">
-        <div class="step-header">
-          <div class="step-badge">3</div>
-          <h2 class="step-title">Metode Pembayaran</h2>
-        </div>
-        <div class="step-body">
-          <div class="admin-pay-card" id="pay-via-admin">
-            <div class="admin-pay-check">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2">
-                <polyline points="20 6 9 17 4 12"/>
-              </svg>
+    <section class="dash-container">
+      <div class="dash-section-head">
+        <h2 class="dash-section-title">Katalog Layanan KAYZ</h2>
+        <span class="dash-section-sub">Klik layanan untuk mulai order</span>
+      </div>
+
+      <div class="services-grid" id="dashboard-services-grid">
+        <!-- OPSI 1: TOP UP MLBB -->
+        <article class="service-card" data-keywords="mobile legends mlbb diamond topup game" onclick="switchView('mlbb')">
+          <div>
+            <div class="svc-card-top">
+              <div class="svc-icon-box blue" id="dash-ico-mlbb"></div>
+              <span class="svc-badge">TOP UP GAME</span>
             </div>
+            <div style="margin-top:16px;">
+              <h3 class="svc-title">Top Up Mobile Legends</h3>
+              <p class="svc-desc">Top up Diamond MLBB resmi, cepat, dan aman. Ketik User ID &amp; Server langsung muncul nickname + region otomatis.</p>
+            </div>
+            <ul class="svc-features">
+              <li>64 Pilihan Nominal Diamond (10 – 1045 DM)</li>
+              <li>Auto Deteksi Nickname &amp; Region Akun</li>
+              <li>Order Langsung Via Admin WhatsApp</li>
+            </ul>
+          </div>
+          <div class="svc-card-foot">
+            <div>
+              <div class="svc-price-lbl">Mulai dari</div>
+              <div class="svc-price-val">Rp 6.420</div>
+            </div>
+            <span class="svc-go-btn">Pilih Layanan →</span>
+          </div>
+        </article>
 
-            <div class="admin-pay-top">
-              <div class="admin-pay-brand">
-                <div class="wa-badge-icon">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-                  </svg>
-                </div>
-                <div>
-                  <div class="admin-pay-name">Via Admin (WhatsApp)</div>
-                  <div class="admin-pay-sub">Admin KAYZ • +62 851-4201-7734</div>
-                </div>
+        <!-- OPSI 2: PANEL BOT WA -->
+        <article class="service-card" data-keywords="panel bot wa pterodactyl hosting server nodejs ram cpu disk" onclick="switchView('panel')">
+          <div>
+            <div class="svc-card-top">
+              <div class="svc-icon-box">
+                <svg width="38" height="34" viewBox="0 0 220 180" fill="none">
+                  <path d="M110 95 C70 40, 20 20, 5 55 C40 60, 65 75, 90 100 Z" fill="url(#pteroGoldWing)"/>
+                  <path d="M110 95 C150 30, 205 15, 215 50 C175 55, 145 72, 118 100 Z" fill="url(#pteroGoldWing)"/>
+                  <path d="M110 95 C95 100, 80 115, 78 130 C90 128, 100 122, 108 112 Z" fill="#eab308"/>
+                  <path d="M55 70 L108 96 L60 92 Z" fill="#fef08a"/>
+                  <circle cx="95" cy="83" r="4" fill="#141418"/>
+                  <path d="M118 108 L128 128 L112 122 Z" fill="#ca8a04"/>
+                </svg>
               </div>
-              <div class="admin-pay-price" data-pay-price>Rp 0</div>
+              <span class="svc-badge">VIP SERVER</span>
             </div>
+            <div style="margin-top:16px;">
+              <h3 class="svc-title">Panel Bot WA</h3>
+              <p class="svc-desc">Rakit server Pterodactyl Node.js sesuai kebutuhan bot WhatsApp-mu. Geser slider RAM, Disk, dan CPU—harga otomatis terhitung.</p>
+            </div>
+            <ul class="svc-features">
+              <li>Custom RAM &amp; Disk 1–20 GB + CPU 10–150%</li>
+              <li>Server Prioritas Anti-Delay (Node.js)</li>
+              <li>Masa Aktif Full 30 Hari + Garansi</li>
+            </ul>
+          </div>
+          <div class="svc-card-foot">
+            <div>
+              <div class="svc-price-lbl">Mulai dari</div>
+              <div class="svc-price-val">Rp 2.000/bln</div>
+            </div>
+            <span class="svc-go-btn">Rakit Server →</span>
+          </div>
+        </article>
 
-            <div class="admin-pay-bottom">
-              <span>Order otomatis dikirim ke WhatsApp Admin untuk info pembayaran &amp; proses cepat.</span>
-              <span class="pay-best-tag">TERPILIH</span>
+        <!-- OPSI 3: SUNTIK ALL SOSMED -->
+        <article class="service-card" data-keywords="suntik sosmed instagram ig tiktok tt whatsapp wa followers like views reaction vote" onclick="switchView('suntik')">
+          <div>
+            <div class="svc-card-top">
+              <div class="svc-icon-box green">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                </svg>
+              </div>
+              <span class="svc-badge">ALL SOSMED</span>
+            </div>
+            <div style="margin-top:16px;">
+              <h3 class="svc-title">Suntik All Sosmed</h3>
+              <p class="svc-desc">Tingkatkan Like, Views, Followers, Pengikut Saluran, Reaction Emoji, hingga Polling Vote untuk Instagram, TikTok, dan WhatsApp.</p>
+            </div>
+            <ul class="svc-features">
+              <li>Instagram, TikTok &amp; WhatsApp Lengkap</li>
+              <li>Hitung Otomatis + Status Permanen/Non</li>
+              <li>Dilengkapi Kode Verifikasi Anti-Edit</li>
+            </ul>
+          </div>
+          <div class="svc-card-foot">
+            <div>
+              <div class="svc-price-lbl">Mulai dari</div>
+              <div class="svc-price-val">Rp 1 / unit</div>
+            </div>
+            <span class="svc-go-btn">Hitung &amp; Order →</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- TOOLS & KOMUNITAS -->
+      <div class="dash-section-head">
+        <h2 class="dash-section-title">Tools &amp; Komunitas KAYZ</h2>
+        <span class="dash-section-sub">Fitur tambahan gratis</span>
+      </div>
+
+      <div class="tools-grid">
+        <button type="button" class="tool-tile" onclick="openModal('modal-region')">
+          <div class="tool-ico">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <div>
+            <div class="tool-name">Cek Region ML</div>
+            <div class="tool-sub">Deteksi negara akun MLBB</div>
+          </div>
+        </button>
+
+        <button type="button" class="tool-tile" onclick="openModal('modal-calc')">
+          <div class="tool-ico">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10.01"/><line x1="12" y1="10" x2="12" y2="10.01"/><line x1="16" y1="10" x2="16" y2="10.01"/><line x1="8" y1="14" x2="8" y2="14.01"/><line x1="12" y1="14" x2="12" y2="14.01"/><line x1="16" y1="14" x2="16" y2="14.01"/></svg>
+          </div>
+          <div>
+            <div class="tool-name">Kalkulator WR</div>
+            <div class="tool-sub">Hitung target winrate ML</div>
+          </div>
+        </button>
+
+        <a class="tool-tile" id="dash-wa-channel" href="https://whatsapp.com/channel/0029Vb7Em7NJf05UUeH4sx1y" target="_blank" rel="noopener">
+          <div class="tool-ico">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>
+          </div>
+          <div>
+            <div class="tool-name">Saluran WhatsApp</div>
+            <div class="tool-sub">Info promo &amp; update KAYZ</div>
+          </div>
+        </a>
+
+        <a class="tool-tile" id="dash-wa-group" href="https://chat.whatsapp.com/E4ZwQkIDpAACDnKzx8pDdA" target="_blank" rel="noopener">
+          <div class="tool-ico">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div>
+            <div class="tool-name">Grup WhatsApp</div>
+            <div class="tool-sub">Gabung komunitas KAYZ</div>
+          </div>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: TOP UP MOBILE LEGENDS                                         -->
+  <!-- ===================================================================== -->
+  <div id="view-mlbb" class="view-section" hidden>
+    <section class="hero-banner">
+      <div class="hero-pattern"></div>
+      <div class="hero-inner">
+        <div class="breadcrumb">
+          <button type="button" onclick="switchView('dashboard')">← Dashboard</button>
+          <span>›</span>
+          <span>Top Up Game</span>
+          <span>›</span>
+          <span class="current">Mobile Legends</span>
+        </div>
+
+        <div class="game-header">
+          <div class="game-thumb" aria-hidden="true">
+            <svg width="68" height="68" viewBox="0 0 64 64" fill="none">
+              <path d="M32 3L56 14V32C56 46.5 45.5 56 32 61C18.5 56 8 46.5 8 32V14L32 3Z" fill="url(#heroShieldGold)" fill-opacity="0.14" stroke="url(#heroShieldGold)" stroke-width="2.2"/>
+              <polygon points="22,17 42,17 50,27 32,50 14,27" fill="url(#dmDeep)" stroke="#bae6fd" stroke-width="1.3" stroke-linejoin="round"/>
+              <polygon points="22,17 42,17 38,27 26,27" fill="url(#dmTop)"/>
+              <polygon points="22,17 26,27 14,27" fill="url(#dmLeft)"/>
+              <polygon points="42,17 50,27 38,27" fill="url(#dmRight)"/>
+              <polygon points="26,27 38,27 32,50" fill="url(#dmCore)"/>
+              <polygon points="14,27 26,27 32,50" fill="#0284c7" fill-opacity="0.88"/>
+              <polygon points="38,27 50,27 32,50" fill="#1d4ed8" fill-opacity="0.92"/>
+              <polygon points="25,18.5 39,18.5 36.5,24.5 27.5,24.5" fill="#ffffff" fill-opacity="0.55"/>
+              <line x1="14" y1="27" x2="50" y2="27" stroke="#e0f2fe" stroke-opacity="0.65" stroke-width="0.9"/>
+              <path d="M51 11L52.2 14.2L55.4 15.4L52.2 16.6L51 19.8L49.8 16.6L46.6 15.4L49.8 14.2Z" fill="url(#dmGoldSpark)"/>
+              <path d="M13 38L13.8 40.2L16 41L13.8 41.8L13 44L12.2 41.8L10 41L12.2 40.2Z" fill="#f0f9ff"/>
+            </svg>
+          </div>
+
+          <div class="game-meta">
+            <div class="game-title-row">
+              <h1 class="game-title">Mobile Legends</h1>
+              <span class="official-tag">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                Official Store
+              </span>
+            </div>
+            <div class="game-publisher">Moonton • Top Up Diamond MLBB Instant &amp; Terpercaya</div>
+
+            <div class="trust-badges">
+              <div class="trust-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                Proses Cepat
+              </div>
+              <div class="trust-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                Order Via Admin WA
+              </div>
+              <div class="trust-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Pembayaran Aman
+              </div>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-    </div>
-  </main>
+    <main class="main-container">
+      <aside class="sidebar">
+        <div class="side-card summary-card">
+          <div class="side-card-title">
+            <span>Ringkasan Pesanan</span>
+            <span style="font-family:var(--font-logo); font-size:10.5px; color:var(--gold-light); letter-spacing:0.8px;">KAYZ TOP UP</span>
+          </div>
 
-  <!-- FAQ / DESKRIPSI -->
+          <div class="summary-empty" id="summary-empty">
+            Belum ada diamond yang dipilih.<br>Masukkan ID &amp; pilih nominal diamond dulu ya!
+          </div>
+
+          <div class="summary-details" id="summary-details">
+            <div class="summary-item-preview">
+              <div class="item-svg-wrap" id="summary-icon"></div>
+              <div style="min-width:0; flex:1;">
+                <div style="font-family:var(--font-card); font-size:14px; font-weight:700; color:#fff;" id="summary-item-name">-</div>
+                <div style="font-size:11.5px; color:var(--text-secondary);">Mobile Legends: Bang Bang</div>
+              </div>
+            </div>
+
+            <div class="summary-row">
+              <span>Nickname</span>
+              <strong id="summary-nick" style="color:var(--text-muted);">Belum terdeteksi</strong>
+            </div>
+            <div class="summary-row">
+              <span>ID (Server)</span>
+              <strong class="mono-val" id="summary-id">-</strong>
+            </div>
+            <div class="summary-row">
+              <span>Region</span>
+              <strong id="summary-region">-</strong>
+            </div>
+            <div class="summary-row">
+              <span>Pembayaran</span>
+              <strong style="color:#4ade80;">Via Admin</strong>
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-total-row">
+              <span>Total Pembayaran</span>
+              <strong id="summary-total">Rp 0</strong>
+            </div>
+          </div>
+
+          <button class="btn-primary-gold" onclick="handleOrderClick()">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+            </svg>
+            Pesan Sekarang!
+          </button>
+        </div>
+
+        <div class="side-card">
+          <div class="side-card-title">
+            <span>Cara Top Up</span>
+            <span style="font-family:var(--font-card); font-size:11px; color:var(--gold-light); text-transform:uppercase;">3 Langkah</span>
+          </div>
+          <ul class="guide-list">
+            <li><span class="guide-num">1</span><span>Ketik User ID &amp; Server — nickname &amp; region langsung muncul otomatis.</span></li>
+            <li><span class="guide-num">2</span><span>Pilih nominal Diamond Mobile Legends yang diinginkan.</span></li>
+            <li><span class="guide-num">3</span><span>Klik <b>Pesan Sekarang!</b> untuk menyelesaikan order Via Admin WhatsApp.</span></li>
+          </ul>
+          <button type="button" class="btn-region-quick" onclick="openModal('modal-region')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            Buka Tool Cek Region ML
+          </button>
+        </div>
+      </aside>
+
+      <div class="steps-column">
+        <!-- STEP 1: MASUKKAN DATA AKUN -->
+        <section class="step-card" id="step-account">
+          <div class="step-header">
+            <div class="step-badge">1</div>
+            <h2 class="step-title">Masukkan Data Akun</h2>
+            <button type="button" class="step-help-btn" onclick="openModal('modal-guide')">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              Cara Cek ID
+            </button>
+          </div>
+          <div class="step-body">
+            <div class="account-grid">
+              <div class="field-group">
+                <label class="field-label" for="idgame">User ID</label>
+                <input type="text" inputmode="numeric" id="idgame" class="field-input" placeholder="Ketikan ID" autocomplete="off">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="server">Server / Zone</label>
+                <input type="text" inputmode="numeric" id="server" class="field-input" placeholder="Ketikan Server" autocomplete="off">
+              </div>
+            </div>
+
+            <div class="auto-status" id="auto-status"></div>
+
+            <p class="field-note">
+              Ketik ID dan Server akun MLBB kamu — data nickname &amp; region langsung muncul otomatis. Bisa juga langsung paste format <b>536326644 (1234)</b> ke kolom User ID.
+            </p>
+          </div>
+        </section>
+
+        <!-- STEP 2: PILIH NOMINAL DIAMOND -->
+        <section class="step-card" id="step-nominal">
+          <div class="step-header">
+            <div class="step-badge">2</div>
+            <h2 class="step-title">Pilih Nominal Diamond</h2>
+          </div>
+          <div class="step-body">
+            <div class="catalog-toolbar">
+              <div class="sub-section-title">
+                <span style="display:inline-flex; align-items:center;" id="header-diamond-icon"></span>
+                <span>Top Up Instant</span>
+                <span class="sub-section-pill">Masuk 1-3 Menit</span>
+              </div>
+              <div class="mini-filter">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                </svg>
+                <input type="text" id="catalog-search" placeholder="Cari nominal (cth: 85, 172, 257)">
+              </div>
+            </div>
+
+            <div class="items-grid" id="grid-diamond"></div>
+
+            <div id="empty-search" style="display:none; text-align:center; padding:28px 12px; color:var(--text-muted); font-size:13px;">
+              Nominal diamond yang kamu cari tidak ditemukan. Coba angka lain ya!
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 3: PEMBAYARAN VIA ADMIN ONLY -->
+        <section class="step-card" id="step-payment">
+          <div class="step-header">
+            <div class="step-badge">3</div>
+            <h2 class="step-title">Metode Pembayaran</h2>
+          </div>
+          <div class="step-body">
+            <div class="admin-pay-card">
+              <div class="admin-pay-check">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div class="admin-pay-top">
+                <div class="admin-pay-brand">
+                  <div class="wa-badge-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                  </div>
+                  <div>
+                    <div class="admin-pay-name">Via Admin (WhatsApp)</div>
+                    <div class="admin-pay-sub">Admin KAYZ • +62 851-4201-7734</div>
+                  </div>
+                </div>
+                <div class="admin-pay-price" data-mlbb-price>Rp 0</div>
+              </div>
+              <div class="admin-pay-bottom">
+                <span>Order otomatis dikirim ke WhatsApp Admin untuk info pembayaran &amp; proses cepat.</span>
+                <span class="pay-best-tag">TERPILIH</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 3: PANEL BOT WA (PTERODACTYL HOSTING)                            -->
+  <!-- ===================================================================== -->
+  <div id="view-panel" class="view-section" hidden>
+    <section class="hero-banner">
+      <div class="hero-pattern"></div>
+      <div class="hero-inner">
+        <div class="breadcrumb">
+          <button type="button" onclick="switchView('dashboard')">← Dashboard</button>
+          <span>›</span>
+          <span>Hosting Server</span>
+          <span>›</span>
+          <span class="current">Panel Bot WA (Pterodactyl)</span>
+        </div>
+
+        <div class="game-header">
+          <div class="game-thumb gold-theme" aria-hidden="true">
+            <svg width="62" height="54" viewBox="0 0 220 180" fill="none">
+              <path d="M110 95 C70 40, 20 20, 5 55 C40 60, 65 75, 90 100 Z" fill="url(#pteroGoldWing)"/>
+              <path d="M110 95 C150 30, 205 15, 215 50 C175 55, 145 72, 118 100 Z" fill="url(#pteroGoldWing)"/>
+              <path d="M110 95 C95 100, 80 115, 78 130 C90 128, 100 122, 108 112 Z" fill="#eab308"/>
+              <path d="M55 70 L108 96 L60 92 Z" fill="#fef08a"/>
+              <circle cx="95" cy="83" r="4" fill="#141418"/>
+              <path d="M118 108 L128 128 L112 122 Z" fill="#ca8a04"/>
+            </svg>
+          </div>
+
+          <div class="game-meta">
+            <div class="game-title-row">
+              <h1 class="game-title">Panel Bot WA</h1>
+              <span class="official-tag">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                Pterodactyl VIP
+              </span>
+            </div>
+            <div class="game-publisher">KAYZ Hosting • Rakit Server Node.js Sesuai Kebutuhan Bot WhatsApp</div>
+
+            <div class="trust-badges">
+              <div class="trust-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                Anti-Delay Prioritas
+              </div>
+              <div class="trust-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg>
+                Runtime Node.js
+              </div>
+              <div class="trust-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Garansi 30 Hari
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="main-container">
+      <!-- LEFT SIDEBAR -->
+      <aside class="sidebar">
+        <div class="side-card summary-card">
+          <div class="side-card-title">
+            <span>Ringkasan Server VIP</span>
+            <span style="font-family:var(--font-logo); font-size:10.5px; color:var(--gold-light); letter-spacing:0.8px;">NODE.JS</span>
+          </div>
+
+          <div class="summary-details always-show">
+            <div class="summary-row">
+              <span>Runtime</span>
+              <strong style="color:#4ade80;">Node.js</strong>
+            </div>
+            <div class="summary-row">
+              <span>RAM &amp; Disk</span>
+              <strong class="mono-val" id="panel-sum-ram">1 GB</strong>
+            </div>
+            <div class="summary-row">
+              <span>CPU</span>
+              <strong class="mono-val" id="panel-sum-cpu">10%</strong>
+            </div>
+            <div class="summary-row">
+              <span>Tenaga Server</span>
+              <strong id="panel-sum-power" style="color:var(--gold-light);">Ringan</strong>
+            </div>
+            <div class="summary-row">
+              <span>Pembayaran</span>
+              <strong style="color:#4ade80;">Via Admin</strong>
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-total-row">
+              <span>Total / Bulan</span>
+              <strong id="panel-sum-total">Rp 2.000</strong>
+            </div>
+          </div>
+
+          <button type="button" class="btn-primary-gold" onclick="orderPanelWA()">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+            Kirim Pesanan via WA
+          </button>
+        </div>
+
+        <div class="side-card">
+          <div class="side-card-title">
+            <span>Yang Kamu Dapat</span>
+            <span style="font-family:var(--font-card); font-size:11px; color:#4ade80;">VIP SPEC</span>
+          </div>
+          <ul class="guide-list">
+            <li><span class="check-pill">✓</span><span>Server Prioritas (Anti-Delay)</span></li>
+            <li><span class="check-pill">✓</span><span>Masa aktif full 30 hari</span></li>
+            <li><span class="check-pill">✓</span><span>Support penuh Runtime Node.js</span></li>
+            <li><span class="check-pill">✓</span><span>Garansi 30 hari penuh</span></li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- RIGHT STEPS -->
+      <div class="steps-column">
+        <section class="step-card">
+          <div class="step-header">
+            <div class="step-badge">1</div>
+            <h2 class="step-title">Konfigurasi Server VIP</h2>
+          </div>
+          <div class="step-body">
+            <!-- Animated Pterodactyl Visual + Power Meter -->
+            <div class="ptero-rig-box">
+              <div class="ptero-rig">
+                <svg id="pterosvg" width="160" height="122" viewBox="0 0 220 180" fill="none">
+                  <g id="wingL" style="transform-origin:110px 95px;transition:transform .4s cubic-bezier(.2,.8,.2,1);">
+                    <path d="M110 95 C70 40, 20 20, 5 55 C40 60, 65 75, 90 100 Z" fill="url(#pteroGoldWing)"/>
+                  </g>
+                  <g id="wingR" style="transform-origin:110px 95px;transition:transform .4s cubic-bezier(.2,.8,.2,1);">
+                    <path d="M110 95 C150 30, 205 15, 215 50 C175 55, 145 72, 118 100 Z" fill="url(#pteroGoldWing)"/>
+                  </g>
+                  <path d="M110 95 C95 100, 80 115, 78 130 C90 128, 100 122, 108 112 Z" fill="#eab308"/>
+                  <path d="M55 70 L108 96 L60 92 Z" fill="#fef08a"/>
+                  <circle cx="95" cy="83" r="3.5" fill="#141418"/>
+                  <path d="M118 108 L128 128 L112 122 Z" fill="#ca8a04"/>
+                </svg>
+              </div>
+              <div class="power-strip">
+                <span>Tenaga</span>
+                <div class="power-bar"><i id="powerFill"></i></div>
+                <span id="powerLabel" style="color:var(--gold-light); font-weight:800;">Ringan</span>
+              </div>
+            </div>
+
+            <div class="runtime-pill"><span class="dot"></span> Runtime: Node.js</div>
+
+            <!-- Slider 1: RAM & Disk -->
+            <div class="slider-block">
+              <div class="slider-head">
+                <div class="slider-label">🧠 RAM &amp; Disk</div>
+                <div class="slider-badge" id="ramdiskBadge">1 GB · +Rp 1.500</div>
+              </div>
+              <div class="fill-track">
+                <div class="fill" id="ramdiskFillBar"></div>
+                <input type="range" class="kayz-range" id="ramdisk" min="1" max="20" step="1" value="1">
+              </div>
+            </div>
+
+            <!-- Slider 2: CPU -->
+            <div class="slider-block">
+              <div class="slider-head">
+                <div class="slider-label">⚙️ CPU</div>
+                <div class="slider-badge" id="cpuBadge">10% · +Rp 500</div>
+              </div>
+              <div class="fill-track">
+                <div class="fill" id="cpuFillBar"></div>
+                <input type="range" class="kayz-range" id="cpu" min="10" max="150" step="10" value="10">
+              </div>
+            </div>
+
+            <!-- Live Breakdown -->
+            <div class="panel-breakdown">
+              <div class="pbd-row">
+                <span>RAM &amp; Disk (<span id="ramdiskQty">1</span> GB × Rp 1.500)</span>
+                <span id="ramdiskPrice">Rp 1.500</span>
+              </div>
+              <div class="pbd-row">
+                <span>CPU (<span id="cpuQty">10</span>% × Rp 500/10%)</span>
+                <span id="cpuPrice">Rp 500</span>
+              </div>
+              <div class="pbd-total">
+                <span class="lbl">💰 Total / Bulan</span>
+                <span class="val" id="panelTotalPrice">Rp 2.000</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="step-card">
+          <div class="step-header">
+            <div class="step-badge">2</div>
+            <h2 class="step-title">Metode Pembayaran</h2>
+          </div>
+          <div class="step-body">
+            <div class="admin-pay-card">
+              <div class="admin-pay-check">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div class="admin-pay-top">
+                <div class="admin-pay-brand">
+                  <div class="wa-badge-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                  </div>
+                  <div>
+                    <div class="admin-pay-name">Via Admin (WhatsApp)</div>
+                    <div class="admin-pay-sub">Admin KAYZ • +62 851-4201-7734</div>
+                  </div>
+                </div>
+                <div class="admin-pay-price" id="panel-pay-price">Rp 2.000/bln</div>
+              </div>
+              <div class="admin-pay-bottom">
+                <span>Spesifikasi server langsung dikirim ke WhatsApp Admin untuk aktivasi instan.</span>
+                <span class="pay-best-tag">TERPILIH</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 4: SUNTIK ALL SOSIAL MEDIA                                       -->
+  <!-- ===================================================================== -->
+  <div id="view-suntik" class="view-section" hidden>
+    <section class="hero-banner">
+      <div class="hero-pattern"></div>
+      <div class="hero-inner">
+        <div class="breadcrumb">
+          <button type="button" onclick="switchView('dashboard')">← Dashboard</button>
+          <span>›</span>
+          <span>Social Media Boost</span>
+          <span>›</span>
+          <span class="current">Suntik All Sosmed</span>
+        </div>
+
+        <div class="game-header">
+          <div class="game-thumb emerald-theme" aria-hidden="true">
+            <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+            </svg>
+          </div>
+
+          <div class="game-meta">
+            <div class="game-title-row">
+              <h1 class="game-title">Suntik All Sosmed</h1>
+              <span class="official-tag">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                Auto Hitung
+              </span>
+            </div>
+            <div class="game-publisher">Instagram • TikTok • WhatsApp — Hitung Pesananmu, Kirim Lewat WhatsApp</div>
+
+            <div class="trust-badges">
+              <div class="trust-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                Harga Transparan
+              </div>
+              <div class="trust-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Kode Verifikasi KZ
+              </div>
+              <div class="trust-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                Order Via Admin WA
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <details class="pricelist-details">
+          <summary>
+            <span>📋 Lihat Daftar Harga Lengkap Suntik Sosmed</span>
+            <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-secondary);">Klik untuk buka ▾</span>
+          </summary>
+          <div class="pl-grid" id="suntik-rate-grid"></div>
+        </details>
+      </div>
+    </section>
+
+    <main class="main-container">
+      <!-- LEFT SIDEBAR -->
+      <aside class="sidebar">
+        <div class="side-card summary-card">
+          <div class="side-card-title">
+            <span>Ringkasan Suntik</span>
+            <span style="font-family:var(--font-logo); font-size:10.5px; color:var(--gold-light); letter-spacing:0.8px;">KAYZ BOOST</span>
+          </div>
+
+          <div class="summary-details always-show">
+            <div class="summary-row">
+              <span>Platform</span>
+              <strong id="sn-sum-platform">-</strong>
+            </div>
+            <div class="summary-row">
+              <span>Layanan</span>
+              <strong id="sn-sum-layanan">-</strong>
+            </div>
+            <div class="summary-row">
+              <span>Tarif</span>
+              <strong class="mono-val" id="sn-sum-rate">-</strong>
+            </div>
+            <div class="summary-row">
+              <span>Jumlah</span>
+              <strong class="mono-val" id="sn-sum-qty">-</strong>
+            </div>
+            <div class="summary-row" id="sn-sum-status-row" style="display:none;">
+              <span>Status</span>
+              <strong id="sn-sum-status"></strong>
+            </div>
+            <div class="summary-row">
+              <span>Pembayaran</span>
+              <strong style="color:#4ade80;">Via Admin</strong>
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-total-row">
+              <span>Total Harga</span>
+              <strong id="sn-sum-total">Rp 0</strong>
+            </div>
+          </div>
+
+          <button type="button" class="btn-primary-gold" onclick="orderSuntikWA()">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+            Kirim via WhatsApp
+          </button>
+          <p class="field-note" style="text-align:center; margin-top:8px;">Diproses setelah admin konfirmasi.</p>
+        </div>
+
+        <div class="side-card">
+          <div class="side-card-title">
+            <span>Bantuan &amp; Komunitas</span>
+            <span style="font-family:var(--font-card); font-size:11px; color:var(--gold-light);">RESMI</span>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <a class="btn-region-quick" style="margin-top:0;" id="sn-link-channel" href="https://whatsapp.com/channel/0029Vb7Em7NJf05UUeH4sx1y" target="_blank" rel="noopener">
+              📢 Saluran WhatsApp KAYZ ↗
+            </a>
+            <a class="btn-region-quick" style="margin-top:0;" id="sn-link-group" href="https://chat.whatsapp.com/E4ZwQkIDpAACDnKzx8pDdA" target="_blank" rel="noopener">
+              💬 Grup WhatsApp KAYZ ↗
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT STEPS -->
+      <div class="steps-column">
+        <!-- STEP 1: PLATFORM -->
+        <section class="step-card" id="sn-step-platform">
+          <div class="step-header">
+            <div class="step-badge">1</div>
+            <h2 class="step-title">Pilih Platform</h2>
+          </div>
+          <div class="step-body">
+            <div class="platform-grid" id="sn-platform-row">
+              <button type="button" class="plat-card" data-val="Instagram (IG)" onclick="selectSuntikPlatform(this)">
+                <span>📸</span> Instagram
+              </button>
+              <button type="button" class="plat-card" data-val="TikTok (TT)" onclick="selectSuntikPlatform(this)">
+                <span>🎵</span> TikTok
+              </button>
+              <button type="button" class="plat-card" data-val="WhatsApp (WA)" onclick="selectSuntikPlatform(this)">
+                <span>💬</span> WhatsApp
+              </button>
+            </div>
+            <div class="field-err" id="sn-err-platform">Pilih platform terlebih dahulu.</div>
+          </div>
+        </section>
+
+        <!-- STEP 2: LAYANAN -->
+        <section class="step-card" id="sn-step-layanan">
+          <div class="step-header">
+            <div class="step-badge">2</div>
+            <h2 class="step-title">Pilih Layanan</h2>
+          </div>
+          <div class="step-body">
+            <div id="sn-layanan-wrap">
+              <p style="font-size:13px; color:var(--text-muted);">Pilih platform di Step 1 untuk menampilkan daftar layanan.</p>
+            </div>
+            <div class="field-note" id="sn-rate-hint" style="color:var(--gold-light); font-family:var(--font-mono); display:none;"></div>
+            <div class="field-err" id="sn-err-layanan">Pilih layanan terlebih dahulu.</div>
+
+            <!-- Reaction Emoji Selector (Only for WhatsApp Reaction) -->
+            <div class="reaction-box" id="sn-reaction-box">
+              <label class="field-label">Pilih Emoji Reaction</label>
+              <div class="emoji-chips" id="sn-reaction-row">
+                <button type="button" class="emoji-chip" data-val="Mix Acak (👍❤️😂😯🥺🙏)" onclick="selectSuntikReaction(this)">Mix Acak</button>
+                <button type="button" class="emoji-chip" data-val="👍" onclick="selectSuntikReaction(this)">👍</button>
+                <button type="button" class="emoji-chip" data-val="❤️" onclick="selectSuntikReaction(this)">❤️</button>
+                <button type="button" class="emoji-chip" data-val="😂" onclick="selectSuntikReaction(this)">😂</button>
+                <button type="button" class="emoji-chip" data-val="😯" onclick="selectSuntikReaction(this)">😯</button>
+                <button type="button" class="emoji-chip" data-val="🥺" onclick="selectSuntikReaction(this)">🥺</button>
+                <button type="button" class="emoji-chip" data-val="🙏" onclick="selectSuntikReaction(this)">🙏</button>
+              </div>
+              <div class="field-err" id="sn-err-reaction">Pilih Mix Acak atau satu emoji reaction.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 3: JUMLAH & TARGET LINK -->
+        <section class="step-card" id="sn-step-target">
+          <div class="step-header">
+            <div class="step-badge">3</div>
+            <h2 class="step-title">Jumlah &amp; Link Target</h2>
+          </div>
+          <div class="step-body">
+            <div class="field-group" style="margin-bottom:16px;">
+              <label class="field-label" for="sn-jumlah">Jumlah Pesanan</label>
+              <input type="number" id="sn-jumlah" class="field-input" placeholder="Masukkan jumlah (contoh: 100)" min="1" step="1" inputmode="numeric">
+              <div class="preset-row" id="sn-qty-quick"></div>
+              <div class="field-err" id="sn-err-jumlah">Jumlah wajib diisi.</div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="sn-target">Link Target (Wajib https://)</label>
+              <input type="text" id="sn-target" class="field-input" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="https://...">
+              <div class="field-err" id="sn-err-target">Isi dengan link yang valid berawalan https://</div>
+            </div>
+
+            <div class="panel-breakdown" id="sn-mobile-summary" style="margin-top:16px;">
+              <div class="pbd-row"><span>Tarif</span><span id="sn-bd-rate">-</span></div>
+              <div class="pbd-row"><span>Jumlah</span><span id="sn-bd-qty">-</span></div>
+              <div class="pbd-row" id="sn-bd-status-row" style="display:none;"><span>Status</span><span id="sn-bd-status">-</span></div>
+              <div class="pbd-total">
+                <span class="lbl">💰 Total Harga</span>
+                <span class="val" id="sn-bd-total">Rp 0</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 4: VIA ADMIN -->
+        <section class="step-card">
+          <div class="step-header">
+            <div class="step-badge">4</div>
+            <h2 class="step-title">Metode Pembayaran</h2>
+          </div>
+          <div class="step-body">
+            <div class="admin-pay-card">
+              <div class="admin-pay-check">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div class="admin-pay-top">
+                <div class="admin-pay-brand">
+                  <div class="wa-badge-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                  </div>
+                  <div>
+                    <div class="admin-pay-name">Via Admin (WhatsApp)</div>
+                    <div class="admin-pay-sub">Admin KAYZ • +62 851-4201-7734</div>
+                  </div>
+                </div>
+                <div class="admin-pay-price" id="sn-pay-price">Rp 0</div>
+              </div>
+              <div class="admin-pay-bottom">
+                <span>Format order + kode verifikasi otomatis dikirim ke WhatsApp Admin KAYZ.</span>
+                <span class="pay-best-tag">TERPILIH</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- FAQ SECTION -->
   <section class="info-section" id="faq-section">
     <div class="faq-card">
       <h3 class="faq-title">
         <span style="color:var(--gold-light);">✦</span>
-        Deskripsi &amp; FAQ Mobile Legends — KAYZ TOP UP
+        FAQ — KAYZ TOP UP OFFICIAL
       </h3>
 
       <div class="faq-item open">
         <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')">
-          Bagaimana cara Top Up Diamond Mobile Legends di KAYZ TOP UP?
+          Layanan apa saja yang tersedia di KAYZ TOP UP?
           <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div class="faq-a">
-          Cukup ketik User ID dan Server akun MLBB kamu (nickname dan region langsung muncul otomatis), pilih nominal Diamond yang diinginkan, lalu klik <b>Pesan Sekarang!</b> untuk menyelesaikan order Via Admin WhatsApp KAYZ TOP UP.
+          Tersedia 3 layanan utama langsung dari Dashboard: <b>Top Up Diamond Mobile Legends</b> (auto deteksi ID &amp; region), <b>Panel Bot WA Pterodactyl</b> (custom RAM/Disk/CPU Node.js), dan <b>Suntik All Sosmed</b> (Instagram, TikTok, WhatsApp).
         </div>
       </div>
 
       <div class="faq-item">
         <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')">
-          Bagaimana cara cek region akun Mobile Legends saya?
+          Bagaimana sistem pembayaran di KAYZ TOP UP?
           <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div class="faq-a">
-          Klik menu <b>Cek Region ML</b> di bagian atas, lalu masukkan User ID dan Server akun Mobile Legends kamu. Sistem akan menampilkan nickname beserta negara/region asli akun secara instan tanpa perlu login.
+          Semua pesanan diproses langsung <b>Via Admin WhatsApp (+62 851-4201-7734)</b>. Cukup pilih paket atau atur spesifikasi di website, klik tombol pesan, dan format order akan otomatis terisi ke chat admin.
         </div>
       </div>
 
       <div class="faq-item">
         <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')">
-          Apakah top up di KAYZ TOP UP aman dan resmi?
+          Apakah order di KAYZ TOP UP aman tanpa login akun?
           <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div class="faq-a">
-          Aman dan legal. Kami hanya membutuhkan User ID dan Server (Zone ID) tanpa pernah meminta email maupun password akun Mobile Legends kamu.
+          Aman. Top Up MLBB hanya butuh User ID &amp; Server, Suntik Sosmed hanya butuh link target <b>https://</b>, dan Panel Bot WA langsung aktif sesuai spesifikasi RAM/CPU yang dipilih.
         </div>
       </div>
     </div>
@@ -1998,34 +3503,35 @@
   <footer>
     <div class="footer-inner">
       <div>
-        <div class="brand">
+        <button type="button" class="brand" onclick="switchView('dashboard')">
           <div class="brand-icon">K</div>
           <div class="brand-text">
             <div class="brand-name">KAYZ<span>PEDIA</span></div>
             <div class="brand-sub">KAYZ TOP UP OFFICIAL</div>
           </div>
-        </div>
+        </button>
         <p class="footer-desc">
-          KAYZ TOP UP adalah platform top up Diamond Mobile Legends: Bang Bang dengan proses cepat, deteksi ID otomatis, serta layanan admin WhatsApp yang responsif.
+          KAYZ TOP UP menyediakan layanan Top Up Diamond Mobile Legends, Panel Bot WA Pterodactyl VIP, dan Suntik All Sosial Media dalam satu dashboard cepat &amp; terpercaya.
         </p>
       </div>
 
       <div class="footer-col">
-        <h4>Peta Situs</h4>
+        <h4>Menu Layanan</h4>
         <ul class="footer-links">
-          <li><a href="#step-account">Top Up Mobile Legends</a></li>
-          <li><button type="button" onclick="openModal('modal-region')">Cek Region ML</button></li>
-          <li><button type="button" onclick="openModal('modal-calc')">Kalkulator Winrate ML</button></li>
-          <li><a href="#faq-section">FAQ &amp; Panduan</a></li>
+          <li><button type="button" onclick="switchView('dashboard')">Dashboard Utama</button></li>
+          <li><button type="button" onclick="switchView('mlbb')">Top Up Mobile Legends</button></li>
+          <li><button type="button" onclick="switchView('panel')">Panel Bot WA (Pterodactyl)</button></li>
+          <li><button type="button" onclick="switchView('suntik')">Suntik All Sosmed</button></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4>Hubungi Admin</h4>
+        <h4>Tools &amp; Admin</h4>
         <ul class="footer-links">
+          <li><button type="button" onclick="openModal('modal-region')">Cek Region ML</button></li>
+          <li><button type="button" onclick="openModal('modal-calc')">Kalkulator Winrate ML</button></li>
           <li><a href="https://wa.me/6285142017734" target="_blank" rel="noopener">WhatsApp Admin (+62 851-4201-7734)</a></li>
-          <li><span>Pembayaran: Via Admin WhatsApp</span></li>
-          <li><span>Layanan: Diamond Mobile Legends</span></li>
+          <li><a href="https://whatsapp.com/channel/0029Vb7Em7NJf05UUeH4sx1y" target="_blank" rel="noopener">Saluran WhatsApp KAYZ</a></li>
         </ul>
       </div>
     </div>
@@ -2036,24 +3542,24 @@
     </div>
   </footer>
 
-  <!-- MOBILE STICKY CHECKOUT BAR -->
-  <div class="mobile-sticky">
+  <!-- DYNAMIC MOBILE STICKY CHECKOUT BAR (AUTO-ADAPTS PER ACTIVE VIEW) -->
+  <div class="mobile-sticky hide-bar" id="mobile-sticky">
     <div class="mobile-sticky-inner">
       <div class="mobile-total-wrap">
-        <div class="mobile-item-label" id="mobile-item-label">Belum pilih diamond</div>
+        <div class="mobile-item-label" id="mobile-item-label">Belum pilih paket</div>
         <div class="mobile-total-price" id="mobile-total-price">Rp 0</div>
       </div>
-      <button type="button" class="btn-primary-gold mobile-cta" id="btn-order-mobile" onclick="handleOrderClick()">
+      <button type="button" class="btn-primary-gold mobile-cta" id="btn-order-mobile" onclick="handleMobileCTA()">
         Pesan Sekarang!
       </button>
     </div>
   </div>
 
-  <!-- MODAL: KONFIRMASI PESANAN -->
+  <!-- MODAL: KONFIRMASI PESANAN MLBB -->
   <div class="modal-backdrop" id="modal-confirm">
     <div class="modal-box">
       <div class="modal-head">
-        <h3>Buat Pesanan</h3>
+        <h3>Buat Pesanan MLBB</h3>
         <button type="button" class="modal-close" onclick="closeModal('modal-confirm')">×</button>
       </div>
       <div class="modal-body">
@@ -2206,14 +3712,20 @@
     </div>
   </div>
 
+  <!-- LOAD SUNTIK PRICING & ANTI-TAMPER CORE -->
+  <script src="prices.js"></script>
+  <script src="core.js"></script>
+
   <script>
     // =========================================================
-    // KONFIGURASI KAYZ TOP UP
+    // KONFIGURASI GLOBAL KAYZ TOP UP
     // =========================================================
-    const NOMOR_WHATSAPP = "6285142017734";
+    const NOMOR_WHATSAPP = (typeof ov === "function") ? ov("wa_number", "6285142017734") : "6285142017734";
     const API_URL = "/api";
     const API_REGION_URL = "/api/region";
     const METODE_PEMBAYARAN = "Via Admin (WhatsApp)";
+
+    let currentView = "dashboard";
 
     const dataDiamond = [
       { name: "10 Diamonds", price: 6420, amount: 10 }, { name: "15 Diamonds", price: 8500, amount: 15 },
@@ -2251,42 +3763,22 @@
     ];
 
     // =========================================================
-    // STATE
-    // =========================================================
-    let isAccountValid = false;
-    let isCheckingAccount = false;
-    let accountData = null;
-    let selectedProduk = null;
-    let searchQuery = "";
-
-    let debounceTimer = null;
-    let currentAbortController = null;
-    let lastCheckedKey = "";
-
-    let lastRegionResult = null;
-    let regionAbortController = null;
-
-    // =========================================================
-    // PREMIUM 3-TIER FACETED DIAMOND LOGOS
+    // SHARED HELPERS & DIAMOND SVG
     // =========================================================
     function getDiamondSvg(amount = 50, size = 28) {
-      // Tier 3 (500+ Diamonds): Triple Majestic Crystal Cluster + Golden Sparkles
       if (amount >= 500) {
         return `
           <svg width="${size}" height="${size}" viewBox="0 0 36 36" fill="none">
-            <!-- Left Side Gem -->
             <g transform="translate(-5, 3) rotate(-14 14 20) scale(0.68)">
               <polygon points="10,7 22,7 27,14 16,30 5,14" fill="url(#dmDeep)" stroke="#7dd3fc" stroke-width="1"/>
               <polygon points="10,7 22,7 19,14 13,14" fill="url(#dmTop)"/>
               <polygon points="13,14 19,14 16,30" fill="url(#dmCore)"/>
             </g>
-            <!-- Right Side Gem -->
             <g transform="translate(15, 3) rotate(14 14 20) scale(0.68)">
               <polygon points="10,7 22,7 27,14 16,30 5,14" fill="url(#dmDeep)" stroke="#7dd3fc" stroke-width="1"/>
               <polygon points="10,7 22,7 19,14 13,14" fill="url(#dmTop)"/>
               <polygon points="13,14 19,14 16,30" fill="url(#dmCore)"/>
             </g>
-            <!-- Center Grand Crystal -->
             <polygon points="11.5,6.5 24.5,6.5 29.5,14 18,32.5 6.5,14" fill="url(#dmDeep)" stroke="#e0f2fe" stroke-width="1.15" stroke-linejoin="round"/>
             <polygon points="11.5,6.5 24.5,6.5 22,14 14,14" fill="url(#dmTop)"/>
             <polygon points="11.5,6.5 14,14 6.5,14" fill="url(#dmLeft)"/>
@@ -2295,23 +3787,18 @@
             <polygon points="6.5,14 14,14 18,32.5" fill="#0284c7" fill-opacity="0.9"/>
             <polygon points="22,14 29.5,14 18,32.5" fill="#1d4ed8" fill-opacity="0.92"/>
             <polygon points="13.5,8 22.5,8 20.8,12.5 15.2,12.5" fill="#ffffff" fill-opacity="0.6"/>
-            <!-- Royal Gold Sparkles -->
             <path d="M29.5 3.5L30.4 5.8L32.7 6.7L30.4 7.6L29.5 9.9L28.6 7.6L26.3 6.7L28.6 5.8Z" fill="url(#dmGoldSpark)"/>
             <path d="M6.5 4.5L7.1 6.1L8.7 6.7L7.1 7.3L6.5 8.9L5.9 7.3L4.3 6.7L5.9 6.1Z" fill="#ffffff"/>
           </svg>`;
       }
-
-      // Tier 2 (100 - 499 Diamonds): Twin Layered Glowing Crystal Diamonds
       if (amount >= 100) {
         return `
           <svg width="${size}" height="${size}" viewBox="0 0 36 36" fill="none">
-            <!-- Back Tilted Crystal -->
             <g transform="translate(8, -1) rotate(16 16 18) scale(0.76)">
               <polygon points="10,7 22,7 27,14 16,30 5,14" fill="url(#dmDeep)" stroke="#7dd3fc" stroke-width="1"/>
               <polygon points="10,7 22,7 19,14 13,14" fill="url(#dmTop)"/>
               <polygon points="13,14 19,14 16,30" fill="url(#dmCore)"/>
             </g>
-            <!-- Main Front Crystal -->
             <g transform="translate(-2, 1)">
               <polygon points="10,7.5 23,7.5 28,15 16.5,32 5,15" fill="url(#dmDeep)" stroke="#e0f2fe" stroke-width="1.15" stroke-linejoin="round"/>
               <polygon points="10,7.5 23,7.5 20.5,15 12.5,15" fill="url(#dmTop)"/>
@@ -2322,12 +3809,9 @@
               <polygon points="20.5,15 28,15 16.5,32" fill="#1d4ed8" fill-opacity="0.92"/>
               <polygon points="12,9 21,9 19.4,13.4 13.6,13.4" fill="#ffffff" fill-opacity="0.58"/>
             </g>
-            <!-- Sparkle -->
             <path d="M29 5L29.8 7.1L31.9 7.9L29.8 8.7L29 10.8L28.2 8.7L26.1 7.9L28.2 7.1Z" fill="url(#dmGoldSpark)"/>
           </svg>`;
       }
-
-      // Tier 1 (< 100 Diamonds): Crisp Single Multi-Faceted Radiant Crystal
       return `
         <svg width="${size}" height="${size}" viewBox="0 0 36 36" fill="none">
           <polygon points="11,6.5 25,6.5 30.5,14.5 18,32 5.5,14.5" fill="url(#dmDeep)" stroke="#bae6fd" stroke-width="1.2" stroke-linejoin="round"/>
@@ -2343,10 +3827,7 @@
         </svg>`;
     }
 
-    const CHECK_SVG = `
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2">
-        <polyline points="20 6 9 17 4 12"/>
-      </svg>`;
+    const CHECK_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><polyline points="20 6 9 17 4 12"/></svg>`;
 
     function formatRupiah(num) {
       return "Rp " + Math.max(0, Math.round(num)).toLocaleString("id-ID");
@@ -2369,8 +3850,111 @@
     }
 
     // =========================================================
-    // AUTO-DETECT ID INSTAN (TANPA TOMBOL CEK & TANPA MUTER-MUTER)
+    // VIEW ROUTER (DASHBOARD / MLBB / PANEL / SUNTIK)
     // =========================================================
+    const VIEW_IDS = ["dashboard", "mlbb", "panel", "suntik"];
+
+    function switchView(viewName, skipScroll) {
+      if (!VIEW_IDS.includes(viewName)) viewName = "dashboard";
+      currentView = viewName;
+
+      VIEW_IDS.forEach(v => {
+        const el = document.getElementById("view-" + v);
+        if (el) el.hidden = (v !== viewName);
+      });
+
+      document.querySelectorAll("#main-nav .nav-link[data-view]").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-view") === viewName);
+      });
+
+      try { history.replaceState(null, "", "#" + viewName); } catch (_) {}
+
+      syncMobileStickyBar();
+      if (!skipScroll) window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function syncMobileStickyBar() {
+      const bar = document.getElementById("mobile-sticky");
+      const lbl = document.getElementById("mobile-item-label");
+      const prc = document.getElementById("mobile-total-price");
+      const btn = document.getElementById("btn-order-mobile");
+
+      if (currentView === "dashboard") {
+        bar.classList.add("hide-bar");
+        return;
+      }
+
+      bar.classList.remove("hide-bar");
+
+      if (currentView === "mlbb") {
+        lbl.textContent = selectedProduk ? selectedProduk.name : "Belum pilih diamond";
+        prc.textContent = selectedProduk ? formatRupiah(selectedProduk.price) : "Rp 0";
+        btn.textContent = "Pesan Sekarang!";
+      } else if (currentView === "panel") {
+        const st = getPanelState();
+        lbl.textContent = `Server VIP • ${st.ramdiskVal}GB / ${st.cpuVal}% CPU`;
+        prc.textContent = `${formatRupiah(st.total)}/bln`;
+        btn.textContent = "Pesan Panel!";
+      } else if (currentView === "suntik") {
+        const qty = getSuntikQty();
+        const total = (suntikService && Number.isFinite(qty) && qty > 0) ? calcTotal(suntikService, qty) : 0;
+        lbl.textContent = suntikService ? `${suntikService.platform.replace(/\s*\(.*\)/, "")} • ${suntikService.label}` : "Belum pilih layanan";
+        prc.textContent = formatRupiah(total);
+        btn.textContent = "Kirim via WA";
+      }
+    }
+
+    function handleMobileCTA() {
+      if (currentView === "mlbb") handleOrderClick();
+      else if (currentView === "panel") orderPanelWA();
+      else if (currentView === "suntik") orderSuntikWA();
+    }
+
+    // Global Search Bar Intelligence
+    document.getElementById("global-search").addEventListener("input", e => {
+      const q = e.target.value.trim().toLowerCase();
+      if (currentView === "dashboard") {
+        document.querySelectorAll("#dashboard-services-grid .service-card").forEach(card => {
+          const kw = (card.getAttribute("data-keywords") || "").toLowerCase();
+          card.style.display = (!q || kw.includes(q)) ? "flex" : "none";
+        });
+      } else if (currentView === "mlbb") {
+        searchQuery = e.target.value;
+        document.getElementById("catalog-search").value = searchQuery;
+        renderCatalogs();
+      }
+    });
+
+    document.getElementById("global-search").addEventListener("keydown", e => {
+      if (e.key !== "Enter") return;
+      const q = e.target.value.trim().toLowerCase();
+      if (!q) return;
+      if (/panel|ptero|ram|cpu|bot|node/.test(q)) {
+        switchView("panel");
+      } else if (/suntik|ig|instagram|tiktok|tt|follow|like|view|react|vote/.test(q)) {
+        switchView("suntik");
+      } else {
+        switchView("mlbb");
+        searchQuery = e.target.value.trim();
+        document.getElementById("catalog-search").value = searchQuery;
+        renderCatalogs();
+      }
+    });
+
+    // =========================================================
+    // MODULE 1: TOP UP MLBB (AUTO-DETECT TANPA MUTER-MUTER)
+    // =========================================================
+    let isAccountValid = false;
+    let isCheckingAccount = false;
+    let accountData = null;
+    let selectedProduk = null;
+    let searchQuery = "";
+    let debounceTimer = null;
+    let currentAbortController = null;
+    let lastCheckedKey = "";
+    let lastRegionResult = null;
+    let regionAbortController = null;
+
     const idInput = document.getElementById("idgame");
     const serverInput = document.getElementById("server");
     const autoStatusEl = document.getElementById("auto-status");
@@ -2409,11 +3993,8 @@
         return;
       }
 
-      if (key === lastCheckedKey && isAccountValid) {
-        return;
-      }
+      if (key === lastCheckedKey && isAccountValid) return;
 
-      // Reset valid secara diam-diam tanpa memunculkan animasi loading muter-muter
       isAccountValid = false;
       accountData = null;
       hideAutoStatus();
@@ -2494,7 +4075,6 @@
 
     function renderAutoStatus(state, payload) {
       autoStatusEl.className = "auto-status";
-
       if (state === "valid") {
         autoStatusEl.classList.add("valid");
         const regBadge = `${payload.flag || "🌐"} ${payload.regionName || payload.country || "ID"}`;
@@ -2527,6 +4107,452 @@
 
     idInput.addEventListener("input", handleAccountInput);
     serverInput.addEventListener("input", handleAccountInput);
+
+    function renderCatalogs() {
+      const q = searchQuery.trim().toLowerCase();
+      const filteredDiamond = dataDiamond.filter(item => item.name.toLowerCase().includes(q));
+      const container = document.getElementById("grid-diamond");
+      container.innerHTML = "";
+
+      filteredDiamond.forEach(item => {
+        const isSelected = selectedProduk && selectedProduk.name === item.name;
+        const card = document.createElement("div");
+        card.className = "item-card" + (isSelected ? " active" : "");
+        card.innerHTML = `
+          <div class="item-check">${CHECK_SVG}</div>
+          <div class="item-top">
+            <div class="item-svg-wrap">${getDiamondSvg(item.amount, 28)}</div>
+            <div class="item-name">${escapeHtml(item.name)}</div>
+          </div>
+          <div class="item-bottom">
+            <div class="item-price">${formatRupiah(item.price)}</div>
+            ${item.badge ? `<span class="item-tag pop">${item.badge}</span>` : `<span class="item-tag">INSTAN</span>`}
+          </div>`;
+        card.onclick = () => selectProduct(item);
+        container.appendChild(card);
+      });
+
+      document.getElementById("empty-search").style.display = filteredDiamond.length ? "none" : "block";
+    }
+
+    document.getElementById("catalog-search").addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderCatalogs();
+    });
+
+    function selectProduct(item) {
+      selectedProduk = { ...item };
+      renderCatalogs();
+      updateSummaryUI();
+    }
+
+    function updateSummaryUI() {
+      const total = selectedProduk ? selectedProduk.price : 0;
+      const formattedTotal = formatRupiah(total);
+
+      document.querySelectorAll("[data-mlbb-price]").forEach(el => {
+        el.textContent = selectedProduk ? formattedTotal : "Rp 0";
+      });
+
+      const emptyBox = document.getElementById("summary-empty");
+      const detailsBox = document.getElementById("summary-details");
+
+      if (selectedProduk) {
+        emptyBox.style.display = "none";
+        detailsBox.classList.add("show");
+        document.getElementById("summary-icon").innerHTML = getDiamondSvg(selectedProduk.amount, 28);
+        document.getElementById("summary-item-name").textContent = selectedProduk.name;
+        document.getElementById("summary-total").textContent = formattedTotal;
+      } else {
+        emptyBox.style.display = "block";
+        detailsBox.classList.remove("show");
+      }
+
+      const nickEl = document.getElementById("summary-nick");
+      if (isAccountValid && accountData) {
+        nickEl.textContent = accountData.nickname;
+        nickEl.style.color = "#4ade80";
+        document.getElementById("summary-id").textContent = `${accountData.userId} (${accountData.zoneId})`;
+        document.getElementById("summary-region").textContent = formatRegionLabel(accountData);
+      } else {
+        nickEl.textContent = "Belum terdeteksi";
+        nickEl.style.color = "var(--text-muted)";
+        const uid = idInput.value.trim();
+        const zid = serverInput.value.trim();
+        document.getElementById("summary-id").textContent = uid && zid ? `${uid} (${zid})` : "-";
+        document.getElementById("summary-region").textContent = "-";
+      }
+
+      syncMobileStickyBar();
+    }
+
+    function pulseStep(stepId) {
+      const el = document.getElementById(stepId);
+      if (!el) return;
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.classList.add("highlight-pulse");
+      setTimeout(() => el.classList.remove("highlight-pulse"), 1800);
+    }
+
+    function handleOrderClick() {
+      if (isCheckingAccount) {
+        showToast("Tunggu sebentar, akun sedang diverifikasi...", "⚡");
+        pulseStep("step-account");
+        return;
+      }
+      if (!isAccountValid || !accountData) {
+        showToast("Masukkan User ID & Server yang valid terlebih dahulu!", "⚠️");
+        pulseStep("step-account");
+        idInput.focus();
+        return;
+      }
+      if (!selectedProduk) {
+        showToast("Pilih nominal Diamond dulu!", "💎");
+        pulseStep("step-nominal");
+        return;
+      }
+
+      document.getElementById("cfm-nick").textContent = accountData.nickname;
+      document.getElementById("cfm-id").textContent = `${accountData.userId} (${accountData.zoneId})`;
+      document.getElementById("cfm-region").textContent = formatRegionLabel(accountData);
+      document.getElementById("cfm-item").textContent = selectedProduk.name;
+      document.getElementById("cfm-total").textContent = formatRupiah(selectedProduk.price);
+      openModal("modal-confirm");
+    }
+
+    function confirmAndSendWA() {
+      const total = selectedProduk.price;
+      const invoiceId = "KYZ-" + Date.now().toString().slice(-8);
+      const pesan =
+        `Halo Admin KAYZ TOP UP, saya ingin order top up MLBB:\n\n` +
+        `🧾 Invoice : ${invoiceId}\n` +
+        `🎮 Nickname: ${accountData.nickname}\n` +
+        `🆔 User ID : ${accountData.userId} (${accountData.zoneId})\n` +
+        `🌍 Region  : ${accountData.regionName || accountData.country || "ID"}\n` +
+        `💎 Paket   : ${selectedProduk.name}\n` +
+        `💰 Total   : ${formatRupiah(total)}\n` +
+        `💳 Bayar   : ${METODE_PEMBAYARAN}\n\n` +
+        `Mohon info pembayaran untuk diproses. Terima kasih! 🙏`;
+
+      closeModal("modal-confirm");
+      window.open(`https://wa.me/${NOMOR_WHATSAPP}?text=${encodeURIComponent(pesan)}`, "_blank", "noopener");
+    }
+
+    // =========================================================
+    // MODULE 2: PANEL BOT WA (PTERODACTYL CALCULATOR)
+    // =========================================================
+    const ramdiskSlider = document.getElementById("ramdisk");
+    const cpuSlider = document.getElementById("cpu");
+    const RAM_RATE = 1000;  // per GB
+    const DISK_RATE = 500;  // per GB
+    const CPU_RATE = 500;   // per 10%
+    const MAX_PANEL_TOTAL = 20 * RAM_RATE + 20 * DISK_RATE + (150 / 10) * CPU_RATE; // 37500
+
+    function sliderPct(input) {
+      const min = +input.min, max = +input.max, val = +input.value;
+      return ((val - min) / (max - min)) * 100;
+    }
+
+    function getPanelState() {
+      const ramdiskVal = +ramdiskSlider.value;
+      const cpuVal = +cpuSlider.value;
+      const ramdiskPrice = ramdiskVal * (RAM_RATE + DISK_RATE);
+      const cpuPrice = (cpuVal / 10) * CPU_RATE;
+      const total = ramdiskPrice + cpuPrice;
+      const ratio = Math.min(total / MAX_PANEL_TOTAL, 1);
+      const powerText = ratio < 0.2 ? "Ringan" : ratio < 0.5 ? "Sedang" : ratio < 0.8 ? "Kencang" : "Ngebut Maksimal";
+      return { ramdiskVal, cpuVal, ramdiskPrice, cpuPrice, total, ratio, powerText };
+    }
+
+    function updatePanelUI() {
+      const st = getPanelState();
+      document.getElementById("ramdiskBadge").textContent = `${st.ramdiskVal} GB · +${formatRupiah(st.ramdiskPrice)}`;
+      document.getElementById("cpuBadge").textContent = `${st.cpuVal}% · +${formatRupiah(st.cpuPrice)}`;
+      document.getElementById("ramdiskFillBar").style.width = sliderPct(ramdiskSlider) + "%";
+      document.getElementById("cpuFillBar").style.width = sliderPct(cpuSlider) + "%";
+
+      document.getElementById("ramdiskQty").textContent = st.ramdiskVal;
+      document.getElementById("cpuQty").textContent = st.cpuVal;
+      document.getElementById("ramdiskPrice").textContent = formatRupiah(st.ramdiskPrice);
+      document.getElementById("cpuPrice").textContent = formatRupiah(st.cpuPrice);
+      document.getElementById("panelTotalPrice").textContent = formatRupiah(st.total);
+
+      document.getElementById("panel-sum-ram").textContent = `${st.ramdiskVal} GB`;
+      document.getElementById("panel-sum-cpu").textContent = `${st.cpuVal}%`;
+      document.getElementById("panel-sum-power").textContent = st.powerText;
+      document.getElementById("panel-sum-total").textContent = formatRupiah(st.total);
+      document.getElementById("panel-pay-price").textContent = `${formatRupiah(st.total)}/bln`;
+
+      document.getElementById("powerFill").style.width = (8 + st.ratio * 92) + "%";
+      document.getElementById("powerLabel").textContent = st.powerText;
+
+      const rig = document.getElementById("pterosvg");
+      const wingL = document.getElementById("wingL");
+      const wingR = document.getElementById("wingR");
+      const scale = 1 + st.ratio * 0.16;
+      rig.style.transform = `scale(${scale})`;
+      rig.style.filter = `drop-shadow(0 0 ${6 + st.ratio * 22}px rgba(234, 179, 8, ${0.25 + st.ratio * 0.4}))`;
+      wingL.style.transform = `rotate(${-st.ratio * 14}deg)`;
+      wingR.style.transform = `rotate(${st.ratio * 14}deg)`;
+
+      syncMobileStickyBar();
+    }
+
+    ramdiskSlider.addEventListener("input", updatePanelUI);
+    cpuSlider.addEventListener("input", updatePanelUI);
+
+    function orderPanelWA() {
+      const st = getPanelState();
+      const text =
+        `Halo Kayz, saya mau pesan Server VIP:\n` +
+        `Runtime: Node.js\n` +
+        `RAM & Disk: ${st.ramdiskVal} GB\n` +
+        `CPU: ${st.cpuVal}%\n` +
+        `Total: ${formatRupiah(st.total)}/bulan`;
+
+      showToast("Membuka WhatsApp Admin KAYZ...", "⚡");
+      window.open(`https://wa.me/${NOMOR_WHATSAPP}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    }
+
+    // =========================================================
+    // MODULE 3: SUNTIK ALL SOSMED (MENGGUNAKAN prices.js & core.js)
+    // =========================================================
+    let suntikPlatform = null;
+    let suntikService = null;
+    let suntikReaction = null;
+
+    const snJumlahInput = document.getElementById("sn-jumlah");
+    const snTargetInput = document.getElementById("sn-target");
+
+    function renderSuntikPriceList() {
+      const box = document.getElementById("suntik-rate-grid");
+      if (!box || typeof SERVICES === "undefined") return;
+      box.innerHTML = Object.entries(SERVICES).map(([plat, list]) =>
+        `<div><div class="pl-cat">${escapeHtml(plat.replace(/\s*\(.*\)\s*$/, ""))}</div>` +
+        list.map(s =>
+          `<div class="pl-item"><span>${escapeHtml(s.label)} <small style="color:var(--text-muted);">(min ${s.min.toLocaleString("id-ID")})</small></span><span>${fmtRp(s.rate)}</span></div>`
+        ).join("") + `</div>`
+      ).join("");
+    }
+
+    function selectSuntikPlatform(btn) {
+      document.querySelectorAll("#sn-platform-row .plat-card").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("sn-err-platform").classList.remove("show");
+
+      suntikPlatform = btn.getAttribute("data-val");
+      suntikService = null;
+      suntikReaction = null;
+
+      document.getElementById("sn-reaction-box").classList.remove("open");
+      document.querySelectorAll("#sn-reaction-row .emoji-chip").forEach(c => c.classList.remove("active"));
+      document.getElementById("sn-rate-hint").style.display = "none";
+      document.getElementById("sn-qty-quick").innerHTML = "";
+      snJumlahInput.value = "";
+      snJumlahInput.min = 1;
+
+      renderSuntikLayanan(suntikPlatform);
+      updateSuntikSummary();
+    }
+
+    function renderSuntikLayanan(platform) {
+      const wrap = document.getElementById("sn-layanan-wrap");
+      const list = SERVICES[platform] || [];
+      wrap.innerHTML = `<div class="layanan-grid">${list.map((svc, idx) => `
+        <button type="button" class="layanan-card" data-idx="${idx}" onclick="selectSuntikLayanan(${idx}, this)">
+          <div class="layanan-name">${escapeHtml(svc.label)}</div>
+          <div class="layanan-rate">${fmtRp(svc.rate)} / ${escapeHtml(svc.unit)}</div>
+          <div class="layanan-meta">Min ${svc.min.toLocaleString("id-ID")} • ${svc.permanent ? "Permanen" : "Non-Permanen"}</div>
+        </button>`).join("")}</div>`;
+    }
+
+    function selectSuntikLayanan(idx, btn) {
+      document.querySelectorAll("#sn-layanan-wrap .layanan-card").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("sn-err-layanan").classList.remove("show");
+
+      const list = SERVICES[suntikPlatform] || [];
+      const svc = list[idx];
+      if (!svc) return;
+
+      suntikService = Object.assign({}, svc, { platform: suntikPlatform });
+      suntikReaction = null;
+
+      snJumlahInput.min = svc.min;
+      const hint = document.getElementById("sn-rate-hint");
+      hint.style.display = "block";
+      hint.textContent = `Tarif: ${fmtRp(svc.rate)} per ${svc.unit} • Minimal order ${svc.min.toLocaleString("id-ID")} ${svc.unit}`;
+
+      // Preset buttons
+      const qBox = document.getElementById("sn-qty-quick");
+      qBox.innerHTML = svc.presets.map(p =>
+        `<button type="button" class="preset-btn" onclick="setSuntikQty(${p})">${p.toLocaleString("id-ID")}</button>`
+      ).join("");
+
+      // Toggle Reaction Picker
+      document.querySelectorAll("#sn-reaction-row .emoji-chip").forEach(c => c.classList.remove("active"));
+      document.getElementById("sn-reaction-box").classList.toggle("open", svc.unit === "reaction");
+      document.getElementById("sn-err-reaction").classList.remove("show");
+
+      updateSuntikSummary();
+    }
+
+    function selectSuntikReaction(btn) {
+      document.querySelectorAll("#sn-reaction-row .emoji-chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      suntikReaction = btn.getAttribute("data-val");
+      document.getElementById("sn-err-reaction").classList.remove("show");
+      updateSuntikSummary();
+    }
+
+    function setSuntikQty(val) {
+      snJumlahInput.value = val;
+      snJumlahInput.classList.remove("invalid-input");
+      document.getElementById("sn-err-jumlah").classList.remove("show");
+      updateSuntikSummary();
+    }
+
+    function getSuntikQty() {
+      const raw = snJumlahInput.value.trim();
+      if (!/^\d+$/.test(raw)) return NaN;
+      return Number(raw);
+    }
+
+    snJumlahInput.addEventListener("input", () => {
+      snJumlahInput.classList.remove("invalid-input");
+      document.getElementById("sn-err-jumlah").classList.remove("show");
+      updateSuntikSummary();
+    });
+
+    snTargetInput.addEventListener("input", () => {
+      snTargetInput.classList.remove("invalid-input");
+      document.getElementById("sn-err-target").classList.remove("show");
+    });
+
+    function updateSuntikSummary() {
+      const qty = getSuntikQty();
+      const validQty = suntikService && Number.isFinite(qty) && qty > 0;
+      const total = validQty ? calcTotal(suntikService, qty) : 0;
+
+      document.getElementById("sn-sum-platform").textContent = suntikPlatform || "-";
+      document.getElementById("sn-sum-layanan").textContent = suntikService
+        ? (suntikService.unit === "reaction" && suntikReaction ? `Reaction (${suntikReaction})` : suntikService.label)
+        : "-";
+
+      const rateText = suntikService ? `${fmtRp(suntikService.rate)} / ${suntikService.unit}` : "-";
+      const qtyText = validQty ? `${qty.toLocaleString("id-ID")} ${suntikService.unit}` : "-";
+      const totalText = fmtRp(total);
+
+      document.getElementById("sn-sum-rate").textContent = rateText;
+      document.getElementById("sn-sum-qty").textContent = qtyText;
+      document.getElementById("sn-sum-total").textContent = totalText;
+
+      document.getElementById("sn-bd-rate").textContent = rateText;
+      document.getElementById("sn-bd-qty").textContent = qtyText;
+      document.getElementById("sn-bd-total").textContent = totalText;
+      document.getElementById("sn-pay-price").textContent = totalText;
+
+      const sRow1 = document.getElementById("sn-sum-status-row");
+      const sRow2 = document.getElementById("sn-bd-status-row");
+      if (suntikService) {
+        const isP = !!suntikService.permanent;
+        const badgeHtml = `<span class="perm-pill"><span class="perm-dot ${isP ? "ok" : "warn"}"></span>${escapeHtml(isP ? "Permanen" : "Tidak Permanen")}</span>`;
+        sRow1.style.display = "flex";
+        sRow2.style.display = "flex";
+        document.getElementById("sn-sum-status").innerHTML = badgeHtml;
+        document.getElementById("sn-bd-status").textContent = permText(isP);
+      } else {
+        sRow1.style.display = "none";
+        sRow2.style.display = "none";
+      }
+
+      syncMobileStickyBar();
+    }
+
+    function orderSuntikWA() {
+      // Clear errors
+      ["sn-err-platform", "sn-err-layanan", "sn-err-reaction", "sn-err-jumlah", "sn-err-target"].forEach(id => {
+        document.getElementById(id).classList.remove("show");
+      });
+      snJumlahInput.classList.remove("invalid-input");
+      snTargetInput.classList.remove("invalid-input");
+
+      if (!suntikPlatform) {
+        document.getElementById("sn-err-platform").classList.add("show");
+        showToast("Pilih platform terlebih dahulu!", "⚠️");
+        pulseStep("sn-step-platform");
+        return;
+      }
+      if (!suntikService) {
+        document.getElementById("sn-err-layanan").classList.add("show");
+        showToast("Pilih layanan suntik dulu!", "⚠️");
+        pulseStep("sn-step-layanan");
+        return;
+      }
+      if (suntikService.unit === "reaction" && !suntikReaction) {
+        document.getElementById("sn-err-reaction").classList.add("show");
+        showToast("Pilih Mix Acak atau satu emoji reaction!", "⚠️");
+        pulseStep("sn-step-layanan");
+        return;
+      }
+
+      const real = findService(suntikPlatform, suntikService.label);
+      const qty = getSuntikQty();
+      const errJ = document.getElementById("sn-err-jumlah");
+
+      if (!real || !Number.isFinite(qty) || qty <= 0) {
+        errJ.textContent = "Jumlah harus angka bulat, minimal 1.";
+        errJ.classList.add("show");
+        snJumlahInput.classList.add("invalid-input");
+        showToast("Isi jumlah pesanan dengan benar!", "⚠️");
+        pulseStep("sn-step-target");
+        snJumlahInput.focus();
+        return;
+      }
+      if (qty < real.min) {
+        errJ.textContent = `Minimal ${real.min.toLocaleString("id-ID")} ${real.unit}.`;
+        errJ.classList.add("show");
+        snJumlahInput.classList.add("invalid-input");
+        showToast(`Minimal order ${real.min.toLocaleString("id-ID")} ${real.unit}!`, "⚠️");
+        pulseStep("sn-step-target");
+        snJumlahInput.focus();
+        return;
+      }
+      if (qty > MAX_QTY) {
+        errJ.textContent = `Maksimal ${MAX_QTY.toLocaleString("id-ID")} per pesanan.`;
+        errJ.classList.add("show");
+        snJumlahInput.classList.add("invalid-input");
+        pulseStep("sn-step-target");
+        return;
+      }
+
+      if (!isHttpsUrl(snTargetInput.value)) {
+        document.getElementById("sn-err-target").classList.add("show");
+        snTargetInput.classList.add("invalid-input");
+        showToast("Link target harus valid dan berawalan https://", "⚠️");
+        pulseStep("sn-step-target");
+        snTargetInput.focus();
+        return;
+      }
+
+      const total = calcTotal(real, qty);
+      const targetVal = snTargetInput.value.trim().replace(/\s+/g, " ").slice(0, 300);
+      const layananLabel = real.unit === "reaction" && suntikReaction ? `Reaction (${suntikReaction})` : real.label;
+      const kode = orderCode({ platform: suntikPlatform, layanan: layananLabel, qty, total, target: targetVal });
+
+      const text =
+        `*꒰꒰͡🔮 ִ ׄ SUNTIK SOSIAL MEDIA*\n\n` +
+        `˙ . platform/aplikasi : ${suntikPlatform}\n` +
+        `˙ . layanan suntik : ${layananLabel}\n` +
+        `˙ . jumlah : ${qty.toLocaleString("id-ID")} ${real.unit}\n` +
+        `˙ . target : ${targetVal}\n` +
+        `˙ . total harga : ${fmtRp(total)}\n` +
+        `˙ . note : ${permText(real.permanent)}\n` +
+        `˙ . kode : ${kode}`;
+
+      showToast("Membuka WhatsApp Admin KAYZ...", "⚡");
+      window.open(`https://wa.me/${NOMOR_WHATSAPP}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    }
 
     // =========================================================
     // CEK REGION ML MODAL (INSTAN, TANPA MUTER-MUTER)
@@ -2622,167 +4648,11 @@
       renderAutoStatus("valid", accountData);
       updateSummaryUI();
       closeModal("modal-region");
+      switchView("mlbb", true);
       showToast(`Akun ${accountData.nickname} siap di-top up!`, "⚡");
-      document.getElementById("step-nominal").scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    // =========================================================
-    // DIAMOND CATALOG RENDER & FILTER
-    // =========================================================
-    function renderCatalogs() {
-      const q = searchQuery.trim().toLowerCase();
-      const filteredDiamond = dataDiamond.filter(item =>
-        item.name.toLowerCase().includes(q)
-      );
-
-      const container = document.getElementById("grid-diamond");
-      container.innerHTML = "";
-
-      filteredDiamond.forEach(item => {
-        const isSelected = selectedProduk && selectedProduk.name === item.name;
-        const card = document.createElement("div");
-        card.className = "item-card" + (isSelected ? " active" : "");
-        card.innerHTML = `
-          <div class="item-check">${CHECK_SVG}</div>
-          <div class="item-top">
-            <div class="item-svg-wrap">${getDiamondSvg(item.amount, 28)}</div>
-            <div class="item-name">${escapeHtml(item.name)}</div>
-          </div>
-          <div class="item-bottom">
-            <div class="item-price">${formatRupiah(item.price)}</div>
-            ${item.badge ? `<span class="item-tag pop">${item.badge}</span>` : `<span class="item-tag">INSTAN</span>`}
-          </div>
-        `;
-        card.onclick = () => selectProduct(item);
-        container.appendChild(card);
-      });
-
-      document.getElementById("empty-search").style.display =
-        filteredDiamond.length ? "none" : "block";
-    }
-
-    document.getElementById("catalog-search").addEventListener("input", e => {
-      searchQuery = e.target.value;
-      document.getElementById("global-search").value = searchQuery;
-      renderCatalogs();
-    });
-
-    document.getElementById("global-search").addEventListener("input", e => {
-      searchQuery = e.target.value;
-      document.getElementById("catalog-search").value = searchQuery;
-      renderCatalogs();
-      if (searchQuery.trim().length > 0) {
+      setTimeout(() => {
         document.getElementById("step-nominal").scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    });
-
-    function selectProduct(item) {
-      selectedProduk = { ...item };
-      renderCatalogs();
-      updateSummaryUI();
-    }
-
-    // =========================================================
-    // SUMMARY SYNC
-    // =========================================================
-    function updateSummaryUI() {
-      const total = selectedProduk ? selectedProduk.price : 0;
-      const formattedTotal = formatRupiah(total);
-
-      document.querySelectorAll("[data-pay-price]").forEach(el => {
-        el.textContent = selectedProduk ? formattedTotal : "Rp 0";
-      });
-
-      document.getElementById("mobile-total-price").textContent = formattedTotal;
-      document.getElementById("mobile-item-label").textContent = selectedProduk
-        ? selectedProduk.name
-        : "Belum pilih diamond";
-
-      const emptyBox = document.getElementById("summary-empty");
-      const detailsBox = document.getElementById("summary-details");
-
-      if (selectedProduk) {
-        emptyBox.style.display = "none";
-        detailsBox.classList.add("show");
-        document.getElementById("summary-icon").innerHTML = getDiamondSvg(selectedProduk.amount, 28);
-        document.getElementById("summary-item-name").textContent = selectedProduk.name;
-        document.getElementById("summary-total").textContent = formattedTotal;
-      } else {
-        emptyBox.style.display = "block";
-        detailsBox.classList.remove("show");
-      }
-
-      const nickEl = document.getElementById("summary-nick");
-      if (isAccountValid && accountData) {
-        nickEl.textContent = accountData.nickname;
-        nickEl.style.color = "#4ade80";
-        document.getElementById("summary-id").textContent = `${accountData.userId} (${accountData.zoneId})`;
-        document.getElementById("summary-region").textContent = formatRegionLabel(accountData);
-      } else {
-        nickEl.textContent = "Belum terdeteksi";
-        nickEl.style.color = "var(--text-muted)";
-        const uid = idInput.value.trim();
-        const zid = serverInput.value.trim();
-        document.getElementById("summary-id").textContent = uid && zid ? `${uid} (${zid})` : "-";
-        document.getElementById("summary-region").textContent = "-";
-      }
-    }
-
-    // =========================================================
-    // ORDER VALIDATION & WHATSAPP VIA ADMIN
-    // =========================================================
-    function pulseStep(stepId) {
-      const el = document.getElementById(stepId);
-      el.scrollIntoView({ behavior: "smooth", block: "center" });
-      el.classList.add("highlight-pulse");
-      setTimeout(() => el.classList.remove("highlight-pulse"), 1800);
-    }
-
-    function handleOrderClick() {
-      if (isCheckingAccount) {
-        showToast("Tunggu sebentar, akun sedang diverifikasi...", "⚡");
-        pulseStep("step-account");
-        return;
-      }
-      if (!isAccountValid || !accountData) {
-        showToast("Masukkan User ID & Server yang valid terlebih dahulu!", "⚠️");
-        pulseStep("step-account");
-        idInput.focus();
-        return;
-      }
-      if (!selectedProduk) {
-        showToast("Pilih nominal Diamond dulu!", "💎");
-        pulseStep("step-nominal");
-        return;
-      }
-
-      document.getElementById("cfm-nick").textContent = accountData.nickname;
-      document.getElementById("cfm-id").textContent = `${accountData.userId} (${accountData.zoneId})`;
-      document.getElementById("cfm-region").textContent = formatRegionLabel(accountData);
-      document.getElementById("cfm-item").textContent = selectedProduk.name;
-      document.getElementById("cfm-total").textContent = formatRupiah(selectedProduk.price);
-
-      openModal("modal-confirm");
-    }
-
-    function confirmAndSendWA() {
-      const total = selectedProduk.price;
-      const invoiceId = "KYZ-" + Date.now().toString().slice(-8);
-
-      const pesan =
-        `Halo Admin KAYZ TOP UP, saya ingin order top up MLBB:\n\n` +
-        `🧾 Invoice : ${invoiceId}\n` +
-        `🎮 Nickname: ${accountData.nickname}\n` +
-        `🆔 User ID : ${accountData.userId} (${accountData.zoneId})\n` +
-        `🌍 Region  : ${accountData.regionName || accountData.country || "ID"}\n` +
-        `💎 Paket   : ${selectedProduk.name}\n` +
-        `💰 Total   : ${formatRupiah(total)}\n` +
-        `💳 Bayar   : ${METODE_PEMBAYARAN}\n\n` +
-        `Mohon info pembayaran untuk diproses. Terima kasih! 🙏`;
-
-      closeModal("modal-confirm");
-      const urlWA = `https://wa.me/${NOMOR_WHATSAPP}?text=${encodeURIComponent(pesan)}`;
-      window.open(urlWA, "_blank");
+      }, 100);
     }
 
     // =========================================================
@@ -2842,14 +4712,29 @@
       toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
     }
 
-    function scrollToTop() {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    // =========================================================
+    // INIT ALL MODULES
+    // =========================================================
+    document.getElementById("dash-ico-mlbb").innerHTML = getDiamondSvg(500, 38);
+    document.getElementById("header-diamond-icon").innerHTML = getDiamondSvg(500, 22);
+
+    // Sync community links from prices.js if customized
+    if (typeof ov === "function") {
+      const ch = ov("wa_channel", "https://whatsapp.com/channel/0029Vb7Em7NJf05UUeH4sx1y");
+      const gp = ov("wa_group", "https://chat.whatsapp.com/E4ZwQkIDpAACDnKzx8pDdA");
+      ["dash-wa-channel", "sn-link-channel"].forEach(id => { const el = document.getElementById(id); if (el) el.href = ch; });
+      ["dash-wa-group", "sn-link-group"].forEach(id => { const el = document.getElementById(id); if (el) el.href = gp; });
     }
 
-    // Init
-    document.getElementById("header-diamond-icon").innerHTML = getDiamondSvg(500, 22);
     renderCatalogs();
     updateSummaryUI();
+    updatePanelUI();
+    renderSuntikPriceList();
+    updateSuntikSummary();
+
+    // Respect URL hash (#dashboard, #mlbb, #panel, #suntik)
+    const initialHash = location.hash.replace("#", "").toLowerCase();
+    switchView(VIEW_IDS.includes(initialHash) ? initialHash : "dashboard", true);
   </script>
 </body>
 </html>
