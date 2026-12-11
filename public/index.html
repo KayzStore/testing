@@ -31,6 +31,7 @@
       --success-bg: rgba(34, 197, 94, 0.12);
       --danger: #ef4444;
       --danger-bg: rgba(239, 68, 68, 0.12);
+      --wa-green: #25d366;
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 16px;
@@ -44,9 +45,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -57,7 +56,6 @@
       overflow-x: hidden;
     }
 
-    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #141418; }
     ::-webkit-scrollbar-thumb { background: #32323e; border-radius: 99px; }
@@ -123,9 +121,7 @@
       color: #fff;
     }
 
-    .brand-name span {
-      color: var(--gold-light);
-    }
+    .brand-name span { color: var(--gold-light); }
 
     .brand-sub {
       font-size: 10px;
@@ -325,18 +321,13 @@
       transition: transform 0.3s ease;
     }
 
-    .game-thumb:hover {
-      transform: rotate(0deg) scale(1.03);
-    }
+    .game-thumb:hover { transform: rotate(0deg) scale(1.03); }
 
     @media (max-width: 640px) {
       .game-thumb { width: 74px; height: 74px; border-radius: 16px; }
     }
 
-    .game-meta {
-      flex: 1;
-      min-width: 220px;
-    }
+    .game-meta { flex: 1; min-width: 220px; }
 
     .game-title-row {
       display: flex;
@@ -448,39 +439,11 @@
       margin-bottom: 12px;
     }
 
-    .rating-box {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 12px;
-    }
-
-    .rating-score {
-      font-size: 30px;
-      font-weight: 800;
-      color: #fff;
-      line-height: 1;
-    }
-
-    .rating-stars {
-      display: flex;
-      gap: 2px;
-      color: var(--gold-light);
-      margin-bottom: 3px;
-    }
-
-    .rating-sub {
-      font-size: 12px;
-      color: var(--text-secondary);
-    }
-
     .guide-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
       font-size: 12.5px;
       color: var(--text-secondary);
     }
@@ -492,8 +455,8 @@
     }
 
     .guide-num {
-      width: 18px;
-      height: 18px;
+      width: 19px;
+      height: 19px;
       border-radius: 50%;
       background: var(--gold-soft);
       color: var(--gold-light);
@@ -552,6 +515,7 @@
       align-items: center;
       font-size: 12.5px;
       color: var(--text-secondary);
+      gap: 10px;
     }
 
     .summary-row strong {
@@ -607,9 +571,7 @@
       transform: translateY(-1px);
     }
 
-    .btn-primary-gold:active {
-      transform: translateY(0);
-    }
+    .btn-primary-gold:active { transform: translateY(0); }
 
     .btn-primary-gold:disabled {
       background: #30303b;
@@ -618,6 +580,29 @@
       cursor: not-allowed;
       transform: none;
       filter: none;
+    }
+
+    .btn-region-quick {
+      width: 100%;
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-strong);
+      color: #e4e4e7;
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.2s;
+    }
+
+    .btn-region-quick:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+      background: var(--gold-soft);
     }
 
     /* ================= STEP CARDS ================= */
@@ -689,9 +674,7 @@
       color: var(--gold-light);
     }
 
-    .step-body {
-      padding: 18px;
-    }
+    .step-body { padding: 18px; }
 
     /* ================= STEP 1: AUTO DETECT ID ================= */
     .account-grid {
@@ -740,7 +723,6 @@
       background: #30303b;
     }
 
-    /* Remove number spinners */
     input[type=number]::-webkit-inner-spin-button,
     input[type=number]::-webkit-outer-spin-button {
       -webkit-appearance: none;
@@ -816,9 +798,10 @@
       color: #86efac;
       font-size: 11px;
       font-weight: 800;
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 99px;
       flex-shrink: 0;
+      white-space: nowrap;
     }
 
     .retry-link {
@@ -991,10 +974,7 @@
       transition: all 0.18s ease;
     }
 
-    .item-card.active .item-check {
-      opacity: 1;
-      transform: scale(1);
-    }
+    .item-card.active .item-check { opacity: 1; transform: scale(1); }
 
     .item-top {
       display: flex;
@@ -1054,243 +1034,100 @@
       color: #fca5a5;
     }
 
-    /* ================= STEP 3: QUANTITY ================= */
-    .qty-row {
+    /* ================= STEP 3: VIA ADMIN ONLY ================= */
+    .admin-pay-card {
+      position: relative;
+      background: linear-gradient(145deg, rgba(234, 179, 8, 0.12) 0%, #1c1c24 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 0 0 1px var(--gold), 0 8px 22px rgba(234, 179, 8, 0.12);
+      overflow: hidden;
+    }
+
+    .admin-pay-check {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 26px;
+      height: 26px;
+      background: var(--gold);
+      color: #141418;
+      border-bottom-left-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .admin-pay-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
+      padding-right: 20px;
       flex-wrap: wrap;
     }
 
-    .qty-controls {
+    .admin-pay-brand {
       display: flex;
       align-items: center;
-      gap: 8px;
-      flex: 1;
-      max-width: 300px;
+      gap: 12px;
     }
 
-    .qty-btn {
+    .wa-badge-icon {
       width: 42px;
       height: 42px;
-      border-radius: var(--radius-md);
-      background: var(--gold-gradient);
-      border: none;
-      color: #141418;
-      font-size: 20px;
-      font-weight: 800;
+      border-radius: 11px;
+      background: rgba(37, 211, 102, 0.16);
+      border: 1px solid rgba(37, 211, 102, 0.4);
+      color: #4ade80;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      transition: filter 0.2s;
     }
 
-    .qty-btn:hover { filter: brightness(1.08); }
-    .qty-btn:disabled { background: #30303b; color: #71717a; cursor: not-allowed; }
-
-    .qty-input {
-      flex: 1;
-      height: 42px;
-      background: var(--bg-input);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-md);
-      color: #fff;
+    .admin-pay-name {
       font-size: 15px;
       font-weight: 800;
-      text-align: center;
-      outline: none;
-    }
-
-    .qty-input:focus { border-color: var(--gold); }
-
-    .qty-hint {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    /* ================= STEP 4: PROMO ================= */
-    .promo-row {
-      display: flex;
-      gap: 10px;
-    }
-
-    .btn-apply {
-      padding: 0 20px;
-      border-radius: var(--radius-md);
-      background: var(--gold-gradient);
-      color: #141418;
-      border: none;
-      font-size: 13px;
-      font-weight: 800;
-      white-space: nowrap;
-      transition: filter 0.2s;
-    }
-
-    .btn-apply:hover { filter: brightness(1.08); }
-
-    .promo-feedback {
-      margin-top: 8px;
-      font-size: 12px;
-      display: none;
-    }
-
-    .promo-feedback.ok { color: #4ade80; display: block; }
-    .promo-feedback.err { color: #f87171; display: block; }
-
-    /* ================= STEP 5: ACCORDION PAYMENT ================= */
-    .pay-accordion {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .pay-group {
-      background: var(--bg-card-2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-    }
-
-    .pay-group-header {
-      width: 100%;
-      background: none;
-      border: none;
-      padding: 13px 15px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
       color: #fff;
-      text-align: left;
     }
 
-    .pay-group-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 13.5px;
-      font-weight: 700;
+    .admin-pay-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
     }
 
-    .pay-group-badges {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .mini-logo-chip {
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 5px;
-      background: rgba(255, 255, 255, 0.08);
-      color: #e4e4e7;
-      letter-spacing: 0.3px;
-    }
-
-    .chevron {
-      color: var(--text-muted);
-      transition: transform 0.25s ease;
-    }
-
-    .pay-group.open .chevron {
-      transform: rotate(180deg);
-      color: var(--gold-light);
-    }
-
-    .pay-group-body {
-      display: none;
-      padding: 0 13px 13px;
-      border-top: 1px solid var(--border);
-    }
-
-    .pay-group.open .pay-group-body {
-      display: block;
-    }
-
-    .pay-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 9px;
-      padding-top: 12px;
-    }
-
-    @media (min-width: 560px) {
-      .pay-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    .pay-card {
-      position: relative;
-      background: #1a1a22;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 13px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      transition: all 0.2s;
-    }
-
-    .pay-card:hover {
-      border-color: rgba(234, 179, 8, 0.45);
-      background: #20202a;
-    }
-
-    .pay-card.active {
-      border-color: var(--gold);
-      background: linear-gradient(145deg, rgba(234, 179, 8, 0.13), #1c1c24);
-      box-shadow: 0 0 0 1px var(--gold);
-    }
-
-    .pay-card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .pay-logo-pill {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 9px;
-      border-radius: 6px;
-      letter-spacing: 0.4px;
-    }
-
-    .logo-qris { background: #fff; color: #111827; }
-    .logo-dana { background: #118eea; color: #fff; }
-    .logo-gopay { background: #00aa13; color: #fff; }
-    .logo-shopeepay { background: #ee4d2d; color: #fff; }
-    .logo-bca { background: #0060af; color: #fff; }
-    .logo-bri { background: #00529c; color: #fff; }
-    .logo-mandiri { background: #003d79; color: #facc15; }
-
-    .pay-price {
-      font-size: 13px;
+    .admin-pay-price {
+      font-size: 17px;
       font-weight: 800;
       color: var(--gold-light);
     }
 
-    .pay-card-bottom {
+    .admin-pay-bottom {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 6px;
-      border-top: 1px dashed rgba(255, 255, 255, 0.07);
-      font-size: 11.5px;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.1);
+      font-size: 12px;
       color: var(--text-secondary);
     }
 
     .pay-best-tag {
-      font-size: 9.5px;
+      font-size: 10px;
       font-weight: 800;
       color: #4ade80;
       background: rgba(34, 197, 94, 0.14);
-      padding: 2px 6px;
-      border-radius: 4px;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      padding: 3px 8px;
+      border-radius: 99px;
     }
 
     /* ================= FAQ & FOOTER ================= */
@@ -1316,10 +1153,7 @@
       gap: 8px;
     }
 
-    .faq-item {
-      border-bottom: 1px solid var(--border);
-    }
-
+    .faq-item { border-bottom: 1px solid var(--border); }
     .faq-item:last-child { border-bottom: none; }
 
     .faq-q {
@@ -1342,6 +1176,12 @@
       font-size: 13px;
       color: var(--text-secondary);
       line-height: 1.65;
+    }
+
+    .chevron {
+      color: var(--text-muted);
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
     }
 
     .faq-item.open .faq-a { display: block; }
@@ -1442,9 +1282,7 @@
       gap: 14px;
     }
 
-    .mobile-total-wrap {
-      min-width: 0;
-    }
+    .mobile-total-wrap { min-width: 0; }
 
     .mobile-item-label {
       font-size: 11px;
@@ -1485,7 +1323,7 @@
 
     .modal-box {
       width: 100%;
-      max-width: 440px;
+      max-width: 460px;
       background: #1f1f27;
       border: 1px solid var(--border-strong);
       border-radius: 18px;
@@ -1512,6 +1350,9 @@
       font-size: 15.5px;
       font-weight: 800;
       color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .modal-close {
@@ -1531,7 +1372,7 @@
 
     .modal-body {
       padding: 18px;
-      max-height: 75vh;
+      max-height: 78vh;
       overflow-y: auto;
     }
 
@@ -1575,6 +1416,63 @@
 
     .btn-ghost:hover { background: #363643; }
 
+    /* Region Result Card inside Modal */
+    .region-result-box {
+      margin-top: 14px;
+      display: none;
+    }
+
+    .region-result-box.show { display: block; }
+
+    .region-hero-result {
+      background: linear-gradient(145deg, rgba(234, 179, 8, 0.12), #15151b);
+      border: 1px solid rgba(234, 179, 8, 0.4);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .region-country-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+    }
+
+    .region-flag-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .region-flag {
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .region-status-pill {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .region-status-pill.indo {
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #4ade80;
+    }
+
+    .region-status-pill.global {
+      background: rgba(234, 179, 8, 0.16);
+      border: 1px solid rgba(234, 179, 8, 0.4);
+      color: var(--gold-light);
+    }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -1598,28 +1496,7 @@
       transition: all 0.25s ease;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* History list & Calc */
-    .trx-card {
-      background: #16161c;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 10px;
-      font-size: 12.5px;
-    }
-
-    .trx-head {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 6px;
-      font-weight: 700;
-      color: var(--gold-light);
-    }
+    .toast.show { opacity: 1; transform: translateY(0); }
 
     .calc-result {
       margin-top: 14px;
@@ -1663,11 +1540,11 @@
 
       <div class="nav-actions">
         <div class="region-pill">🇮🇩 ID / IDR</div>
-        <a href="https://wa.me/6285726240720" target="_blank" rel="noopener" class="btn-cs">
+        <a href="https://wa.me/6285142017734" target="_blank" rel="noopener" class="btn-cs">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
           </svg>
-          CS 24/7
+          Admin WA
         </a>
       </div>
     </div>
@@ -1678,9 +1555,9 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4m-2-2v4m7-3h.01M18 13h.01"/></svg>
           Topup
         </button>
-        <button class="nav-link" onclick="openModal('modal-trx')">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-          Cek Transaksi
+        <button class="nav-link" onclick="openModal('modal-region')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          Cek Region ML
         </button>
         <button class="nav-link" onclick="openModal('modal-calc')">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10.01"/><line x1="12" y1="10" x2="12" y2="10.01"/><line x1="16" y1="10" x2="16" y2="10.01"/><line x1="8" y1="14" x2="8" y2="14.01"/><line x1="12" y1="14" x2="12" y2="14.01"/><line x1="16" y1="14" x2="16" y2="14.01"/></svg>
@@ -1746,7 +1623,7 @@
             </div>
             <div class="trust-pill">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-              Layanan Chat 24/7
+              Order Via Admin WA
             </div>
             <div class="trust-pill">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
@@ -1778,7 +1655,7 @@
             <div class="item-svg-wrap" id="summary-icon">💎</div>
             <div style="min-width:0; flex:1;">
               <div style="font-size:13px; font-weight:700; color:#fff;" id="summary-item-name">-</div>
-              <div style="font-size:11.5px; color:var(--text-secondary);" id="summary-item-qty">Jumlah: 1x</div>
+              <div style="font-size:11.5px; color:var(--text-secondary);">Mobile Legends: Bang Bang</div>
             </div>
           </div>
 
@@ -1791,12 +1668,12 @@
             <strong id="summary-id">-</strong>
           </div>
           <div class="summary-row">
-            <span>Pembayaran</span>
-            <strong id="summary-pay">Belum dipilih</strong>
+            <span>Region</span>
+            <strong id="summary-region">-</strong>
           </div>
-          <div class="summary-row" id="summary-discount-row" style="display:none;">
-            <span>Diskon Promo</span>
-            <strong id="summary-discount" style="color:#4ade80;">-Rp 0</strong>
+          <div class="summary-row">
+            <span>Pembayaran</span>
+            <strong id="summary-pay" style="color:#4ade80;">Via Admin</strong>
           </div>
 
           <div class="summary-divider"></div>
@@ -1815,29 +1692,25 @@
         </button>
       </div>
 
-      <!-- Rating & Ulasan -->
+      <!-- Cara Top Up Singkat -->
       <div class="side-card">
         <div class="side-card-title">
-          <span>Ulasan &amp; Rating</span>
-          <span style="font-size:11px; color:#4ade80;">● Terpercaya</span>
-        </div>
-        <div class="rating-box">
-          <div class="rating-score">5.0</div>
-          <div>
-            <div class="rating-stars">★★★★★</div>
-            <div class="rating-sub">Berdasarkan 14.280+ ulasan</div>
-          </div>
+          <span>Cara Top Up</span>
+          <span style="font-size:11px; color:var(--gold-light);">3 Langkah</span>
         </div>
         <ul class="guide-list">
-          <li><span class="guide-num">1</span><span>Ketik User ID &amp; Server — nickname otomatis terdeteksi.</span></li>
-          <li><span class="guide-num">2</span><span>Pilih paket Special Items atau nominal Diamond.</span></li>
-          <li><span class="guide-num">3</span><span>Tentukan jumlah pembelian &amp; metode pembayaran.</span></li>
-          <li><span class="guide-num">4</span><span>Klik <b>Pesan Sekarang!</b> dan selesaikan pembayaran via WhatsApp.</span></li>
+          <li><span class="guide-num">1</span><span>Ketik User ID &amp; Server — nickname &amp; region langsung terdeteksi otomatis.</span></li>
+          <li><span class="guide-num">2</span><span>Pilih paket Special Items atau nominal Diamond yang diinginkan.</span></li>
+          <li><span class="guide-num">3</span><span>Klik <b>Pesan Sekarang!</b> untuk menyelesaikan pembayaran Via Admin WhatsApp.</span></li>
         </ul>
+        <button type="button" class="btn-region-quick" onclick="openModal('modal-region')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          Buka Tool Cek Region ML
+        </button>
       </div>
     </aside>
 
-    <!-- RIGHT STEPS COLUMN -->
+    <!-- RIGHT STEPS COLUMN (3 CLEAN STEPS) -->
     <div class="steps-column">
 
       <!-- STEP 1: MASUKKAN DATA AKUN (AUTO DETECT) -->
@@ -1938,200 +1811,40 @@
         </div>
       </section>
 
-      <!-- STEP 3: MASUKKAN JUMLAH PEMBELIAN -->
-      <section class="step-card" id="step-qty">
-        <div class="step-header">
-          <div class="step-badge">3</div>
-          <h2 class="step-title">Masukkan Jumlah Pembelian</h2>
-        </div>
-        <div class="step-body">
-          <div class="qty-row">
-            <div class="qty-controls">
-              <button type="button" class="qty-btn" id="qty-minus" onclick="changeQty(-1)" aria-label="Kurangi jumlah">−</button>
-              <input type="number" id="qty-input" class="qty-input" value="1" min="1" max="99">
-              <button type="button" class="qty-btn" id="qty-plus" onclick="changeQty(1)" aria-label="Tambah jumlah">+</button>
-            </div>
-            <div class="qty-hint">Maksimal 99x pembelian per transaksi</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- STEP 4: KODE PROMO -->
-      <section class="step-card" id="step-promo">
-        <div class="step-header">
-          <div class="step-badge">4</div>
-          <h2 class="step-title">Kode Promo</h2>
-        </div>
-        <div class="step-body">
-          <div class="promo-row">
-            <input type="text" id="promo-input" class="field-input" placeholder="Ketik Kode Promo Kamu (Opsional)" style="text-transform:uppercase;">
-            <button type="button" class="btn-apply" onclick="applyPromo()">Gunakan</button>
-          </div>
-          <div class="promo-feedback" id="promo-feedback"></div>
-        </div>
-      </section>
-
-      <!-- STEP 5: PILIH PEMBAYARAN -->
+      <!-- STEP 3: PEMBAYARAN VIA ADMIN ONLY -->
       <section class="step-card" id="step-payment">
         <div class="step-header">
-          <div class="step-badge">5</div>
-          <h2 class="step-title">Pilih Pembayaran</h2>
+          <div class="step-badge">3</div>
+          <h2 class="step-title">Metode Pembayaran</h2>
         </div>
         <div class="step-body">
-          <div class="pay-accordion">
-
-            <!-- Group 1: QRIS -->
-            <div class="pay-group open">
-              <button type="button" class="pay-group-header" onclick="togglePayGroup(this)">
-                <div class="pay-group-left">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--gold-light)" stroke-width="2">
-                    <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zm4 4h3v3h-3zm-4 3h2"/>
-                  </svg>
-                  QRIS (Semua Pembayaran)
-                </div>
-                <div class="pay-group-badges">
-                  <span class="mini-logo-chip">QRIS</span>
-                  <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
-                </div>
-              </button>
-              <div class="pay-group-body">
-                <div class="pay-grid">
-                  <div class="pay-card" data-value="QRIS (Semua E-Wallet)" onclick="selectPayment(this)">
-                    <div class="pay-card-top">
-                      <span class="pay-logo-pill logo-qris">QRIS</span>
-                      <span class="pay-price" data-pay-price>Rp 0</span>
-                    </div>
-                    <div class="pay-card-bottom">
-                      <span>QRIS Semua E-Wallet &amp; Bank</span>
-                      <span class="pay-best-tag">REKOMENDASI</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
+          <div class="admin-pay-card" id="pay-via-admin">
+            <div class="admin-pay-check">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
             </div>
 
-            <!-- Group 2: E-Wallet -->
-            <div class="pay-group open">
-              <button type="button" class="pay-group-header" onclick="togglePayGroup(this)">
-                <div class="pay-group-left">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--gold-light)" stroke-width="2">
-                    <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/>
+            <div class="admin-pay-top">
+              <div class="admin-pay-brand">
+                <div class="wa-badge-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
                   </svg>
-                  E-Wallet
                 </div>
-                <div class="pay-group-badges">
-                  <span class="mini-logo-chip">DANA</span>
-                  <span class="mini-logo-chip">GOPAY</span>
-                  <span class="mini-logo-chip">SPAY</span>
-                  <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
-                </div>
-              </button>
-              <div class="pay-group-body">
-                <div class="pay-grid">
-                  <div class="pay-card" data-value="DANA" onclick="selectPayment(this)">
-                    <div class="pay-card-top">
-                      <span class="pay-logo-pill logo-dana">DANA</span>
-                      <span class="pay-price" data-pay-price>Rp 0</span>
-                    </div>
-                    <div class="pay-card-bottom">
-                      <span>DANA Indonesia</span>
-                      <span>Dicek Cepat</span>
-                    </div>
-                  </div>
-                  <div class="pay-card" data-value="GoPay" onclick="selectPayment(this)">
-                    <div class="pay-card-top">
-                      <span class="pay-logo-pill logo-gopay">GoPay</span>
-                      <span class="pay-price" data-pay-price>Rp 0</span>
-                    </div>
-                    <div class="pay-card-bottom">
-                      <span>GoPay Wallet</span>
-                      <span>Dicek Cepat</span>
-                    </div>
-                  </div>
-                  <div class="pay-card" data-value="ShopeePay" onclick="selectPayment(this)">
-                    <div class="pay-card-top">
-                      <span class="pay-logo-pill logo-shopeepay">ShopeePay</span>
-                      <span class="pay-price" data-pay-price>Rp 0</span>
-                    </div>
-                    <div class="pay-card-bottom">
-                      <span>ShopeePay</span>
-                      <span>Dicek Cepat</span>
-                    </div>
-                  </div>
+                <div>
+                  <div class="admin-pay-name">Via Admin (WhatsApp)</div>
+                  <div class="admin-pay-sub">Admin KAYZ • +62 851-4201-7734</div>
                 </div>
               </div>
+              <div class="admin-pay-price" data-pay-price>Rp 0</div>
             </div>
 
-            <!-- Group 3: Transfer Bank -->
-            <div class="pay-group">
-              <button type="button" class="pay-group-header" onclick="togglePayGroup(this)">
-                <div class="pay-group-left">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--gold-light)" stroke-width="2">
-                    <path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/><path d="M4 10v11"/><path d="M20 10v11"/><path d="M8 14v3"/><path d="M12 14v3"/><path d="M16 14v3"/>
-                  </svg>
-                  Transfer Bank
-                </div>
-                <div class="pay-group-badges">
-                  <span class="mini-logo-chip">BCA</span>
-                  <span class="mini-logo-chip">BRI</span>
-                  <span class="mini-logo-chip">MANDIRI</span>
-                  <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
-                </div>
-              </button>
-              <div class="pay-group-body">
-                <div class="pay-grid">
-                  <div class="pay-card" data-value="Transfer Bank BCA" onclick="selectPayment(this)">
-                    <div class="pay-card-top">
-                      <span class="pay-logo-pill logo-bca">BCA</span>
-                      <span class="pay-price" data-pay-price>Rp 0</span>
-                    </div>
-                    <div class="pay-card-bottom">
-                      <span>Transfer Bank BCA</span>
-                      <span>Online 24 Jam</span>
-                    </div>
-                  </div>
-                  <div class="pay-card" data-value="Transfer Bank BRI" onclick="selectPayment(this)">
-                    <div class="pay-card-top">
-                      <span class="pay-logo-pill logo-bri">BRI</span>
-                      <span class="pay-price" data-pay-price>Rp 0</span>
-                    </div>
-                    <div class="pay-card-bottom">
-                      <span>Transfer Bank BRI</span>
-                      <span>Online 24 Jam</span>
-                    </div>
-                  </div>
-                  <div class="pay-card" data-value="Transfer Bank Mandiri" onclick="selectPayment(this)">
-                    <div class="pay-card-top">
-                      <span class="pay-logo-pill logo-mandiri">MANDIRI</span>
-                      <span class="pay-price" data-pay-price>Rp 0</span>
-                    </div>
-                    <div class="pay-card-bottom">
-                      <span>Transfer Bank Mandiri</span>
-                      <span>Online 24 Jam</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
+            <div class="admin-pay-bottom">
+              <span>Order otomatis dikirim ke WhatsApp Admin untuk info pembayaran &amp; proses cepat.</span>
+              <span class="pay-best-tag">TERPILIH</span>
             </div>
-
           </div>
-        </div>
-      </section>
-
-      <!-- STEP 6: DETAIL KONTAK -->
-      <section class="step-card" id="step-contact">
-        <div class="step-header">
-          <div class="step-badge">6</div>
-          <h2 class="step-title">Detail Kontak</h2>
-        </div>
-        <div class="step-body">
-          <div class="field-group">
-            <label class="field-label" for="whatsapp-buyer">No. WhatsApp</label>
-            <input type="tel" id="whatsapp-buyer" class="field-input" placeholder="08xxxxxxxxxx">
-          </div>
-          <p class="field-note">
-            *Nomor ini akan dihubungi jika terjadi kendala pada transaksi atau untuk mengirimkan bukti pesanan.
-          </p>
         </div>
       </section>
 
@@ -2152,17 +1865,17 @@
           <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div class="faq-a">
-          Cukup ketik User ID dan Server akun MLBB kamu (nickname otomatis terdeteksi tanpa perlu klik tombol cek), pilih paket Special Items atau nominal Diamond, tentukan jumlah dan metode pembayaran, lalu klik <b>Pesan Sekarang!</b> untuk menyelesaikan order bersama admin KAYZ TOP UP.
+          Cukup ketik User ID dan Server akun MLBB kamu (nickname dan region otomatis terdeteksi tanpa perlu klik tombol cek), pilih paket Special Items atau nominal Diamond, lalu klik <b>Pesan Sekarang!</b> untuk menyelesaikan order Via Admin WhatsApp KAYZ TOP UP.
         </div>
       </div>
 
       <div class="faq-item">
         <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')">
-          Berapa lama proses masuk Diamond MLBB?
+          Bagaimana cara cek region akun Mobile Legends saya?
           <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div class="faq-a">
-          Setelah pembayaran terkonfirmasi, Diamond atau Weekly Diamond Pass akan masuk ke akun Mobile Legends kamu secara cepat dalam estimasi 1–5 menit.
+          Klik menu <b>Cek Region ML</b> di bagian atas, lalu masukkan User ID dan Server akun Mobile Legends kamu. Sistem akan menampilkan nickname, negara/region asli akun, serta status kesiapan top up secara instan tanpa perlu login.
         </div>
       </div>
 
@@ -2172,7 +1885,7 @@
           <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div class="faq-a">
-          100% aman dan legal. Kami hanya membutuhkan User ID dan Server (Zone ID) tanpa pernah meminta email maupun password akun Mobile Legends kamu.
+          Aman dan legal. Kami hanya membutuhkan User ID dan Server (Zone ID) tanpa pernah meminta email maupun password akun Mobile Legends kamu.
         </div>
       </div>
     </div>
@@ -2190,7 +1903,7 @@
           </div>
         </div>
         <p class="footer-desc">
-          KAYZ TOP UP adalah platform top up Mobile Legends: Bang Bang terpercaya dengan harga bersahabat, proses cepat, serta layanan pelanggan ramah 24 jam nonstop.
+          KAYZ TOP UP adalah platform top up Mobile Legends: Bang Bang dengan proses cepat, deteksi ID otomatis, serta layanan admin WhatsApp yang responsif.
         </p>
       </div>
 
@@ -2198,18 +1911,18 @@
         <h4>Peta Situs</h4>
         <ul class="footer-links">
           <li><a href="#step-account">Top Up Mobile Legends</a></li>
-          <li><button type="button" onclick="openModal('modal-trx')">Cek Transaksi</button></li>
+          <li><button type="button" onclick="openModal('modal-region')">Cek Region ML</button></li>
           <li><button type="button" onclick="openModal('modal-calc')">Kalkulator Winrate ML</button></li>
           <li><a href="#faq-section">FAQ &amp; Panduan</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4>Dukungan Pelanggan</h4>
+        <h4>Hubungi Admin</h4>
         <ul class="footer-links">
-          <li><a href="https://wa.me/6285726240720" target="_blank" rel="noopener">WhatsApp Admin KAYZ</a></li>
-          <li><span>Jam Operasional: 24 Jam / 7 Hari</span></li>
-          <li><span>Pembayaran: QRIS, E-Wallet &amp; Bank</span></li>
+          <li><a href="https://wa.me/6285142017734" target="_blank" rel="noopener">WhatsApp Admin (+62 851-4201-7734)</a></li>
+          <li><span>Pembayaran: Via Admin WhatsApp</span></li>
+          <li><span>Layanan: Mobile Legends: Bang Bang</span></li>
         </ul>
       </div>
     </div>
@@ -2242,7 +1955,7 @@
       </div>
       <div class="modal-body">
         <p style="font-size:12.5px; color:var(--text-secondary); margin-bottom:14px;">
-          Pastikan data akun Mobile Legends dan produk yang kamu pilih sudah sesuai sebelum lanjut ke pembayaran.
+          Pastikan data akun Mobile Legends dan nominal yang kamu pilih sudah sesuai sebelum lanjut ke WhatsApp Admin.
         </p>
 
         <div class="confirm-table">
@@ -2251,9 +1964,7 @@
           <div class="confirm-row"><span>ID (Server)</span><strong id="cfm-id">-</strong></div>
           <div class="confirm-row"><span>Region</span><strong id="cfm-region">-</strong></div>
           <div class="confirm-row"><span>Item</span><strong id="cfm-item">-</strong></div>
-          <div class="confirm-row"><span>Jumlah</span><strong id="cfm-qty">1x</strong></div>
-          <div class="confirm-row"><span>Pembayaran</span><strong id="cfm-pay">-</strong></div>
-          <div class="confirm-row" id="cfm-wa-row" style="display:none;"><span>No. WhatsApp</span><strong id="cfm-wa">-</strong></div>
+          <div class="confirm-row"><span>Pembayaran</span><strong style="color:#4ade80;">Via Admin (WhatsApp)</strong></div>
           <div class="summary-divider"></div>
           <div class="confirm-row total"><span>Total Pembayaran</span><strong id="cfm-total">Rp 0</strong></div>
         </div>
@@ -2261,7 +1972,74 @@
         <div class="modal-actions">
           <button type="button" class="btn-ghost" onclick="closeModal('modal-confirm')">Batal</button>
           <button type="button" class="btn-primary-gold" onclick="confirmAndSendWA()">
-            Pesan Sekarang
+            Order Via Admin
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CEK REGION ML -->
+  <div class="modal-backdrop" id="modal-region">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--gold-light)" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          Cek Region Mobile Legends
+        </h3>
+        <button type="button" class="modal-close" onclick="closeModal('modal-region')">×</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:12.5px; color:var(--text-secondary); margin-bottom:14px;">
+          Ketahui lokasi server/region asli dan nickname akun Mobile Legends kamu secara instan tanpa login.
+        </p>
+
+        <div class="account-grid" style="margin-bottom:12px;">
+          <div class="field-group">
+            <label class="field-label" for="reg-uid">User ID</label>
+            <input type="text" inputmode="numeric" id="reg-uid" class="field-input" placeholder="Contoh: 536326644" autocomplete="off">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="reg-zone">Server / Zone ID</label>
+            <input type="text" inputmode="numeric" id="reg-zone" class="field-input" placeholder="Contoh: 1234" autocomplete="off">
+          </div>
+        </div>
+
+        <button type="button" class="btn-primary-gold" id="btn-check-region" onclick="checkRegionML()">
+          Cek Region Sekarang
+        </button>
+
+        <div id="region-feedback" style="display:none; margin-top:12px;"></div>
+
+        <div class="region-result-box" id="region-result-box">
+          <div class="region-hero-result">
+            <div class="region-country-banner">
+              <div class="region-flag-title">
+                <span class="region-flag" id="reg-res-flag">🇮🇩</span>
+                <div>
+                  <div style="font-size:11px; color:var(--text-muted); text-transform:uppercase; font-weight:700;">Region Akun</div>
+                  <div style="font-size:16px; font-weight:800; color:#fff;" id="reg-res-country">Indonesia (ID)</div>
+                </div>
+              </div>
+              <span class="region-status-pill indo" id="reg-res-pill">Region ID</span>
+            </div>
+
+            <div class="confirm-row" style="margin-bottom:6px;">
+              <span>Nickname</span>
+              <strong id="reg-res-nick" style="color:#4ade80;">-</strong>
+            </div>
+            <div class="confirm-row" style="margin-bottom:6px;">
+              <span>User ID</span>
+              <strong id="reg-res-uid">-</strong>
+            </div>
+            <div class="confirm-row">
+              <span>Server / Zone ID</span>
+              <strong id="reg-res-zone">-</strong>
+            </div>
+          </div>
+
+          <button type="button" class="btn-primary-gold" onclick="useRegionAccountForTopup()">
+            ⚡ Top Up untuk Akun Ini
           </button>
         </div>
       </div>
@@ -2291,23 +2069,8 @@
           <li>Buka game <b>Mobile Legends: Bang Bang</b>.</li>
           <li>Ketuk foto profil kamu di pojok kiri atas layar utama.</li>
           <li>Lihat angka <b>ID</b> (sebelum tanda kurung) dan <b>Server</b> (4-5 digit di dalam tanda kurung).</li>
-          <li>Ketik kedua angka tersebut di Step 1 — nickname kamu akan otomatis terdeteksi!</li>
+          <li>Ketik kedua angka tersebut di Step 1 — nickname &amp; region kamu akan otomatis terdeteksi!</li>
         </ol>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL: CEK TRANSAKSI (LOCAL HISTORY) -->
-  <div class="modal-backdrop" id="modal-trx">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>Riwayat Transaksi Kamu</h3>
-        <button type="button" class="modal-close" onclick="closeModal('modal-trx')">×</button>
-      </div>
-      <div class="modal-body" id="trx-list-body">
-        <p style="font-size:13px; color:var(--text-muted); text-align:center; padding:20px 0;">
-          Belum ada transaksi yang tercatat di perangkat ini.
-        </p>
       </div>
     </div>
   </div>
@@ -2344,12 +2107,10 @@
     // =========================================================
     // KONFIGURASI KAYZ TOP UP
     // =========================================================
-    const NOMOR_WHATSAPP = "6285726240720";
+    const NOMOR_WHATSAPP = "6285142017734";
     const API_URL = "/api";
-
-    // Tambahkan kode promo opsional di sini jika diinginkan, contoh:
-    // const PROMO_CODES = { "KAYZ1000": { type: "flat", value: 1000 } };
-    const PROMO_CODES = {};
+    const API_REGION_URL = "/api/region";
+    const METODE_PEMBAYARAN = "Via Admin (WhatsApp)";
 
     const dataSpesial = [
       { name: "Weekly Diamond Pass", price: 33500, badge: "TERLARIS" },
@@ -2403,9 +2164,6 @@
     let isCheckingAccount = false;
     let accountData = null;
     let selectedProduk = null;
-    let selectedMetode = null;
-    let quantity = 1;
-    let appliedPromo = null;
     let activeCategory = "all";
     let searchQuery = "";
 
@@ -2413,8 +2171,11 @@
     let currentAbortController = null;
     let lastCheckedKey = "";
 
+    let lastRegionResult = null;
+    let regionAbortController = null;
+
     // =========================================================
-    // ICON SVG HELPERS
+    // SVG & FORMAT HELPERS
     // =========================================================
     const DIAMOND_SVG = `
       <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
@@ -2440,6 +2201,22 @@
       return "Rp " + Math.max(0, Math.round(num)).toLocaleString("id-ID");
     }
 
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatRegionLabel(data) {
+      if (!data) return "-";
+      const flag = data.flag || "🌐";
+      const name = data.regionName || data.country || "Tidak Diketahui";
+      const code = data.country && data.country !== "UNKNOWN" ? ` (${data.country})` : "";
+      return `${flag} ${name}${code}`;
+    }
+
     // =========================================================
     // AUTO-DETECT ID (TANPA TOMBOL CEK ID)
     // =========================================================
@@ -2447,20 +2224,23 @@
     const serverInput = document.getElementById("server");
     const autoStatusEl = document.getElementById("auto-status");
 
-    function handleAccountInput(e) {
-      // Smart paste: jika user paste "12345678 (1234)" atau "12345678 1234" di kolom ID
-      if (e && e.target === idInput) {
-        const raw = idInput.value;
+    function applySmartPaste(primaryEl, secondaryEl, targetEl) {
+      if (targetEl === primaryEl) {
+        const raw = primaryEl.value;
         const match = raw.match(/(\d{4,})\D+(\d{3,6})/);
         if (match) {
-          idInput.value = match[1];
-          serverInput.value = match[2];
+          primaryEl.value = match[1];
+          secondaryEl.value = match[2];
         } else {
-          idInput.value = raw.replace(/\D/g, "");
+          primaryEl.value = raw.replace(/\D/g, "");
         }
-      } else if (e && e.target === serverInput) {
-        serverInput.value = serverInput.value.replace(/\D/g, "");
+      } else if (targetEl === secondaryEl) {
+        secondaryEl.value = secondaryEl.value.replace(/\D/g, "");
       }
+    }
+
+    function handleAccountInput(e) {
+      applySmartPaste(idInput, serverInput, e ? e.target : null);
 
       const uid = idInput.value.trim();
       const zid = serverInput.value.trim();
@@ -2468,7 +2248,6 @@
 
       clearTimeout(debounceTimer);
 
-      // Jika kosong / belum cukup digit, reset status ke idle
       if (!uid || !zid) {
         cancelPendingCheck();
         isAccountValid = false;
@@ -2489,18 +2268,15 @@
         return;
       }
 
-      // Jika sudah pernah dicek dengan kombinasi sama & valid, tidak perlu hit API lagi
       if (key === lastCheckedKey && isAccountValid) {
         return;
       }
 
-      // Reset valid sementara mengetik
       isAccountValid = false;
       accountData = null;
       renderAutoStatus("loading");
       updateSummaryUI();
 
-      // Debounce 550ms setelah user berhenti mengetik
       debounceTimer = setTimeout(() => {
         autoCheckAccount(uid, zid);
       }, 550);
@@ -2532,7 +2308,6 @@
         });
 
         const result = await response.json().catch(() => null);
-
         if (signal.aborted) return;
 
         if (response.ok && result && result.success && result.data) {
@@ -2610,6 +2385,7 @@
           </div>`;
       } else if (state === "valid") {
         autoStatusEl.classList.add("valid");
+        const regBadge = `${payload.flag || "🌐"} ${payload.regionName || payload.country || "ID"}`;
         autoStatusEl.innerHTML = `
           <div class="status-left">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.5">
@@ -2620,7 +2396,7 @@
               <span class="status-sub" style="color:#bbf7d0;">ID: ${escapeHtml(payload.userId)} (${escapeHtml(payload.zoneId)}) • Akun Terverifikasi</span>
             </div>
           </div>
-          <span class="country-badge">${escapeHtml(payload.country || "ID")}</span>`;
+          <span class="country-badge">${escapeHtml(regBadge)}</span>`;
       } else if (state === "error") {
         autoStatusEl.classList.add("error");
         autoStatusEl.innerHTML = `
@@ -2637,16 +2413,115 @@
       }
     }
 
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
     idInput.addEventListener("input", handleAccountInput);
     serverInput.addEventListener("input", handleAccountInput);
+
+    // =========================================================
+    // CEK REGION ML MODAL (SCRAPE / API)
+    // =========================================================
+    const regUidInput = document.getElementById("reg-uid");
+    const regZoneInput = document.getElementById("reg-zone");
+
+    regUidInput.addEventListener("input", e => applySmartPaste(regUidInput, regZoneInput, e.target));
+    regZoneInput.addEventListener("input", e => applySmartPaste(regUidInput, regZoneInput, e.target));
+
+    [regUidInput, regZoneInput].forEach(inp => {
+      inp.addEventListener("keydown", e => {
+        if (e.key === "Enter") checkRegionML();
+      });
+    });
+
+    async function checkRegionML() {
+      const userId = regUidInput.value.replace(/\D/g, "").trim();
+      const zoneId = regZoneInput.value.replace(/\D/g, "").trim();
+      const btn = document.getElementById("btn-check-region");
+      const fb = document.getElementById("region-feedback");
+      const resBox = document.getElementById("region-result-box");
+
+      if (!userId || !zoneId) {
+        fb.style.display = "block";
+        fb.innerHTML = `<div class="auto-status error" style="margin-top:0;"><div class="status-left"><span>Mohon isi User ID dan Server (Zone ID) terlebih dahulu.</span></div></div>`;
+        resBox.classList.remove("show");
+        return;
+      }
+
+      if (regionAbortController) regionAbortController.abort();
+      regionAbortController = new AbortController();
+
+      btn.disabled = true;
+      btn.textContent = "⏳ Mengecek Region...";
+      resBox.classList.remove("show");
+      fb.style.display = "block";
+      fb.innerHTML = `
+        <div class="auto-status loading" style="margin-top:0;">
+          <div class="status-left">
+            <div class="spinner"></div>
+            <div class="status-text">
+              <span style="font-size:13px; font-weight:700;">Mencari data region akun MLBB...</span>
+            </div>
+          </div>
+        </div>`;
+
+      try {
+        const response = await fetch(API_REGION_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ userId, zoneId }),
+          signal: regionAbortController.signal
+        });
+
+        const result = await response.json().catch(() => null);
+
+        if (response.ok && result && result.success && result.data) {
+          lastRegionResult = result.data;
+          fb.style.display = "none";
+
+          const d = result.data;
+          document.getElementById("reg-res-flag").textContent = d.flag || "🌐";
+          document.getElementById("reg-res-country").textContent =
+            `${d.regionName || d.country}${d.country && d.country !== "UNKNOWN" ? ` (${d.country})` : ""}`;
+          document.getElementById("reg-res-nick").textContent = d.nickname;
+          document.getElementById("reg-res-uid").textContent = d.userId;
+          document.getElementById("reg-res-zone").textContent = d.zoneId;
+
+          const pill = document.getElementById("reg-res-pill");
+          if (d.country === "ID") {
+            pill.className = "region-status-pill indo";
+            pill.textContent = "✓ Region Indonesia";
+          } else {
+            pill.className = "region-status-pill global";
+            pill.textContent = `Region ${d.country || "Global"}`;
+          }
+
+          resBox.classList.add("show");
+        } else {
+          lastRegionResult = null;
+          const msg = result?.message || "ID / Server tidak ditemukan atau tidak valid.";
+          fb.innerHTML = `<div class="auto-status error" style="margin-top:0;"><div class="status-left"><span>❌ ${escapeHtml(msg)}</span></div></div>`;
+        }
+      } catch (err) {
+        if (err.name === "AbortError") return;
+        lastRegionResult = null;
+        fb.innerHTML = `<div class="auto-status error" style="margin-top:0;"><div class="status-left"><span>❌ Gagal terhubung ke server cek region. Coba lagi.</span></div></div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Cek Region Sekarang";
+      }
+    }
+
+    function useRegionAccountForTopup() {
+      if (!lastRegionResult) return;
+      idInput.value = lastRegionResult.userId;
+      serverInput.value = lastRegionResult.zoneId;
+      isAccountValid = true;
+      accountData = { ...lastRegionResult };
+      lastCheckedKey = `${lastRegionResult.userId}:${lastRegionResult.zoneId}`;
+      renderAutoStatus("valid", accountData);
+      updateSummaryUI();
+      closeModal("modal-region");
+      showToast(`Akun ${accountData.nickname} siap di-top up!`, "⚡");
+      document.getElementById("step-nominal").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
 
     // =========================================================
     // CATALOG RENDER & FILTER
@@ -2726,98 +2601,21 @@
     }
 
     // =========================================================
-    // QUANTITY & PROMO
+    // SUMMARY SYNC
     // =========================================================
-    const qtyInput = document.getElementById("qty-input");
-
-    function changeQty(delta) {
-      const next = Math.min(99, Math.max(1, quantity + delta));
-      quantity = next;
-      qtyInput.value = quantity;
-      updateSummaryUI();
-    }
-
-    qtyInput.addEventListener("input", () => {
-      let val = parseInt(qtyInput.value, 10);
-      if (isNaN(val) || val < 1) val = 1;
-      if (val > 99) val = 99;
-      quantity = val;
-      updateSummaryUI();
-    });
-
-    qtyInput.addEventListener("blur", () => {
-      qtyInput.value = quantity;
-    });
-
-    function applyPromo() {
-      const code = document.getElementById("promo-input").value.trim().toUpperCase();
-      const fb = document.getElementById("promo-feedback");
-
-      if (!code) {
-        appliedPromo = null;
-        fb.className = "promo-feedback err";
-        fb.innerText = "Masukkan kode promo terlebih dahulu.";
-        updateSummaryUI();
-        return;
-      }
-
-      if (PROMO_CODES[code]) {
-        appliedPromo = { code, ...PROMO_CODES[code] };
-        fb.className = "promo-feedback ok";
-        fb.innerText = `✓ Kode promo ${code} berhasil digunakan!`;
-      } else {
-        appliedPromo = null;
-        fb.className = "promo-feedback err";
-        fb.innerText = `Kode promo "${code}" tidak ditemukan atau sudah berakhir.`;
-      }
-      updateSummaryUI();
-    }
-
-    // =========================================================
-    // PAYMENT ACCORDION
-    // =========================================================
-    function togglePayGroup(btn) {
-      btn.parentElement.classList.toggle("open");
-    }
-
-    function selectPayment(card) {
-      document.querySelectorAll(".pay-card").forEach(c => c.classList.remove("active"));
-      card.classList.add("active");
-      selectedMetode = card.getAttribute("data-value");
-      updateSummaryUI();
-    }
-
-    // =========================================================
-    // CALCULATION & SUMMARY SYNC
-    // =========================================================
-    function calculateTotals() {
-      if (!selectedProduk) return { subtotal: 0, discount: 0, total: 0 };
-      const subtotal = selectedProduk.price * quantity;
-      let discount = 0;
-      if (appliedPromo) {
-        if (appliedPromo.type === "flat") discount = appliedPromo.value;
-        if (appliedPromo.type === "percent") discount = Math.round(subtotal * (appliedPromo.value / 100));
-      }
-      const total = Math.max(0, subtotal - discount);
-      return { subtotal, discount, total };
-    }
-
     function updateSummaryUI() {
-      const { discount, total } = calculateTotals();
+      const total = selectedProduk ? selectedProduk.price : 0;
       const formattedTotal = formatRupiah(total);
 
-      // Update live price in all payment cards
       document.querySelectorAll("[data-pay-price]").forEach(el => {
         el.textContent = selectedProduk ? formattedTotal : "Rp 0";
       });
 
-      // Mobile sticky bar
       document.getElementById("mobile-total-price").textContent = formattedTotal;
       document.getElementById("mobile-item-label").textContent = selectedProduk
-        ? `${selectedProduk.name} (${quantity}x)`
+        ? selectedProduk.name
         : "Belum pilih nominal";
 
-      // Desktop sidebar summary
       const emptyBox = document.getElementById("summary-empty");
       const detailsBox = document.getElementById("summary-details");
 
@@ -2827,7 +2625,6 @@
         document.getElementById("summary-icon").innerHTML =
           selectedProduk.type === "spesial" ? PASS_SVG : DIAMOND_SVG;
         document.getElementById("summary-item-name").textContent = selectedProduk.name;
-        document.getElementById("summary-item-qty").textContent = `Jumlah: ${quantity}x • ${formatRupiah(selectedProduk.price)}`;
         document.getElementById("summary-total").textContent = formattedTotal;
       } else {
         emptyBox.style.display = "block";
@@ -2836,30 +2633,22 @@
 
       const nickEl = document.getElementById("summary-nick");
       if (isAccountValid && accountData) {
-        nickEl.textContent = `${accountData.nickname} (${accountData.country})`;
+        nickEl.textContent = accountData.nickname;
         nickEl.style.color = "#4ade80";
         document.getElementById("summary-id").textContent = `${accountData.userId} (${accountData.zoneId})`;
+        document.getElementById("summary-region").textContent = formatRegionLabel(accountData);
       } else {
         nickEl.textContent = isCheckingAccount ? "Mendeteksi..." : "Belum terdeteksi";
         nickEl.style.color = "var(--text-muted)";
         const uid = idInput.value.trim();
         const zid = serverInput.value.trim();
         document.getElementById("summary-id").textContent = uid && zid ? `${uid} (${zid})` : "-";
-      }
-
-      document.getElementById("summary-pay").textContent = selectedMetode || "Belum dipilih";
-
-      const discRow = document.getElementById("summary-discount-row");
-      if (discount > 0) {
-        discRow.style.display = "flex";
-        document.getElementById("summary-discount").textContent = "-" + formatRupiah(discount);
-      } else {
-        discRow.style.display = "none";
+        document.getElementById("summary-region").textContent = "-";
       }
     }
 
     // =========================================================
-    // ORDER VALIDATION & MODAL
+    // ORDER VALIDATION & WHATSAPP VIA ADMIN
     // =========================================================
     function pulseStep(stepId) {
       const el = document.getElementById(stepId);
@@ -2885,112 +2674,34 @@
         pulseStep("step-nominal");
         return;
       }
-      if (!selectedMetode) {
-        showToast("Pilih metode pembayaran terlebih dahulu!", "💳");
-        pulseStep("step-payment");
-        return;
-      }
-
-      const { total } = calculateTotals();
-      const buyerWa = document.getElementById("whatsapp-buyer").value.trim();
 
       document.getElementById("cfm-nick").textContent = accountData.nickname;
       document.getElementById("cfm-id").textContent = `${accountData.userId} (${accountData.zoneId})`;
-      document.getElementById("cfm-region").textContent = accountData.country || "ID";
+      document.getElementById("cfm-region").textContent = formatRegionLabel(accountData);
       document.getElementById("cfm-item").textContent = selectedProduk.name;
-      document.getElementById("cfm-qty").textContent = `${quantity}x`;
-      document.getElementById("cfm-pay").textContent = selectedMetode;
-      document.getElementById("cfm-total").textContent = formatRupiah(total);
-
-      const waRow = document.getElementById("cfm-wa-row");
-      if (buyerWa) {
-        waRow.style.display = "flex";
-        document.getElementById("cfm-wa").textContent = buyerWa;
-      } else {
-        waRow.style.display = "none";
-      }
+      document.getElementById("cfm-total").textContent = formatRupiah(selectedProduk.price);
 
       openModal("modal-confirm");
     }
 
     function confirmAndSendWA() {
-      const { total, discount } = calculateTotals();
-      const buyerWa = document.getElementById("whatsapp-buyer").value.trim();
+      const total = selectedProduk.price;
       const invoiceId = "KYZ-" + Date.now().toString().slice(-8);
-
-      // Simpan ke riwayat lokal agar bisa dilihat di Cek Transaksi
-      saveTransaction({
-        invoiceId,
-        date: new Date().toLocaleString("id-ID"),
-        nickname: accountData.nickname,
-        userId: accountData.userId,
-        zoneId: accountData.zoneId,
-        item: selectedProduk.name,
-        qty: quantity,
-        payment: selectedMetode,
-        total
-      });
-
-      const qtyLine = quantity > 1 ? ` (${quantity}x)` : "";
-      const promoLine = appliedPromo && discount > 0 ? `🎟️ Promo   : ${appliedPromo.code} (-${formatRupiah(discount)})\n` : "";
-      const waLine = buyerWa ? `📱 Kontak  : ${buyerWa}\n` : "";
 
       const pesan =
         `Halo Admin KAYZ TOP UP, saya ingin order top up MLBB:\n\n` +
         `🧾 Invoice : ${invoiceId}\n` +
-        `🎮 Nickname: ${accountData.nickname} (${accountData.country || "ID"})\n` +
+        `🎮 Nickname: ${accountData.nickname}\n` +
         `🆔 User ID : ${accountData.userId} (${accountData.zoneId})\n` +
-        `💎 Paket   : ${selectedProduk.name}${qtyLine}\n` +
-        promoLine +
+        `🌍 Region  : ${accountData.regionName || accountData.country || "ID"}\n` +
+        `💎 Paket   : ${selectedProduk.name}\n` +
         `💰 Total   : ${formatRupiah(total)}\n` +
-        `💳 Bayar   : ${selectedMetode}\n` +
-        waLine +
-        `\nMohon info nomor rekening/QRIS untuk pembayarannya. Terima kasih! 🙏`;
+        `💳 Bayar   : ${METODE_PEMBAYARAN}\n\n` +
+        `Mohon info pembayaran untuk diproses. Terima kasih! 🙏`;
 
       closeModal("modal-confirm");
       const urlWA = `https://wa.me/${NOMOR_WHATSAPP}?text=${encodeURIComponent(pesan)}`;
       window.open(urlWA, "_blank");
-    }
-
-    // =========================================================
-    // LOCAL TRANSACTION HISTORY
-    // =========================================================
-    function saveTransaction(trx) {
-      try {
-        const list = JSON.parse(localStorage.getItem("kayz_trx_history") || "[]");
-        list.unshift(trx);
-        localStorage.setItem("kayz_trx_history", JSON.stringify(list.slice(0, 15)));
-      } catch (_) {}
-    }
-
-    function renderTransactions() {
-      const body = document.getElementById("trx-list-body");
-      let list = [];
-      try {
-        list = JSON.parse(localStorage.getItem("kayz_trx_history") || "[]");
-      } catch (_) {}
-
-      if (!list.length) {
-        body.innerHTML = `<p style="font-size:13px; color:var(--text-muted); text-align:center; padding:24px 0;">Belum ada riwayat transaksi di perangkat ini.</p>`;
-        return;
-      }
-
-      body.innerHTML = list.map(t => `
-        <div class="trx-card">
-          <div class="trx-head">
-            <span>${escapeHtml(t.invoiceId)}</span>
-            <span>${formatRupiah(t.total)}</span>
-          </div>
-          <div style="color:#fff; font-weight:700;">${escapeHtml(t.item)} (${t.qty}x)</div>
-          <div style="color:var(--text-secondary); margin-top:3px;">
-            ${escapeHtml(t.nickname)} • ${escapeHtml(t.userId)} (${escapeHtml(t.zoneId)})
-          </div>
-          <div style="color:var(--text-muted); font-size:11px; margin-top:4px; display:flex; justify-content:space-between;">
-            <span>${escapeHtml(t.payment)}</span>
-            <span>${escapeHtml(t.date)}</span>
-          </div>
-        </div>
-      `).join("");
     }
 
     // =========================================================
@@ -3023,7 +2734,11 @@
     // MODALS & TOAST
     // =========================================================
     function openModal(id) {
-      if (id === "modal-trx") renderTransactions();
+      if (id === "modal-region") {
+        // Pre-fill jika user sudah mengetik ID di form utama
+        if (!regUidInput.value && idInput.value) regUidInput.value = idInput.value;
+        if (!regZoneInput.value && serverInput.value) regZoneInput.value = serverInput.value;
+      }
       document.getElementById(id).classList.add("open");
     }
 
