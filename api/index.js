@@ -8,15 +8,21 @@ export default async function handler(req, res) {
   if (req.method === "OPTIONS") {
     return res.status(200).end();
   }
-  
+
   if (req.method !== "POST") {
     return res.status(405).json({ success: false, message: "Method not allowed" });
   }
 
-  const { userId, zoneId } = req.body || {};
+  const rawUserId = req.body?.userId ?? "";
+  const rawZoneId = req.body?.zoneId ?? "";
+  const userId = String(rawUserId).replace(/\D/g, "").trim();
+  const zoneId = String(rawZoneId).replace(/\D/g, "").trim();
 
   if (!userId || !zoneId) {
-    return res.status(400).json({ success: false, message: "userId dan zoneId wajib diisi" });
+    return res.status(400).json({
+      success: false,
+      message: "User ID dan Server (Zone ID) wajib diisi",
+    });
   }
 
   try {
@@ -24,15 +30,16 @@ export default async function handler(req, res) {
       "https://gopay.co.id/games/v1/order/user-account",
       {
         code: "MOBILE_LEGENDS",
-        data: { userId: String(userId), zoneId: String(zoneId) },
+        data: { userId, zoneId },
       },
       {
         headers: {
           "Content-Type": "application/json",
-          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-          "Accept": "application/json, text/plain, */*",
-          "Origin": "https://gopay.co.id",
-          "Referer": "https://gopay.co.id/",
+          "User-Agent":
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+          Accept: "application/json, text/plain, */*",
+          Origin: "https://gopay.co.id",
+          Referer: "https://gopay.co.id/",
         },
         timeout: 15000,
       }
@@ -41,7 +48,7 @@ export default async function handler(req, res) {
     if (data?.message !== "Success" || !data?.data?.username) {
       return res.status(400).json({
         success: false,
-        message: "ID / Zone tidak ditemukan atau tidak valid",
+        message: "ID / Server tidak ditemukan atau tidak valid",
       });
     }
 
@@ -49,13 +56,17 @@ export default async function handler(req, res) {
       success: true,
       data: {
         nickname: data.data.username,
-        country: data.data.countryOrigin ? data.data.countryOrigin.toUpperCase() : "UNKNOWN",
-        userId: String(userId),
-        zoneId: String(zoneId),
+        country: data.data.countryOrigin
+          ? data.data.countryOrigin.toUpperCase()
+          : "ID",
+        userId,
+        zoneId,
       },
     });
   } catch (err) {
-    const msg = err.response?.data?.message || err.message || "Gagal cek akun. Coba lagi nanti.";
+    const msg =
+      err.response?.data?.message ||
+      "ID / Server tidak ditemukan atau server sedang sibuk.";
     return res.status(400).json({ success: false, message: msg });
   }
 }
