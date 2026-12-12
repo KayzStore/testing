@@ -461,368 +461,633 @@
 
     .trust-pill svg { color: var(--gold-light); flex-shrink: 0; }
 
-    /* ================= DASHBOARD HOME ================= */
-    .dash-hero {
-      position: relative;
-      background:
-        radial-gradient(ellipse 65% 95% at 85% 15%, rgba(234, 179, 8, 0.25), transparent 62%),
-        radial-gradient(ellipse 55% 80% at 10% 85%, rgba(56, 189, 248, 0.15), transparent 65%),
-        linear-gradient(135deg, #16161d 0%, #1c1926 50%, #141418 100%);
-      border-bottom: 1px solid var(--border);
-      overflow: hidden;
-    }
-
-    .dash-hero-inner {
-      position: relative;
+    /* ================= DASHBOARD HOME (TAKAPEDIA STYLE) ================= */
+    .dash-wrap {
       max-width: 1220px;
       margin: 0 auto;
-      padding: 36px 16px 34px;
+      padding: 20px 16px 44px;
+    }
+
+    /* 1. HERO PROMO BANNER CAROUSEL (TAKAPEDIA STYLE) */
+    .promo-carousel {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(250, 204, 21, 0.25);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+      margin-bottom: 28px;
+      background: #181820;
+    }
+
+    .promo-track {
+      display: flex;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .promo-slide {
+      min-width: 100%;
+      position: relative;
+      padding: 32px 34px;
+      min-height: 250px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 24px;
-      flex-wrap: wrap;
+      cursor: pointer;
+      overflow: hidden;
     }
 
-    .dash-eyebrow {
+    @media (max-width: 720px) {
+      .promo-slide {
+        padding: 22px 20px 38px;
+        min-height: 215px;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+      }
+    }
+
+    .promo-slide.slide-mlbb {
+      background:
+        radial-gradient(ellipse 55% 95% at 82% 45%, rgba(56, 189, 248, 0.32), transparent 64%),
+        radial-gradient(ellipse 45% 85% at 15% 15%, rgba(234, 179, 8, 0.24), transparent 62%),
+        linear-gradient(125deg, #131829 0%, #1c1a2a 52%, #1a1712 100%);
+    }
+
+    .promo-slide.slide-panel {
+      background:
+        radial-gradient(ellipse 58% 95% at 84% 45%, rgba(250, 204, 21, 0.3), transparent 62%),
+        radial-gradient(ellipse 45% 85% at 15% 85%, rgba(202, 138, 4, 0.22), transparent 60%),
+        linear-gradient(125deg, #191620 0%, #241d14 55%, #14141a 100%);
+    }
+
+    .promo-slide.slide-suntik {
+      background:
+        radial-gradient(ellipse 55% 95% at 82% 45%, rgba(34, 197, 94, 0.28), transparent 62%),
+        radial-gradient(ellipse 45% 85% at 18% 20%, rgba(234, 179, 8, 0.22), transparent 60%),
+        linear-gradient(125deg, #121f1c 0%, #191a24 54%, #1a1813 100%);
+    }
+
+    .promo-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: radial-gradient(circle at 70% 50%, black 20%, transparent 80%);
+      pointer-events: none;
+    }
+
+    .promo-content {
+      position: relative;
+      z-index: 2;
+      max-width: 600px;
+    }
+
+    .promo-kicker {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
+      padding: 4px 11px;
+      border-radius: 99px;
+      background: rgba(234, 179, 8, 0.16);
+      border: 1px solid rgba(250, 204, 21, 0.42);
+      color: var(--gold-light);
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 700;
-      color: var(--gold-light);
-      background: var(--gold-soft);
-      border: 1px solid rgba(234, 179, 8, 0.35);
-      padding: 5px 12px;
-      border-radius: 99px;
-      letter-spacing: 1px;
+      letter-spacing: 0.9px;
       text-transform: uppercase;
       margin-bottom: 12px;
     }
 
-    .dash-eyebrow i {
-      width: 7px; height: 7px; border-radius: 50%;
-      background: #4ade80; box-shadow: 0 0 8px #4ade80;
-    }
-
-    .dash-title {
+    .promo-title {
       font-family: var(--font-logo);
-      font-size: clamp(23px, 4.2vw, 34px);
+      font-size: clamp(20px, 3.6vw, 32px);
       font-weight: 900;
-      line-height: 1.18;
-      letter-spacing: 0.4px;
+      line-height: 1.16;
+      letter-spacing: 0.5px;
       color: #fff;
-      max-width: 660px;
+      margin-bottom: 8px;
     }
 
-    .dash-title span { color: var(--gold-light); }
+    .promo-title span { color: var(--gold-light); }
 
-    .dash-subtitle {
-      margin-top: 10px;
+    .promo-desc {
       font-family: var(--font-body);
-      font-size: 14px;
-      color: var(--text-secondary);
-      max-width: 580px;
+      font-size: 13.5px;
+      color: #d4d4d8;
+      max-width: 500px;
+      margin-bottom: 16px;
     }
 
-    .dash-stats {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(92px, 1fr));
-      gap: 10px;
-    }
-
-    .dash-stat-box {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px 14px;
-      text-align: center;
-    }
-
-    .dash-stat-num {
-      font-family: var(--font-logo);
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--gold-light);
-      line-height: 1.15;
-    }
-
-    .dash-stat-lbl {
-      font-family: var(--font-card);
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-secondary);
-      margin-top: 4px;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-
-    .dash-container {
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 28px 16px 46px;
-    }
-
-    .dash-section-head {
-      display: flex;
+    .promo-cta-pill {
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .dash-section-title {
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 10px;
+      background: var(--gold-gradient);
+      color: #141418;
       font-family: var(--font-heading);
-      font-size: 19px;
+      font-size: 13px;
       font-weight: 800;
-      letter-spacing: 0.3px;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-
-    .dash-section-title::before {
-      content: "";
-      width: 4px;
-      height: 20px;
-      border-radius: 99px;
-      background: var(--gold-gradient);
-    }
-
-    .dash-section-sub {
-      font-family: var(--font-card);
-      font-size: 12px;
-      color: var(--text-muted);
+      letter-spacing: 0.4px;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
+      box-shadow: 0 6px 18px var(--gold-glow);
     }
 
-    .services-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-      margin-bottom: 34px;
-    }
-
-    @media (min-width: 820px) {
-      .services-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-
-    .service-card {
+    .promo-art {
       position: relative;
-      background: linear-gradient(180deg, #23232c 0%, #1b1b22 100%);
-      border: 1.5px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-      cursor: pointer;
-      overflow: hidden;
-      transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
-      box-shadow: var(--shadow-card);
-    }
-
-    .service-card::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: var(--gold-gradient);
-      opacity: 0.45;
-      transition: opacity 0.25s;
-    }
-
-    .service-card:hover {
-      border-color: rgba(250, 204, 21, 0.65);
-      transform: translateY(-4px);
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45), 0 0 24px rgba(234, 179, 8, 0.14);
-    }
-
-    .service-card:hover::before { opacity: 1; }
-
-    .svc-card-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .svc-icon-box {
-      width: 62px;
-      height: 62px;
-      border-radius: 16px;
-      background:
-        radial-gradient(circle at 50% 35%, rgba(250, 204, 21, 0.2), rgba(15, 23, 42, 0.72));
-      border: 1.5px solid rgba(250, 204, 21, 0.35);
+      z-index: 2;
+      flex-shrink: 0;
+      width: 190px;
+      height: 170px;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
     }
 
-    .svc-icon-box.blue {
-      background: radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.25), rgba(15, 23, 42, 0.75));
-      border-color: rgba(56, 189, 248, 0.4);
+    @media (max-width: 720px) {
+      .promo-art {
+        position: absolute;
+        right: -12px;
+        bottom: 8px;
+        width: 125px;
+        height: 115px;
+        opacity: 0.3;
+        pointer-events: none;
+      }
     }
 
-    .svc-icon-box.green {
-      background: radial-gradient(circle at 50% 35%, rgba(34, 197, 94, 0.22), rgba(15, 23, 42, 0.75));
-      border-color: rgba(34, 197, 94, 0.38);
-    }
-
-    .svc-badge {
-      font-family: var(--font-card);
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.7px;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 99px;
-      background: var(--gold-soft);
-      border: 1px solid rgba(234, 179, 8, 0.35);
-      color: var(--gold-light);
-    }
-
-    .svc-title {
-      font-family: var(--font-logo);
-      font-size: 17px;
-      font-weight: 800;
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 6;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(20, 20, 26, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       color: #fff;
-      margin-bottom: 6px;
-      letter-spacing: 0.3px;
-    }
-
-    .svc-desc {
-      font-family: var(--font-body);
-      font-size: 13px;
-      color: var(--text-secondary);
-      line-height: 1.55;
-    }
-
-    .svc-features {
-      list-style: none;
       display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px dashed rgba(255, 255, 255, 0.08);
-      font-family: var(--font-card);
-      font-size: 12.5px;
-      color: #d4d4d8;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s;
     }
 
-    .svc-features li {
+    .carousel-arrow:hover {
+      background: var(--gold);
+      color: #141418;
+      border-color: var(--gold);
+    }
+
+    .carousel-arrow.prev { left: 12px; }
+    .carousel-arrow.next { right: 12px; }
+
+    @media (max-width: 720px) {
+      .carousel-arrow { display: none; }
+    }
+
+    .carousel-dots {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(15, 15, 20, 0.55);
+      padding: 5px 10px;
+      border-radius: 99px;
+      backdrop-filter: blur(6px);
+    }
+
+    .carousel-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.35);
+      border: none;
+      transition: all 0.25s;
+      padding: 0;
+    }
+
+    .carousel-dot.active {
+      width: 24px;
+      background: var(--gold-light);
+    }
+
+    /* 2. SECTION HEADERS (TAKAPEDIA STYLE) */
+    .taka-sec-head {
+      margin-bottom: 16px;
+    }
+
+    .taka-sec-title {
+      font-family: var(--font-heading);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #fff;
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    .svc-features li::before {
-      content: "✦";
-      color: var(--gold-light);
-      font-size: 10px;
-    }
-
-    .svc-card-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-    }
-
-    .svc-price-lbl {
+    .taka-sec-sub {
       font-family: var(--font-body);
-      font-size: 11px;
-      color: var(--text-muted);
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 2px;
     }
 
-    .svc-price-val {
-      font-family: var(--font-mono);
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--gold-light);
-    }
-
-    .svc-go-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 9px 15px;
-      border-radius: 10px;
-      background: var(--gold-gradient);
-      color: #141418;
-      border: none;
-      font-family: var(--font-heading);
-      font-size: 12.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      box-shadow: 0 4px 14px var(--gold-glow);
-    }
-
-    /* Tools & Community Grid on Dashboard */
-    .tools-grid {
+    /* 3. POPULER SEKARANG! — HORIZONTAL COMPACT CARDS (SIGNATURE TAKAPEDIA) */
+    .populer-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: 1fr;
       gap: 12px;
+      margin-bottom: 34px;
     }
 
-    @media (min-width: 768px) {
-      .tools-grid { grid-template-columns: repeat(4, 1fr); }
+    @media (min-width: 580px) {
+      .populer-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
-    .tool-tile {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
+    @media (min-width: 960px) {
+      .populer-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    }
+
+    .pop-card {
+      position: relative;
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
+      padding: 12px;
+      border-radius: 15px;
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 255, 255, 0.014) 0px,
+          rgba(255, 255, 255, 0.014) 8px,
+          transparent 8px,
+          transparent 18px
+        ),
+        linear-gradient(135deg, #24242f 0%, #1c1c24 100%);
+      border: 1.5px solid var(--border);
+      cursor: pointer;
       text-align: left;
-      color: var(--text-primary);
-      transition: all 0.2s;
+      overflow: hidden;
+      transition: all 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.26);
     }
 
-    .tool-tile:hover {
-      border-color: rgba(234, 179, 8, 0.5);
-      background: var(--bg-card-2);
+    .pop-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 90% 50%, rgba(234, 179, 8, 0.14), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.25s;
+      pointer-events: none;
+    }
+
+    .pop-card:hover {
+      border-color: var(--gold);
       transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42), 0 0 18px rgba(234, 179, 8, 0.16);
     }
 
-    .tool-ico {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
-      background: var(--gold-soft);
-      border: 1px solid rgba(234, 179, 8, 0.3);
-      color: var(--gold-light);
+    .pop-card:hover::after { opacity: 1; }
+
+    .pop-thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: 13px;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
+      border: 1.5px solid rgba(250, 204, 21, 0.35);
+      background: linear-gradient(145deg, #1b2440 0%, #111420 100%);
+      position: relative;
+      z-index: 1;
+      transition: transform 0.25s ease;
     }
 
-    .tool-name {
+    .pop-card:hover .pop-thumb { transform: scale(1.05) rotate(-2deg); }
+
+    .pop-thumb.t-gold { background: linear-gradient(145deg, #33250e 0%, #171411 100%); border-color: rgba(250, 204, 21, 0.5); }
+    .pop-thumb.t-pink { background: linear-gradient(145deg, #3b172e 0%, #1c1322 100%); border-color: rgba(244, 114, 182, 0.45); }
+    .pop-thumb.t-cyan { background: linear-gradient(145deg, #102a36 0%, #15141f 100%); border-color: rgba(56, 189, 248, 0.45); }
+    .pop-thumb.t-green { background: linear-gradient(145deg, #103320 0%, #131917 100%); border-color: rgba(74, 222, 128, 0.45); }
+    .pop-thumb.t-amber { background: linear-gradient(145deg, #2e2012 0%, #17161e 100%); border-color: rgba(251, 191, 36, 0.45); }
+
+    .pop-info {
+      min-width: 0;
+      flex: 1;
+      position: relative;
+      z-index: 1;
+    }
+
+    .pop-name {
       font-family: var(--font-card);
-      font-size: 13.5px;
+      font-size: 15px;
       font-weight: 700;
       color: #fff;
       line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .tool-sub {
+    .pop-pub {
       font-family: var(--font-body);
-      font-size: 11.5px;
-      color: var(--text-muted);
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .pop-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 5px;
+    }
+
+    .pop-price-chip {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--gold-light);
+      background: var(--gold-soft);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    /* 4. CATEGORY TABS + PORTRAIT POSTER GRID (SIGNATURE TAKAPEDIA) */
+    .taka-cat-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 6px;
+      margin-bottom: 18px;
+    }
+
+    .taka-cat-tabs::-webkit-scrollbar { display: none; }
+
+    .taka-cat-pill {
+      padding: 9px 16px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-family: var(--font-heading);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .taka-cat-pill:hover {
+      border-color: rgba(250, 204, 21, 0.45);
+      color: #fff;
+    }
+
+    .taka-cat-pill.active {
+      background: var(--gold-gradient);
+      color: #141418;
+      border-color: transparent;
+      box-shadow: 0 4px 16px var(--gold-glow);
+    }
+
+    .poster-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 13px;
+      margin-bottom: 34px;
+    }
+
+    @media (min-width: 600px) {
+      .poster-grid { grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    }
+
+    @media (min-width: 960px) {
+      .poster-grid { grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    }
+
+    .poster-card {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      background: #1c1c24;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      text-align: left;
+      transition: all 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    .poster-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-5px);
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.52), 0 0 22px rgba(234, 179, 8, 0.22);
+    }
+
+    .poster-bg {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.35s ease;
+    }
+
+    .poster-card:hover .poster-bg { transform: scale(1.06); }
+
+    .poster-bg.bg-mlbb {
+      background:
+        radial-gradient(circle at 50% 34%, rgba(56, 189, 248, 0.42), transparent 60%),
+        linear-gradient(165deg, #162447 0%, #10162a 55%, #0c0d14 100%);
+    }
+
+    .poster-bg.bg-panel {
+      background:
+        radial-gradient(circle at 50% 34%, rgba(250, 204, 21, 0.38), transparent 60%),
+        linear-gradient(165deg, #35240e 0%, #1b1614 55%, #0d0d12 100%);
+    }
+
+    .poster-bg.bg-ig {
+      background:
+        radial-gradient(circle at 50% 34%, rgba(236, 72, 153, 0.38), transparent 60%),
+        radial-gradient(circle at 20% 20%, rgba(251, 146, 60, 0.25), transparent 50%),
+        linear-gradient(165deg, #38142b 0%, #1b1424 58%, #0d0d13 100%);
+    }
+
+    .poster-bg.bg-tt {
+      background:
+        radial-gradient(circle at 60% 32%, rgba(34, 211, 238, 0.34), transparent 58%),
+        radial-gradient(circle at 30% 42%, rgba(244, 63, 94, 0.3), transparent 55%),
+        linear-gradient(165deg, #13222d 0%, #171522 58%, #0d0d12 100%);
+    }
+
+    .poster-bg.bg-wa {
+      background:
+        radial-gradient(circle at 50% 34%, rgba(34, 197, 94, 0.38), transparent 60%),
+        linear-gradient(165deg, #103320 0%, #131c18 55%, #0c0f0e 100%);
+    }
+
+    .poster-bg.bg-region {
+      background:
+        radial-gradient(circle at 50% 34%, rgba(234, 179, 8, 0.32), transparent 60%),
+        linear-gradient(165deg, #272213 0%, #161824 55%, #0d0d13 100%);
+    }
+
+    .poster-bg.bg-calc {
+      background:
+        radial-gradient(circle at 50% 34%, rgba(99, 102, 241, 0.35), transparent 60%),
+        linear-gradient(165deg, #1e1d3b 0%, #151624 55%, #0d0d13 100%);
+    }
+
+    .poster-art {
+      position: absolute;
+      inset: 0 0 34% 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+      transition: transform 0.32s ease;
+    }
+
+    .poster-card:hover .poster-art { transform: translateY(-4px) scale(1.06); }
+
+    .poster-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(16, 16, 22, 0.05) 35%, rgba(16, 16, 22, 0.88) 76%, rgba(14, 14, 18, 0.98) 100%);
+      z-index: 2;
+    }
+
+    .poster-ribbon {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 3;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(15, 15, 22, 0.78);
+      border: 1px solid rgba(250, 204, 21, 0.48);
+      color: var(--gold-light);
+      font-family: var(--font-card);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      backdrop-filter: blur(6px);
+    }
+
+    .poster-foot {
+      position: relative;
+      z-index: 3;
+      padding: 14px 13px 13px;
+    }
+
+    .poster-pub {
+      font-family: var(--font-body);
+      font-size: 11px;
+      color: var(--gold-light);
+      font-weight: 600;
+      margin-bottom: 2px;
+      opacity: 0.92;
+    }
+
+    .poster-title {
+      font-family: var(--font-card);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.22;
+    }
+
+    .poster-price {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 5px;
+    }
+
+    /* 5. TAKAPEDIA COMMUNITY BANNER STRIP */
+    .community-banner {
+      border-radius: 18px;
+      padding: 22px 24px;
+      background:
+        radial-gradient(ellipse 50% 110% at 92% 50%, rgba(234, 179, 8, 0.22), transparent 65%),
+        linear-gradient(135deg, #21212b 0%, #191921 100%);
+      border: 1px solid rgba(234, 179, 8, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .community-title {
+      font-family: var(--font-heading);
+      font-size: 17px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .community-desc {
+      font-family: var(--font-body);
+      font-size: 13px;
+      color: var(--text-secondary);
+      max-width: 560px;
+    }
+
+    .community-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .comm-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-family: var(--font-heading);
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      transition: all 0.2s;
+    }
+
+    .comm-btn.gold {
+      background: var(--gold-gradient);
+      color: #141418;
+      box-shadow: 0 5px 16px var(--gold-glow);
+    }
+
+    .comm-btn.dark {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-strong);
+      color: #fff;
+    }
+
+    .comm-btn.dark:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
     }
 
     /* ================= MAIN 2-COLUMN LAYOUT (SERVICES) ================= */
@@ -2580,184 +2845,337 @@
   </header>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 1: DASHBOARD HUB (CEK SEMUA OPSI LAYANAN)                        -->
+  <!-- VIEW 1: DASHBOARD HOME (TAKAPEDIA STYLE)                              -->
   <!-- ===================================================================== -->
   <div id="view-dashboard" class="view-section">
-    <section class="dash-hero">
-      <div class="hero-pattern"></div>
-      <div class="dash-hero-inner">
+    <div class="dash-wrap">
+
+      <!-- 1. HERO BANNER CAROUSEL (TAKAPEDIA STYLE) -->
+      <section class="promo-carousel" id="promo-carousel" aria-label="Banner Promo KAYZ">
+        <div class="promo-track" id="promo-track">
+
+          <!-- SLIDE 1: MOBILE LEGENDS -->
+          <div class="promo-slide slide-mlbb" onclick="switchView('mlbb')">
+            <div class="promo-grid-bg"></div>
+            <div class="promo-content">
+              <div class="promo-kicker">⚡ TOP UP GAME • AUTO CEK ID</div>
+              <h1 class="promo-title">TOP UP <span>MOBILE LEGENDS</span> INSTAN &amp; TERMURAH</h1>
+              <p class="promo-desc">Ketik User ID &amp; Server langsung muncul nickname + region otomatis. 64 pilihan nominal Diamond siap diproses cepat Via Admin.</p>
+              <span class="promo-cta-pill">Top Up Sekarang →</span>
+            </div>
+            <div class="promo-art" id="slide-art-mlbb"></div>
+          </div>
+
+          <!-- SLIDE 2: PANEL BOT WA -->
+          <div class="promo-slide slide-panel" onclick="switchView('panel')">
+            <div class="promo-grid-bg"></div>
+            <div class="promo-content">
+              <div class="promo-kicker">🔥 HOSTING VIP • NODE.JS</div>
+              <h2 class="promo-title">PANEL BOT WA <span>PTERODACTYL</span> ANTI-DELAY</h2>
+              <p class="promo-desc">Rakit sendiri RAM &amp; Disk (1–20 GB) + CPU (10–150%). Harga langsung terhitung mulai Rp 2.000/bulan, garansi full 30 hari.</p>
+              <span class="promo-cta-pill">Rakit Server VIP →</span>
+            </div>
+            <div class="promo-art">
+              <svg width="168" height="140" viewBox="0 0 220 180" fill="none" style="filter:drop-shadow(0 10px 24px rgba(234,179,8,0.45));">
+                <path d="M110 95 C70 40, 20 20, 5 55 C40 60, 65 75, 90 100 Z" fill="url(#pteroGoldWing)"/>
+                <path d="M110 95 C150 30, 205 15, 215 50 C175 55, 145 72, 118 100 Z" fill="url(#pteroGoldWing)"/>
+                <path d="M110 95 C95 100, 80 115, 78 130 C90 128, 100 122, 108 112 Z" fill="#eab308"/>
+                <path d="M55 70 L108 96 L60 92 Z" fill="#fef08a"/>
+                <circle cx="95" cy="83" r="4" fill="#141418"/>
+                <path d="M118 108 L128 128 L112 122 Z" fill="#ca8a04"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- SLIDE 3: SUNTIK ALL SOSMED -->
+          <div class="promo-slide slide-suntik" onclick="switchView('suntik')">
+            <div class="promo-grid-bg"></div>
+            <div class="promo-content">
+              <div class="promo-kicker">🚀 BOOSTING • ALL SOSMED</div>
+              <h2 class="promo-title">SUNTIK <span>IG, TIKTOK &amp; WA</span> MULAI RP 1</h2>
+              <p class="promo-desc">Naikkan Like, Views, Followers, Pengikut Saluran, Reaction Emoji &amp; Vote dengan kalkulator transparan + kode verifikasi anti-edit.</p>
+              <span class="promo-cta-pill">Hitung &amp; Order →</span>
+            </div>
+            <div class="promo-art">
+              <svg width="128" height="128" viewBox="0 0 64 64" fill="none" style="filter:drop-shadow(0 10px 24px rgba(34,197,94,0.42));">
+                <circle cx="32" cy="32" r="28" fill="rgba(34,197,94,0.12)" stroke="url(#heroShieldGold)" stroke-width="2"/>
+                <path d="M35 12L17 35H31L29 52L47 29H33L35 12Z" fill="#4ade80" stroke="#fef08a" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+
+        </div>
+
+        <button type="button" class="carousel-arrow prev" onclick="stepCarousel(-1)" aria-label="Slide sebelumnya">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button type="button" class="carousel-arrow next" onclick="stepCarousel(1)" aria-label="Slide berikutnya">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+
+        <div class="carousel-dots" id="carousel-dots">
+          <button type="button" class="carousel-dot active" onclick="goCarousel(0)" aria-label="Slide 1"></button>
+          <button type="button" class="carousel-dot" onclick="goCarousel(1)" aria-label="Slide 2"></button>
+          <button type="button" class="carousel-dot" onclick="goCarousel(2)" aria-label="Slide 3"></button>
+        </div>
+      </section>
+
+      <!-- 2. POPULER SEKARANG! (TAKAPEDIA HORIZONTAL CARDS) -->
+      <div class="taka-sec-head" id="dash-populer-head">
+        <h2 class="taka-sec-title">🔥 POPULER SEKARANG!</h2>
+        <p class="taka-sec-sub">Berikut adalah beberapa layanan KAYZ yang paling banyak dipesan saat ini.</p>
+      </div>
+
+      <div class="populer-grid" id="dash-populer-grid">
+        <!-- Pop 1: Mobile Legends -->
+        <button type="button" class="pop-card" data-keywords="mobile legends mlbb diamond top up game moonton" onclick="switchView('mlbb')">
+          <div class="pop-thumb" id="pop-ico-mlbb"></div>
+          <div class="pop-info">
+            <div class="pop-name">Mobile Legends</div>
+            <div class="pop-pub">Moonton • 64 Paket Diamond</div>
+            <div class="pop-meta-row"><span class="pop-price-chip">Mulai Rp 6.420</span></div>
+          </div>
+        </button>
+
+        <!-- Pop 2: Panel Bot WA -->
+        <button type="button" class="pop-card" data-keywords="panel bot wa pterodactyl server hosting ram cpu disk nodejs" onclick="switchView('panel')">
+          <div class="pop-thumb t-gold">
+            <svg width="42" height="36" viewBox="0 0 220 180" fill="none">
+              <path d="M110 95 C70 40, 20 20, 5 55 C40 60, 65 75, 90 100 Z" fill="url(#pteroGoldWing)"/>
+              <path d="M110 95 C150 30, 205 15, 215 50 C175 55, 145 72, 118 100 Z" fill="url(#pteroGoldWing)"/>
+              <path d="M110 95 C95 100, 80 115, 78 130 C90 128, 100 122, 108 112 Z" fill="#eab308"/>
+              <path d="M55 70 L108 96 L60 92 Z" fill="#fef08a"/>
+              <circle cx="95" cy="83" r="4" fill="#141418"/>
+            </svg>
+          </div>
+          <div class="pop-info">
+            <div class="pop-name">Panel Bot WA VIP</div>
+            <div class="pop-pub">KAYZ Pterodactyl • Node.js</div>
+            <div class="pop-meta-row"><span class="pop-price-chip">Mulai Rp 2.000/bln</span></div>
+          </div>
+        </button>
+
+        <!-- Pop 3: Suntik Instagram -->
+        <button type="button" class="pop-card" data-keywords="suntik instagram ig like views followers sosmed" onclick="openSuntikWithPlatform('Instagram (IG)')">
+          <div class="pop-thumb t-pink">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#f472b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="#f472b6"/>
+            </svg>
+          </div>
+          <div class="pop-info">
+            <div class="pop-name">Suntik Instagram</div>
+            <div class="pop-pub">Like, Views &amp; Followers IG</div>
+            <div class="pop-meta-row"><span class="pop-price-chip">Mulai Rp 1 / views</span></div>
+          </div>
+        </button>
+
+        <!-- Pop 4: Suntik TikTok -->
+        <button type="button" class="pop-card" data-keywords="suntik tiktok tt like views followers sosmed" onclick="openSuntikWithPlatform('TikTok (TT)')">
+          <div class="pop-thumb t-cyan">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
+            </svg>
+          </div>
+          <div class="pop-info">
+            <div class="pop-name">Suntik TikTok</div>
+            <div class="pop-pub">Like, Views &amp; Followers TT</div>
+            <div class="pop-meta-row"><span class="pop-price-chip">Mulai Rp 1 / views</span></div>
+          </div>
+        </button>
+
+        <!-- Pop 5: Suntik WhatsApp -->
+        <button type="button" class="pop-card" data-keywords="suntik whatsapp wa pengikut saluran reaction emoji polling vote" onclick="openSuntikWithPlatform('WhatsApp (WA)')">
+          <div class="pop-thumb t-green">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+          </div>
+          <div class="pop-info">
+            <div class="pop-name">Suntik WhatsApp</div>
+            <div class="pop-pub">Pengikut, Reaction &amp; Vote</div>
+            <div class="pop-meta-row"><span class="pop-price-chip">Mulai Rp 25 / vote</span></div>
+          </div>
+        </button>
+
+        <!-- Pop 6: Cek Region ML -->
+        <button type="button" class="pop-card" data-keywords="cek region ml mobile legends id server negara" onclick="openModal('modal-region')">
+          <div class="pop-thumb t-amber">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2.1">
+              <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </div>
+          <div class="pop-info">
+            <div class="pop-name">Cek Region ML</div>
+            <div class="pop-pub">Tools Gratis KAYZ • Tanpa Login</div>
+            <div class="pop-meta-row"><span class="pop-price-chip">GRATIS</span></div>
+          </div>
+        </button>
+      </div>
+
+      <!-- 3. CATEGORY PILLS + VERTICAL POSTER GRID (SIGNATURE TAKAPEDIA CATALOG) -->
+      <div class="taka-cat-tabs" id="taka-cat-tabs">
+        <button type="button" class="taka-cat-pill active" data-cat="all" onclick="filterDashboardCat('all', this)">Semua Layanan</button>
+        <button type="button" class="taka-cat-pill" data-cat="topup" onclick="filterDashboardCat('topup', this)">Top Up Games</button>
+        <button type="button" class="taka-cat-pill" data-cat="panel" onclick="filterDashboardCat('panel', this)">Panel Bot WA</button>
+        <button type="button" class="taka-cat-pill" data-cat="suntik" onclick="filterDashboardCat('suntik', this)">Suntik Sosmed</button>
+        <button type="button" class="taka-cat-pill" data-cat="tools" onclick="filterDashboardCat('tools', this)">Tools MLBB</button>
+      </div>
+
+      <div class="poster-grid" id="dash-poster-grid">
+
+        <!-- Poster 1: Mobile Legends -->
+        <button type="button" class="poster-card" data-cat="topup" data-keywords="mobile legends mlbb diamond top up game moonton" onclick="switchView('mlbb')">
+          <div class="poster-bg bg-mlbb"></div>
+          <span class="poster-ribbon">INSTAN</span>
+          <div class="poster-art" id="poster-art-mlbb"></div>
+          <div class="poster-scrim"></div>
+          <div class="poster-foot">
+            <div class="poster-pub">Moonton</div>
+            <div class="poster-title">Mobile Legends</div>
+            <div class="poster-price">64 Nominal Diamond</div>
+          </div>
+        </button>
+
+        <!-- Poster 2: Panel Bot WA -->
+        <button type="button" class="poster-card" data-cat="panel" data-keywords="panel bot wa pterodactyl hosting server nodejs ram cpu disk" onclick="switchView('panel')">
+          <div class="poster-bg bg-panel"></div>
+          <span class="poster-ribbon">VIP SERVER</span>
+          <div class="poster-art">
+            <svg width="106" height="90" viewBox="0 0 220 180" fill="none" style="filter:drop-shadow(0 8px 18px rgba(234,179,8,0.45));">
+              <path d="M110 95 C70 40, 20 20, 5 55 C40 60, 65 75, 90 100 Z" fill="url(#pteroGoldWing)"/>
+              <path d="M110 95 C150 30, 205 15, 215 50 C175 55, 145 72, 118 100 Z" fill="url(#pteroGoldWing)"/>
+              <path d="M110 95 C95 100, 80 115, 78 130 C90 128, 100 122, 108 112 Z" fill="#eab308"/>
+              <path d="M55 70 L108 96 L60 92 Z" fill="#fef08a"/>
+              <circle cx="95" cy="83" r="4" fill="#141418"/>
+              <path d="M118 108 L128 128 L112 122 Z" fill="#ca8a04"/>
+            </svg>
+          </div>
+          <div class="poster-scrim"></div>
+          <div class="poster-foot">
+            <div class="poster-pub">KAYZ Hosting</div>
+            <div class="poster-title">Panel Bot WA</div>
+            <div class="poster-price">Node.js • Rp 2.000/bln</div>
+          </div>
+        </button>
+
+        <!-- Poster 3: Suntik Instagram -->
+        <button type="button" class="poster-card" data-cat="suntik" data-keywords="suntik instagram ig like views followers sosmed" onclick="openSuntikWithPlatform('Instagram (IG)')">
+          <div class="poster-bg bg-ig"></div>
+          <span class="poster-ribbon">SOSMED</span>
+          <div class="poster-art">
+            <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#f9a8d4" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 8px 20px rgba(236,72,153,0.5));">
+              <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="rgba(236,72,153,0.16)"/>
+              <circle cx="12" cy="12" r="4.5"/>
+              <circle cx="17.5" cy="6.5" r="1.1" fill="#f9a8d4"/>
+            </svg>
+          </div>
+          <div class="poster-scrim"></div>
+          <div class="poster-foot">
+            <div class="poster-pub">Suntik Sosmed</div>
+            <div class="poster-title">Instagram (IG)</div>
+            <div class="poster-price">Like, Views, Followers</div>
+          </div>
+        </button>
+
+        <!-- Poster 4: Suntik TikTok -->
+        <button type="button" class="poster-card" data-cat="suntik" data-keywords="suntik tiktok tt like views followers sosmed" onclick="openSuntikWithPlatform('TikTok (TT)')">
+          <div class="poster-bg bg-tt"></div>
+          <span class="poster-ribbon">SOSMED</span>
+          <div class="poster-art">
+            <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#67e8f9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 8px 20px rgba(34,211,238,0.45));">
+              <circle cx="12" cy="12" r="10" fill="rgba(34,211,238,0.12)" stroke="rgba(244,63,94,0.55)" stroke-width="1.3"/>
+              <path d="M9.5 13a3.2 3.2 0 1 0 3.2 3.2V6.5a4.2 4.2 0 0 0 4.2 4.2"/>
+            </svg>
+          </div>
+          <div class="poster-scrim"></div>
+          <div class="poster-foot">
+            <div class="poster-pub">Suntik Sosmed</div>
+            <div class="poster-title">TikTok (TT)</div>
+            <div class="poster-price">Like, Views, Followers</div>
+          </div>
+        </button>
+
+        <!-- Poster 5: Suntik WhatsApp -->
+        <button type="button" class="poster-card" data-cat="suntik" data-keywords="suntik whatsapp wa pengikut reaction emoji polling vote sosmed" onclick="openSuntikWithPlatform('WhatsApp (WA)')">
+          <div class="poster-bg bg-wa"></div>
+          <span class="poster-ribbon">SOSMED</span>
+          <div class="poster-art">
+            <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 8px 20px rgba(34,197,94,0.45));">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" fill="rgba(34,197,94,0.16)"/>
+            </svg>
+          </div>
+          <div class="poster-scrim"></div>
+          <div class="poster-foot">
+            <div class="poster-pub">Suntik Sosmed</div>
+            <div class="poster-title">WhatsApp (WA)</div>
+            <div class="poster-price">Pengikut, React &amp; Vote</div>
+          </div>
+        </button>
+
+        <!-- Poster 6: Cek Region ML -->
+        <button type="button" class="poster-card" data-cat="tools" data-keywords="cek region ml mobile legends negara id server tools" onclick="openModal('modal-region')">
+          <div class="poster-bg bg-region"></div>
+          <span class="poster-ribbon">TOOLS</span>
+          <div class="poster-art">
+            <svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="1.65" style="filter:drop-shadow(0 8px 18px rgba(234,179,8,0.4));">
+              <circle cx="12" cy="12" r="9.5" fill="rgba(234,179,8,0.14)"/>
+              <line x1="2.5" y1="12" x2="21.5" y2="12"/>
+              <path d="M12 2.5a14.5 14.5 0 0 1 3.8 9.5 14.5 14.5 0 0 1-3.8 9.5 14.5 14.5 0 0 1-3.8-9.5 14.5 14.5 0 0 1 3.8-9.5z"/>
+            </svg>
+          </div>
+          <div class="poster-scrim"></div>
+          <div class="poster-foot">
+            <div class="poster-pub">KAYZ Tools</div>
+            <div class="poster-title">Cek Region ML</div>
+            <div class="poster-price">Deteksi Negara Akun</div>
+          </div>
+        </button>
+
+        <!-- Poster 7: Kalkulator Winrate -->
+        <button type="button" class="poster-card" data-cat="tools" data-keywords="kalkulator wr winrate ml mobile legends tools" onclick="openModal('modal-calc')">
+          <div class="poster-bg bg-calc"></div>
+          <span class="poster-ribbon">TOOLS</span>
+          <div class="poster-art">
+            <svg width="68" height="68" viewBox="0 0 24 24" fill="none" stroke="#a5b4fc" stroke-width="1.65" style="filter:drop-shadow(0 8px 18px rgba(99,102,241,0.45));">
+              <rect x="4" y="2.5" width="16" height="19" rx="2.5" fill="rgba(99,102,241,0.16)"/>
+              <line x1="8" y1="6.5" x2="16" y2="6.5"/>
+              <line x1="8" y1="11" x2="8.01" y2="11"/><line x1="12" y1="11" x2="12.01" y2="11"/><line x1="16" y1="11" x2="16.01" y2="11"/>
+              <line x1="8" y1="15" x2="8.01" y2="15"/><line x1="12" y1="15" x2="12.01" y2="15"/><line x1="16" y1="15" x2="16.01" y2="15"/>
+            </svg>
+          </div>
+          <div class="poster-scrim"></div>
+          <div class="poster-foot">
+            <div class="poster-pub">KAYZ Tools</div>
+            <div class="poster-title">Kalkulator WR</div>
+            <div class="poster-price">Hitung Target Win Streak</div>
+          </div>
+        </button>
+
+      </div>
+
+      <div id="dash-empty-search" style="display:none; text-align:center; padding:26px 12px; color:var(--text-muted); font-size:13.5px; margin-bottom:24px;">
+        Layanan yang kamu cari tidak ditemukan. Coba kata kunci <b>ML</b>, <b>Panel</b>, atau <b>Suntik</b>.
+      </div>
+
+      <!-- 4. COMMUNITY BANNER (TAKAPEDIA STYLE) -->
+      <section class="community-banner">
         <div>
-          <div class="dash-eyebrow"><i></i> KAYZ TOP UP • ALL-IN-ONE DASHBOARD</div>
-          <h1 class="dash-title">Pilih Layanan Digital <span>KAYZPEDIA</span> Dalam Satu Tempat</h1>
-          <p class="dash-subtitle">
-            Top Up Diamond Mobile Legends otomatis cek ID, sewa Panel Bot WA Pterodactyl Node.js anti-delay, dan Suntik All Sosial Media langsung via Admin WhatsApp.
+          <h3 class="community-title">Gabung Komunitas Resmi KAYZPEDIA!</h3>
+          <p class="community-desc">
+            Dapatkan update harga terbaru, stok server Panel Bot WA VIP, dan info layanan Suntik All Sosmed langsung dari Saluran &amp; Grup WhatsApp KAYZ.
           </p>
         </div>
-
-        <div class="dash-stats">
-          <div class="dash-stat-box">
-            <div class="dash-stat-num">3</div>
-            <div class="dash-stat-lbl">Layanan Utama</div>
-          </div>
-          <div class="dash-stat-box">
-            <div class="dash-stat-num">64+</div>
-            <div class="dash-stat-lbl">Paket Diamond</div>
-          </div>
-          <div class="dash-stat-box">
-            <div class="dash-stat-num">24/7</div>
-            <div class="dash-stat-lbl">Admin WA</div>
-          </div>
+        <div class="community-btns">
+          <a class="comm-btn gold" id="dash-wa-channel" href="https://whatsapp.com/channel/0029Vb7Em7NJf05UUeH4sx1y" target="_blank" rel="noopener">
+            📢 Saluran WA ↗
+          </a>
+          <a class="comm-btn dark" id="dash-wa-group" href="https://chat.whatsapp.com/E4ZwQkIDpAACDnKzx8pDdA" target="_blank" rel="noopener">
+            💬 Grup WA ↗
+          </a>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="dash-container">
-      <div class="dash-section-head">
-        <h2 class="dash-section-title">Katalog Layanan KAYZ</h2>
-        <span class="dash-section-sub">Klik layanan untuk mulai order</span>
-      </div>
-
-      <div class="services-grid" id="dashboard-services-grid">
-        <!-- OPSI 1: TOP UP MLBB -->
-        <article class="service-card" data-keywords="mobile legends mlbb diamond topup game" onclick="switchView('mlbb')">
-          <div>
-            <div class="svc-card-top">
-              <div class="svc-icon-box blue" id="dash-ico-mlbb"></div>
-              <span class="svc-badge">TOP UP GAME</span>
-            </div>
-            <div style="margin-top:16px;">
-              <h3 class="svc-title">Top Up Mobile Legends</h3>
-              <p class="svc-desc">Top up Diamond MLBB resmi, cepat, dan aman. Ketik User ID &amp; Server langsung muncul nickname + region otomatis.</p>
-            </div>
-            <ul class="svc-features">
-              <li>64 Pilihan Nominal Diamond (10 – 1045 DM)</li>
-              <li>Auto Deteksi Nickname &amp; Region Akun</li>
-              <li>Order Langsung Via Admin WhatsApp</li>
-            </ul>
-          </div>
-          <div class="svc-card-foot">
-            <div>
-              <div class="svc-price-lbl">Mulai dari</div>
-              <div class="svc-price-val">Rp 6.420</div>
-            </div>
-            <span class="svc-go-btn">Pilih Layanan →</span>
-          </div>
-        </article>
-
-        <!-- OPSI 2: PANEL BOT WA -->
-        <article class="service-card" data-keywords="panel bot wa pterodactyl hosting server nodejs ram cpu disk" onclick="switchView('panel')">
-          <div>
-            <div class="svc-card-top">
-              <div class="svc-icon-box">
-                <svg width="38" height="34" viewBox="0 0 220 180" fill="none">
-                  <path d="M110 95 C70 40, 20 20, 5 55 C40 60, 65 75, 90 100 Z" fill="url(#pteroGoldWing)"/>
-                  <path d="M110 95 C150 30, 205 15, 215 50 C175 55, 145 72, 118 100 Z" fill="url(#pteroGoldWing)"/>
-                  <path d="M110 95 C95 100, 80 115, 78 130 C90 128, 100 122, 108 112 Z" fill="#eab308"/>
-                  <path d="M55 70 L108 96 L60 92 Z" fill="#fef08a"/>
-                  <circle cx="95" cy="83" r="4" fill="#141418"/>
-                  <path d="M118 108 L128 128 L112 122 Z" fill="#ca8a04"/>
-                </svg>
-              </div>
-              <span class="svc-badge">VIP SERVER</span>
-            </div>
-            <div style="margin-top:16px;">
-              <h3 class="svc-title">Panel Bot WA</h3>
-              <p class="svc-desc">Rakit server Pterodactyl Node.js sesuai kebutuhan bot WhatsApp-mu. Geser slider RAM, Disk, dan CPU—harga otomatis terhitung.</p>
-            </div>
-            <ul class="svc-features">
-              <li>Custom RAM &amp; Disk 1–20 GB + CPU 10–150%</li>
-              <li>Server Prioritas Anti-Delay (Node.js)</li>
-              <li>Masa Aktif Full 30 Hari + Garansi</li>
-            </ul>
-          </div>
-          <div class="svc-card-foot">
-            <div>
-              <div class="svc-price-lbl">Mulai dari</div>
-              <div class="svc-price-val">Rp 2.000/bln</div>
-            </div>
-            <span class="svc-go-btn">Rakit Server →</span>
-          </div>
-        </article>
-
-        <!-- OPSI 3: SUNTIK ALL SOSMED -->
-        <article class="service-card" data-keywords="suntik sosmed instagram ig tiktok tt whatsapp wa followers like views reaction vote" onclick="switchView('suntik')">
-          <div>
-            <div class="svc-card-top">
-              <div class="svc-icon-box green">
-                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
-                </svg>
-              </div>
-              <span class="svc-badge">ALL SOSMED</span>
-            </div>
-            <div style="margin-top:16px;">
-              <h3 class="svc-title">Suntik All Sosmed</h3>
-              <p class="svc-desc">Tingkatkan Like, Views, Followers, Pengikut Saluran, Reaction Emoji, hingga Polling Vote untuk Instagram, TikTok, dan WhatsApp.</p>
-            </div>
-            <ul class="svc-features">
-              <li>Instagram, TikTok &amp; WhatsApp Lengkap</li>
-              <li>Hitung Otomatis + Status Permanen/Non</li>
-              <li>Dilengkapi Kode Verifikasi Anti-Edit</li>
-            </ul>
-          </div>
-          <div class="svc-card-foot">
-            <div>
-              <div class="svc-price-lbl">Mulai dari</div>
-              <div class="svc-price-val">Rp 1 / unit</div>
-            </div>
-            <span class="svc-go-btn">Hitung &amp; Order →</span>
-          </div>
-        </article>
-      </div>
-
-      <!-- TOOLS & KOMUNITAS -->
-      <div class="dash-section-head">
-        <h2 class="dash-section-title">Tools &amp; Komunitas KAYZ</h2>
-        <span class="dash-section-sub">Fitur tambahan gratis</span>
-      </div>
-
-      <div class="tools-grid">
-        <button type="button" class="tool-tile" onclick="openModal('modal-region')">
-          <div class="tool-ico">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-          </div>
-          <div>
-            <div class="tool-name">Cek Region ML</div>
-            <div class="tool-sub">Deteksi negara akun MLBB</div>
-          </div>
-        </button>
-
-        <button type="button" class="tool-tile" onclick="openModal('modal-calc')">
-          <div class="tool-ico">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10.01"/><line x1="12" y1="10" x2="12" y2="10.01"/><line x1="16" y1="10" x2="16" y2="10.01"/><line x1="8" y1="14" x2="8" y2="14.01"/><line x1="12" y1="14" x2="12" y2="14.01"/><line x1="16" y1="14" x2="16" y2="14.01"/></svg>
-          </div>
-          <div>
-            <div class="tool-name">Kalkulator WR</div>
-            <div class="tool-sub">Hitung target winrate ML</div>
-          </div>
-        </button>
-
-        <a class="tool-tile" id="dash-wa-channel" href="https://whatsapp.com/channel/0029Vb7Em7NJf05UUeH4sx1y" target="_blank" rel="noopener">
-          <div class="tool-ico">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>
-          </div>
-          <div>
-            <div class="tool-name">Saluran WhatsApp</div>
-            <div class="tool-sub">Info promo &amp; update KAYZ</div>
-          </div>
-        </a>
-
-        <a class="tool-tile" id="dash-wa-group" href="https://chat.whatsapp.com/E4ZwQkIDpAACDnKzx8pDdA" target="_blank" rel="noopener">
-          <div class="tool-ico">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          </div>
-          <div>
-            <div class="tool-name">Grup WhatsApp</div>
-            <div class="tool-sub">Gabung komunitas KAYZ</div>
-          </div>
-        </a>
-      </div>
-    </section>
+    </div>
   </div>
 
   <!-- ===================================================================== -->
@@ -3910,16 +4328,108 @@
       else if (currentView === "suntik") orderSuntikWA();
     }
 
+    // =========================================================
+    // DASHBOARD: CAROUSEL, CATEGORY FILTER & SHORTCUTS
+    // =========================================================
+    let carouselIdx = 0;
+    const TOTAL_SLIDES = 3;
+    let carouselTimer = null;
+
+    function goCarousel(idx) {
+      carouselIdx = (idx + TOTAL_SLIDES) % TOTAL_SLIDES;
+      const track = document.getElementById("promo-track");
+      if (track) track.style.transform = `translateX(-${carouselIdx * 100}%)`;
+      document.querySelectorAll("#carousel-dots .carousel-dot").forEach((d, i) => {
+        d.classList.toggle("active", i === carouselIdx);
+      });
+      restartCarouselAuto();
+    }
+
+    function stepCarousel(delta) {
+      goCarousel(carouselIdx + delta);
+    }
+
+    function restartCarouselAuto() {
+      clearInterval(carouselTimer);
+      carouselTimer = setInterval(() => {
+        if (currentView === "dashboard") {
+          carouselIdx = (carouselIdx + 1) % TOTAL_SLIDES;
+          const track = document.getElementById("promo-track");
+          if (track) track.style.transform = `translateX(-${carouselIdx * 100}%)`;
+          document.querySelectorAll("#carousel-dots .carousel-dot").forEach((d, i) => {
+            d.classList.toggle("active", i === carouselIdx);
+          });
+        }
+      }, 5200);
+    }
+
+    // Touch swipe support on carousel
+    (function setupCarouselSwipe() {
+      const el = document.getElementById("promo-carousel");
+      if (!el) return;
+      let startX = 0;
+      el.addEventListener("touchstart", e => { startX = e.touches[0].clientX; }, { passive: true });
+      el.addEventListener("touchend", e => {
+        const dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 45) stepCarousel(dx < 0 ? 1 : -1);
+      }, { passive: true });
+    })();
+
+    let activeDashCat = "all";
+    let dashSearchQuery = "";
+
+    function filterDashboardCat(cat, btn) {
+      activeDashCat = cat;
+      document.querySelectorAll("#taka-cat-tabs .taka-cat-pill").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      applyDashboardFilters();
+    }
+
+    function applyDashboardFilters() {
+      const q = dashSearchQuery.trim().toLowerCase();
+      let visiblePosters = 0;
+
+      document.querySelectorAll("#dash-poster-grid .poster-card").forEach(card => {
+        const cat = card.getAttribute("data-cat") || "";
+        const kw = (card.getAttribute("data-keywords") || "").toLowerCase();
+        const matchCat = (activeDashCat === "all" || cat === activeDashCat);
+        const matchQ = (!q || kw.includes(q));
+        const show = matchCat && matchQ;
+        card.style.display = show ? "flex" : "none";
+        if (show) visiblePosters++;
+      });
+
+      let visiblePop = 0;
+      document.querySelectorAll("#dash-populer-grid .pop-card").forEach(card => {
+        const kw = (card.getAttribute("data-keywords") || "").toLowerCase();
+        const show = (!q || kw.includes(q));
+        card.style.display = show ? "flex" : "none";
+        if (show) visiblePop++;
+      });
+
+      const popHead = document.getElementById("dash-populer-head");
+      const popGrid = document.getElementById("dash-populer-grid");
+      if (popHead) popHead.style.display = visiblePop ? "block" : "none";
+      if (popGrid) popGrid.style.display = visiblePop ? "grid" : "none";
+
+      const emptyEl = document.getElementById("dash-empty-search");
+      if (emptyEl) emptyEl.style.display = (visiblePosters === 0 && visiblePop === 0) ? "block" : "none";
+    }
+
+    function openSuntikWithPlatform(platformName) {
+      switchView("suntik");
+      const btn = document.querySelector(`#sn-platform-row .plat-card[data-val="${platformName}"]`);
+      if (btn) selectSuntikPlatform(btn);
+    }
+
     // Global Search Bar Intelligence
     document.getElementById("global-search").addEventListener("input", e => {
-      const q = e.target.value.trim().toLowerCase();
+      const q = e.target.value;
       if (currentView === "dashboard") {
-        document.querySelectorAll("#dashboard-services-grid .service-card").forEach(card => {
-          const kw = (card.getAttribute("data-keywords") || "").toLowerCase();
-          card.style.display = (!q || kw.includes(q)) ? "flex" : "none";
-        });
+        dashSearchQuery = q;
+        applyDashboardFilters();
       } else if (currentView === "mlbb") {
-        searchQuery = e.target.value;
+        searchQuery = q;
         document.getElementById("catalog-search").value = searchQuery;
         renderCatalogs();
       }
@@ -3931,8 +4441,14 @@
       if (!q) return;
       if (/panel|ptero|ram|cpu|bot|node/.test(q)) {
         switchView("panel");
-      } else if (/suntik|ig|instagram|tiktok|tt|follow|like|view|react|vote/.test(q)) {
+      } else if (/instagram|\big\b/.test(q)) {
+        openSuntikWithPlatform("Instagram (IG)");
+      } else if (/tiktok|\btt\b/.test(q)) {
+        openSuntikWithPlatform("TikTok (TT)");
+      } else if (/suntik|follow|like|view|react|vote/.test(q)) {
         switchView("suntik");
+      } else if (/region/.test(q)) {
+        openModal("modal-region");
       } else {
         switchView("mlbb");
         searchQuery = e.target.value.trim();
@@ -4715,7 +5231,10 @@
     // =========================================================
     // INIT ALL MODULES
     // =========================================================
-    document.getElementById("dash-ico-mlbb").innerHTML = getDiamondSvg(500, 38);
+    document.getElementById("slide-art-mlbb").innerHTML = getDiamondSvg(500, 128);
+    document.getElementById("pop-ico-mlbb").innerHTML = getDiamondSvg(500, 40);
+    document.getElementById("poster-art-mlbb").innerHTML = getDiamondSvg(500, 86);
+    restartCarouselAuto();
     document.getElementById("header-diamond-icon").innerHTML = getDiamondSvg(500, 22);
 
     // Sync community links from prices.js if customized
