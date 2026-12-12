@@ -193,7 +193,8 @@
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
+      flex-shrink: 0;
     }
 
     .region-pill {
@@ -202,85 +203,171 @@
       gap: 6px;
       background: var(--bg-card-2);
       border: 1px solid var(--border);
-      border-radius: 99px;
-      padding: 6px 12px;
+      border-radius: 10px;
+      padding: 7px 11px;
       font-family: var(--font-mono);
       font-size: 11.5px;
       font-weight: 700;
       color: var(--text-primary);
+      white-space: nowrap;
     }
 
-    @media (max-width: 420px) {
-      .region-pill { display: none; }
-    }
-
-    .btn-cs {
+    .hamburger-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border-strong);
+      color: #f4f4f5;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: var(--gold-soft);
-      border: 1px solid rgba(234, 179, 8, 0.35);
+      justify-content: center;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .hamburger-btn:hover {
+      border-color: var(--gold);
       color: var(--gold-light);
-      padding: 7px 14px;
-      border-radius: 99px;
-      font-family: var(--font-heading);
-      font-size: 12.5px;
-      font-weight: 700;
-      letter-spacing: 0.3px;
+      background: var(--gold-soft);
+    }
+
+    .hamburger-btn:active { transform: scale(0.94); }
+
+    /* ================= SLIDE-OUT DRAWER MENU (TAKAPEDIA STYLE) ================= */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(8, 8, 12, 0.72);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-panel {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 95;
+      width: min(300px, 76vw);
+      background: #22222c;
+      border-right: 1px solid var(--border-strong);
+      box-shadow: 18px 0 48px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(-105%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .drawer-panel.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: #d4d4d8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       transition: all 0.2s;
     }
 
-    .btn-cs:hover {
-      background: var(--gold);
-      color: #141418;
+    .drawer-close:hover {
+      background: var(--gold-soft);
+      border-color: rgba(234, 179, 8, 0.45);
+      color: var(--gold-light);
     }
 
-    .nav-menu-wrap {
-      border-top: 1px solid var(--border);
-      background: rgba(24, 24, 30, 0.72);
+    .drawer-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 12px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
-    .nav-menu {
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 0 16px;
+    .drawer-item {
+      width: 100%;
       display: flex;
       align-items: center;
-      gap: 4px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .nav-menu::-webkit-scrollbar { display: none; }
-
-    .nav-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 11px 13px;
-      font-family: var(--font-heading);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-      color: var(--text-secondary);
-      white-space: nowrap;
-      position: relative;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: 12px;
       background: none;
-      border: none;
-      transition: color 0.2s;
+      border: 1px solid transparent;
+      color: #e4e4e7;
+      font-family: var(--font-heading);
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: 0.25px;
+      text-align: left;
+      transition: all 0.2s ease;
     }
 
-    .nav-link:hover { color: #fff; }
-    .nav-link.active { color: var(--gold-light); }
-    .nav-link.active::after {
-      content: "";
-      position: absolute;
-      left: 10px;
-      right: 10px;
-      bottom: 0;
-      height: 2.5px;
-      border-radius: 99px 99px 0 0;
-      background: var(--gold);
+    .drawer-item svg {
+      color: var(--text-secondary);
+      flex-shrink: 0;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .drawer-item:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+    }
+
+    .drawer-item:hover svg {
+      color: var(--gold-light);
+      transform: translateX(2px);
+    }
+
+    .drawer-item.active {
+      background: var(--gold-soft);
+      border-color: rgba(234, 179, 8, 0.38);
+      color: var(--gold-light);
+    }
+
+    .drawer-item.active svg {
+      color: var(--gold-light);
+    }
+
+    .drawer-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 10px 8px;
+    }
+
+    .drawer-foot {
+      padding: 14px 18px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
     /* ================= HERO BANNER (SHARED) ================= */
@@ -683,153 +770,6 @@
       background: var(--gold-light);
     }
 
-    /* 2. SECTION HEADERS (TAKAPEDIA STYLE) */
-    .taka-sec-head {
-      margin-bottom: 16px;
-    }
-
-    .taka-sec-title {
-      font-family: var(--font-heading);
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .taka-sec-sub {
-      font-family: var(--font-body);
-      font-size: 13px;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
-
-    /* 3. POPULER SEKARANG! — HORIZONTAL COMPACT CARDS (SIGNATURE TAKAPEDIA) */
-    .populer-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      margin-bottom: 34px;
-    }
-
-    @media (min-width: 580px) {
-      .populer-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    @media (min-width: 960px) {
-      .populer-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    }
-
-    .pop-card {
-      position: relative;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 12px;
-      border-radius: 15px;
-      background:
-        repeating-linear-gradient(
-          -45deg,
-          rgba(255, 255, 255, 0.014) 0px,
-          rgba(255, 255, 255, 0.014) 8px,
-          transparent 8px,
-          transparent 18px
-        ),
-        linear-gradient(135deg, #24242f 0%, #1c1c24 100%);
-      border: 1.5px solid var(--border);
-      cursor: pointer;
-      text-align: left;
-      overflow: hidden;
-      transition: all 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.26);
-    }
-
-    .pop-card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 90% 50%, rgba(234, 179, 8, 0.14), transparent 55%);
-      opacity: 0;
-      transition: opacity 0.25s;
-      pointer-events: none;
-    }
-
-    .pop-card:hover {
-      border-color: var(--gold);
-      transform: translateY(-2px);
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42), 0 0 18px rgba(234, 179, 8, 0.16);
-    }
-
-    .pop-card:hover::after { opacity: 1; }
-
-    .pop-thumb {
-      width: 64px;
-      height: 64px;
-      border-radius: 13px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1.5px solid rgba(250, 204, 21, 0.35);
-      background: linear-gradient(145deg, #1b2440 0%, #111420 100%);
-      position: relative;
-      z-index: 1;
-      transition: transform 0.25s ease;
-    }
-
-    .pop-card:hover .pop-thumb { transform: scale(1.05) rotate(-2deg); }
-
-    .pop-thumb.t-gold { background: linear-gradient(145deg, #33250e 0%, #171411 100%); border-color: rgba(250, 204, 21, 0.5); }
-    .pop-thumb.t-pink { background: linear-gradient(145deg, #3b172e 0%, #1c1322 100%); border-color: rgba(244, 114, 182, 0.45); }
-    .pop-thumb.t-cyan { background: linear-gradient(145deg, #102a36 0%, #15141f 100%); border-color: rgba(56, 189, 248, 0.45); }
-    .pop-thumb.t-green { background: linear-gradient(145deg, #103320 0%, #131917 100%); border-color: rgba(74, 222, 128, 0.45); }
-    .pop-thumb.t-amber { background: linear-gradient(145deg, #2e2012 0%, #17161e 100%); border-color: rgba(251, 191, 36, 0.45); }
-
-    .pop-info {
-      min-width: 0;
-      flex: 1;
-      position: relative;
-      z-index: 1;
-    }
-
-    .pop-name {
-      font-family: var(--font-card);
-      font-size: 15px;
-      font-weight: 700;
-      color: #fff;
-      line-height: 1.25;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .pop-pub {
-      font-family: var(--font-body);
-      font-size: 12px;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
-
-    .pop-meta-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 5px;
-    }
-
-    .pop-price-chip {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--gold-light);
-      background: var(--gold-soft);
-      padding: 2px 7px;
-      border-radius: 5px;
-    }
-
     /* 4. CATEGORY TABS + PORTRAIT POSTER GRID (SIGNATURE TAKAPEDIA) */
     .taka-cat-tabs {
       display: flex;
@@ -1118,7 +1058,7 @@
     @media (min-width: 1024px) {
       .sidebar {
         position: sticky;
-        top: 122px;
+        top: 84px;
       }
     }
 
@@ -2785,7 +2725,7 @@
     <span id="toast-msg">Notifikasi</span>
   </div>
 
-  <!-- NAVBAR -->
+  <!-- NAVBAR (TAKAPEDIA STYLE: LOGO LEFT + ID/IDR & 3-LINE MENU RIGHT) -->
   <header class="navbar">
     <div class="nav-top">
       <button type="button" class="brand" onclick="switchView('dashboard')">
@@ -2805,44 +2745,81 @@
 
       <div class="nav-actions">
         <div class="region-pill">🇮🇩 ID / IDR</div>
-        <a href="https://wa.me/6285142017734" target="_blank" rel="noopener" class="btn-cs">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        <button type="button" class="hamburger-btn" id="hamburger-btn" onclick="openDrawer()" aria-label="Buka menu navigasi" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+            <line x1="4" y1="6.5" x2="20" y2="6.5"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17.5" x2="20" y2="17.5"/>
           </svg>
-          Admin WA
-        </a>
+        </button>
       </div>
     </div>
-
-    <div class="nav-menu-wrap">
-      <nav class="nav-menu" id="main-nav">
-        <button class="nav-link active" data-view="dashboard" onclick="switchView('dashboard')">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-          Dashboard
-        </button>
-        <button class="nav-link" data-view="mlbb" onclick="switchView('mlbb')">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 22 9 12 22 2 9 12 2"/></svg>
-          Top Up ML
-        </button>
-        <button class="nav-link" data-view="panel" onclick="switchView('panel')">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg>
-          Panel Bot WA
-        </button>
-        <button class="nav-link" data-view="suntik" onclick="switchView('suntik')">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-          Suntik Sosmed
-        </button>
-        <button class="nav-link" onclick="openModal('modal-region')">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-          Cek Region ML
-        </button>
-        <button class="nav-link" onclick="openModal('modal-calc')">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10.01"/><line x1="12" y1="10" x2="12" y2="10.01"/><line x1="16" y1="10" x2="16" y2="10.01"/><line x1="8" y1="14" x2="8" y2="14.01"/><line x1="12" y1="14" x2="12" y2="14.01"/><line x1="16" y1="14" x2="16" y2="14.01"/></svg>
-          Kalkulator WR
-        </button>
-      </nav>
-    </div>
   </header>
+
+  <!-- SLIDE-OUT DRAWER NAVIGATION (TAKAPEDIA STYLE) -->
+  <div class="drawer-backdrop" id="drawer-backdrop" onclick="closeDrawer()"></div>
+  <aside class="drawer-panel" id="drawer-panel" aria-label="Menu Navigasi KAYZ">
+    <div class="drawer-head">
+      <button type="button" class="brand" onclick="drawerGoView('dashboard')">
+        <div class="brand-icon" style="width:36px; height:36px; font-size:18px;">K</div>
+        <div class="brand-text">
+          <div class="brand-name" style="font-size:15.5px;">KAYZ<span>PEDIA</span></div>
+          <div class="brand-sub">MENU LAYANAN</div>
+        </div>
+      </button>
+      <button type="button" class="drawer-close" onclick="closeDrawer()" aria-label="Tutup menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="drawer-nav" id="drawer-nav">
+      <button type="button" class="drawer-item active" data-view="dashboard" onclick="drawerGoView('dashboard')">
+        <span>Dashboard</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      </button>
+
+      <button type="button" class="drawer-item" data-view="mlbb" onclick="drawerGoView('mlbb')">
+        <span>Top Up ML</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="12 2 22 9 12 22 2 9 12 2"/></svg>
+      </button>
+
+      <button type="button" class="drawer-item" data-view="panel" onclick="drawerGoView('panel')">
+        <span>Panel Bot WA</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg>
+      </button>
+
+      <button type="button" class="drawer-item" data-view="suntik" onclick="drawerGoView('suntik')">
+        <span>Suntik Sosmed</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      </button>
+
+      <div class="drawer-divider"></div>
+
+      <button type="button" class="drawer-item" onclick="drawerOpenModal('modal-region')">
+        <span>Cek Region ML</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </button>
+
+      <button type="button" class="drawer-item" onclick="drawerOpenModal('modal-calc')">
+        <span>Kalkulator WR</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+
+      <div class="drawer-divider"></div>
+
+      <a class="drawer-item" href="https://wa.me/6285142017734" target="_blank" rel="noopener" onclick="closeDrawer()">
+        <span>Admin WhatsApp</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      </a>
+    </nav>
+
+    <div class="drawer-foot">
+      <span>KAYZ TOP UP</span>
+      <span>🇮🇩 ID / IDR</span>
+    </div>
+  </aside>
 
   <!-- ===================================================================== -->
   <!-- VIEW 1: DASHBOARD HOME (TAKAPEDIA STYLE)                              -->
@@ -2919,98 +2896,6 @@
           <button type="button" class="carousel-dot" onclick="goCarousel(2)" aria-label="Slide 3"></button>
         </div>
       </section>
-
-      <!-- 2. POPULER SEKARANG! (TAKAPEDIA HORIZONTAL CARDS) -->
-      <div class="taka-sec-head" id="dash-populer-head">
-        <h2 class="taka-sec-title">🔥 POPULER SEKARANG!</h2>
-        <p class="taka-sec-sub">Berikut adalah beberapa layanan KAYZ yang paling banyak dipesan saat ini.</p>
-      </div>
-
-      <div class="populer-grid" id="dash-populer-grid">
-        <!-- Pop 1: Mobile Legends -->
-        <button type="button" class="pop-card" data-keywords="mobile legends mlbb diamond top up game moonton" onclick="switchView('mlbb')">
-          <div class="pop-thumb" id="pop-ico-mlbb"></div>
-          <div class="pop-info">
-            <div class="pop-name">Mobile Legends</div>
-            <div class="pop-pub">Moonton • 64 Paket Diamond</div>
-            <div class="pop-meta-row"><span class="pop-price-chip">Mulai Rp 6.420</span></div>
-          </div>
-        </button>
-
-        <!-- Pop 2: Panel Bot WA -->
-        <button type="button" class="pop-card" data-keywords="panel bot wa pterodactyl server hosting ram cpu disk nodejs" onclick="switchView('panel')">
-          <div class="pop-thumb t-gold">
-            <svg width="42" height="36" viewBox="0 0 220 180" fill="none">
-              <path d="M110 95 C70 40, 20 20, 5 55 C40 60, 65 75, 90 100 Z" fill="url(#pteroGoldWing)"/>
-              <path d="M110 95 C150 30, 205 15, 215 50 C175 55, 145 72, 118 100 Z" fill="url(#pteroGoldWing)"/>
-              <path d="M110 95 C95 100, 80 115, 78 130 C90 128, 100 122, 108 112 Z" fill="#eab308"/>
-              <path d="M55 70 L108 96 L60 92 Z" fill="#fef08a"/>
-              <circle cx="95" cy="83" r="4" fill="#141418"/>
-            </svg>
-          </div>
-          <div class="pop-info">
-            <div class="pop-name">Panel Bot WA VIP</div>
-            <div class="pop-pub">KAYZ Pterodactyl • Node.js</div>
-            <div class="pop-meta-row"><span class="pop-price-chip">Mulai Rp 2.000/bln</span></div>
-          </div>
-        </button>
-
-        <!-- Pop 3: Suntik Instagram -->
-        <button type="button" class="pop-card" data-keywords="suntik instagram ig like views followers sosmed" onclick="openSuntikWithPlatform('Instagram (IG)')">
-          <div class="pop-thumb t-pink">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#f472b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="#f472b6"/>
-            </svg>
-          </div>
-          <div class="pop-info">
-            <div class="pop-name">Suntik Instagram</div>
-            <div class="pop-pub">Like, Views &amp; Followers IG</div>
-            <div class="pop-meta-row"><span class="pop-price-chip">Mulai Rp 1 / views</span></div>
-          </div>
-        </button>
-
-        <!-- Pop 4: Suntik TikTok -->
-        <button type="button" class="pop-card" data-keywords="suntik tiktok tt like views followers sosmed" onclick="openSuntikWithPlatform('TikTok (TT)')">
-          <div class="pop-thumb t-cyan">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
-            </svg>
-          </div>
-          <div class="pop-info">
-            <div class="pop-name">Suntik TikTok</div>
-            <div class="pop-pub">Like, Views &amp; Followers TT</div>
-            <div class="pop-meta-row"><span class="pop-price-chip">Mulai Rp 1 / views</span></div>
-          </div>
-        </button>
-
-        <!-- Pop 5: Suntik WhatsApp -->
-        <button type="button" class="pop-card" data-keywords="suntik whatsapp wa pengikut saluran reaction emoji polling vote" onclick="openSuntikWithPlatform('WhatsApp (WA)')">
-          <div class="pop-thumb t-green">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-            </svg>
-          </div>
-          <div class="pop-info">
-            <div class="pop-name">Suntik WhatsApp</div>
-            <div class="pop-pub">Pengikut, Reaction &amp; Vote</div>
-            <div class="pop-meta-row"><span class="pop-price-chip">Mulai Rp 25 / vote</span></div>
-          </div>
-        </button>
-
-        <!-- Pop 6: Cek Region ML -->
-        <button type="button" class="pop-card" data-keywords="cek region ml mobile legends id server negara" onclick="openModal('modal-region')">
-          <div class="pop-thumb t-amber">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2.1">
-              <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-            </svg>
-          </div>
-          <div class="pop-info">
-            <div class="pop-name">Cek Region ML</div>
-            <div class="pop-pub">Tools Gratis KAYZ • Tanpa Login</div>
-            <div class="pop-meta-row"><span class="pop-price-chip">GRATIS</span></div>
-          </div>
-        </button>
-      </div>
 
       <!-- 3. CATEGORY PILLS + VERTICAL POSTER GRID (SIGNATURE TAKAPEDIA CATALOG) -->
       <div class="taka-cat-tabs" id="taka-cat-tabs">
@@ -4281,7 +4166,7 @@
         if (el) el.hidden = (v !== viewName);
       });
 
-      document.querySelectorAll("#main-nav .nav-link[data-view]").forEach(btn => {
+      document.querySelectorAll("#drawer-nav .drawer-item[data-view]").forEach(btn => {
         btn.classList.toggle("active", btn.getAttribute("data-view") === viewName);
       });
 
@@ -4290,6 +4175,38 @@
       syncMobileStickyBar();
       if (!skipScroll) window.scrollTo({ top: 0, behavior: "smooth" });
     }
+
+    
+    // =========================================================
+    // SLIDE-OUT DRAWER CONTROLS (GARIS 3 KANAN ATAS)
+    // =========================================================
+    function openDrawer() {
+      document.getElementById("drawer-backdrop").classList.add("open");
+      document.getElementById("drawer-panel").classList.add("open");
+      document.getElementById("hamburger-btn").setAttribute("aria-expanded", "true");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeDrawer() {
+      document.getElementById("drawer-backdrop").classList.remove("open");
+      document.getElementById("drawer-panel").classList.remove("open");
+      document.getElementById("hamburger-btn").setAttribute("aria-expanded", "false");
+      document.body.style.overflow = "";
+    }
+
+    function drawerGoView(viewName) {
+      closeDrawer();
+      switchView(viewName);
+    }
+
+    function drawerOpenModal(modalId) {
+      closeDrawer();
+      openModal(modalId);
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeDrawer();
+    });
 
     function syncMobileStickyBar() {
       const bar = document.getElementById("mobile-sticky");
@@ -4399,21 +4316,8 @@
         if (show) visiblePosters++;
       });
 
-      let visiblePop = 0;
-      document.querySelectorAll("#dash-populer-grid .pop-card").forEach(card => {
-        const kw = (card.getAttribute("data-keywords") || "").toLowerCase();
-        const show = (!q || kw.includes(q));
-        card.style.display = show ? "flex" : "none";
-        if (show) visiblePop++;
-      });
-
-      const popHead = document.getElementById("dash-populer-head");
-      const popGrid = document.getElementById("dash-populer-grid");
-      if (popHead) popHead.style.display = visiblePop ? "block" : "none";
-      if (popGrid) popGrid.style.display = visiblePop ? "grid" : "none";
-
       const emptyEl = document.getElementById("dash-empty-search");
-      if (emptyEl) emptyEl.style.display = (visiblePosters === 0 && visiblePop === 0) ? "block" : "none";
+      if (emptyEl) emptyEl.style.display = visiblePosters === 0 ? "block" : "none";
     }
 
     function openSuntikWithPlatform(platformName) {
@@ -5232,7 +5136,6 @@
     // INIT ALL MODULES
     // =========================================================
     document.getElementById("slide-art-mlbb").innerHTML = getDiamondSvg(500, 128);
-    document.getElementById("pop-ico-mlbb").innerHTML = getDiamondSvg(500, 40);
     document.getElementById("poster-art-mlbb").innerHTML = getDiamondSvg(500, 86);
     restartCarouselAuto();
     document.getElementById("header-diamond-icon").innerHTML = getDiamondSvg(500, 22);
